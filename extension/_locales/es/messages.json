@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - Traduce subtítulos de vídeo al pasar el ratón"
+  },
+  "extDesc": {
+    "message": "Pasa el ratón por una palabra de los subtítulos y ve su traducción. Guarda palabras con su frase, tarjetas, Anki. Gratis, IA local."
+  },
+  "menuTranslatePage": {
+    "message": "Traducir la página",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Quitar la traducción de la página",
+    "description": "The same context menu item after the page was translated."
+  }
+}

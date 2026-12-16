@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - 滑鼠懸停即時翻譯影片字幕"
+  },
+  "extDesc": {
+    "message": "滑鼠移到字幕單字上就能看到翻譯。連同例句儲存單字、單字卡複習、匯出到 Anki。免費，裝置端 AI。"
+  },
+  "menuTranslatePage": {
+    "message": "翻譯頁面",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "移除頁面翻譯",
+    "description": "The same context menu item after the page was translated."
+  }
+}

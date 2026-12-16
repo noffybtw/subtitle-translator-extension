@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - Videountertitel per Mouseover übersetzen"
+  },
+  "extDesc": {
+    "message": "Fahr über ein Wort im Untertitel und sieh die Übersetzung. Wörter mit Satz speichern, Karteikarten, Anki-Export. Gratis, KI lokal."
+  },
+  "menuTranslatePage": {
+    "message": "Seite übersetzen",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Seitenübersetzung entfernen",
+    "description": "The same context menu item after the page was translated."
+  }
+}

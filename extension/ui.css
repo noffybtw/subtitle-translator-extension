@@ -1,0 +1,467 @@
+/* Shared design system of the extension pages: popup, trainer, welcome.
+ *
+ * Each page used to have its own set of colors and buttons, and they drifted apart:
+ * the same secondary button was #24262c in one place and #212429 in another, radii
+ * ranged from 5 to 14px. Here there is one set of tokens and one set of primitives.
+ *
+ * The video overlay lives separately (it is inside a closed shadow root and is built
+ * from an array of strings in content.js), but its values are kept the same. */
+
+/* The theme is chosen by the user, not only by the system. One thing controls everything -
+   color-scheme on the root, and the token values come from it through light-dark().
+   Each set of values used to live in its own media query, and there were
+   three of them: theme, reduced transparency, increased contrast. Now there is one. */
+:root { color-scheme: dark light; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  /* Surfaces in layers: page background, material on it, raised material
+     on the material. In the dark theme the fill is translucent, so layers add up
+     by themselves, without picking a third shade of grey for each case. */
+  --bg: light-dark(#f2f2f7, #131417);
+  --surface: light-dark(#ffffff, rgba(255, 255, 255, 0.055));
+  --surface-hi: light-dark(#f7f7fa, rgba(255, 255, 255, 0.09));
+  --surface-press: light-dark(#ececf1, rgba(255, 255, 255, 0.14));
+  --edge: light-dark(rgba(0, 0, 0, 0.09), rgba(255, 255, 255, 0.10));
+  /* A light rim on the top edge - light catching the edge of the material. In the light
+     theme the surface is already white, nothing is whiter than the rim: the role "top edge
+     lighter than the body" reads there as a less black line. */
+  --edge-top: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.16));
+  /* Outline of an empty control - checkbox, switch. The --edge rim is meant for
+     large surfaces, on a 15px object it dissolved. This one keeps 3:1 against both the
+     card and the page background in both themes. */
+  --edge-control: light-dark(#7a7e85, #71767e);
+
+  --text: light-dark(#1c1c1e, #f2f3f5);
+  --text-2: light-dark(#64676d, #a2a7ae);
+  --text-3: light-dark(#8e9299, #71767e);
+
+  /* Fill and label are different roles of one color: a yellow fill reads in both
+     themes, while yellow text on white does not read at all. */
+  --accent: #ffd140;
+  --accent-hi: #ffdb66;
+  --accent-press: #f2c22c;
+  --accent-ink: #1a1400;
+  --accent-text: light-dark(#8a6100, #ffd140);
+
+  --ok: light-dark(#1f8b3c, #7ddf8f);
+  --bad: light-dark(#c8362a, #ff9d8f);
+  --bad-soft: light-dark(rgba(200, 54, 42, 0.1), rgba(255, 157, 143, 0.16));
+
+  --r-pill: 999px;
+  --r-xs: 6px;
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+
+  /* Shadows cannot be set through light-dark(): the function takes only colors,
+     and a shadow is geometry too. On a light background a shadow is visible by itself and
+     falls shorter, on a dark one it has to be denser, otherwise the surface does not
+     separate from the backdrop. So the three tokens below are overridden per theme
+     the usual way - the only place where duplication is left. */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+
+  /* Fast start, long soft settle: motion reads as physical,
+     not as uniform interpolation. */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --t-press: 90ms;
+  --t-move: 190ms;
+
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Light shadows. Two rules, not one: the first catches the system light theme
+   when the user chose nothing by hand, the second is their explicit choice. The order
+   matters: the explicit choice is lower and so wins over the system setting. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+:root[data-theme="light"] {
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  /* Leading inverse to size: small text has looser lines, large text tighter ones. */
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- typography ---------- */
+/* Tracking depends on size: the larger the letters, the tighter they must sit.
+   One value for all sizes is bound to be wrong at one end of the scale. */
+
+h1, h2, h3 { margin: 0; font-weight: 650; }
+h1 { font-size: 24px; line-height: 1.15; letter-spacing: -0.02em; }
+h2 { font-size: 17px; line-height: 1.25; letter-spacing: -0.01em; }
+h3 { font-size: 13px; line-height: 1.35; letter-spacing: 0; font-weight: 600; }
+
+.caption {
+  color: var(--text-3);
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dim { color: var(--text-2); }
+
+/* ---------- buttons ---------- */
+
+/* .mini is absent here on purpose: such a button lives only in the overlay, which is inside
+   a closed shadow root - this file does not reach it, its style is built from its own
+   array of strings. A second .mini with other numbers would never apply, but it
+   would look like a shared primitive and mislead about it. */
+button.b {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  font: inherit;
+  /* The armed delete (data-warn) changes color and border, not only the label: without them
+     the button switched half with a jump, half smoothly. */
+  transition: color var(--t-press) linear, background-color var(--t-press) linear,
+    border-color var(--t-press) linear, transform var(--t-press) var(--ease);
+}
+
+button.b { padding: 8px 16px; }
+
+/* A disabled button does not respond to the cursor: a highlight promises an action that
+   will not happen - an empty dictionary in the trainer, the popup on an internal tab without a host. */
+button.b:hover:not(:disabled) { background: var(--surface-hi); }
+
+/* Feedback comes on press, not on release: otherwise the button seems dead
+   exactly as long as the finger is on it. */
+button.b:active:not(:disabled) { transform: scale(0.97); background: var(--surface-press); }
+
+button.b:disabled { opacity: 0.4; cursor: default; }
+
+button.b.primary {
+  color: var(--accent-ink);
+  background: var(--accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+button.b.primary:hover:not(:disabled) { background: var(--accent-hi); }
+button.b.primary:active:not(:disabled) { background: var(--accent-press); }
+
+button[data-warn="1"] { color: var(--accent-text); border-color: var(--accent); }
+
+/* Icon button: the tap target is wider than the icon by an invisible halo. */
+button.icon {
+  position: relative;
+  width: 30px; height: 30px; padding: 0;
+  color: var(--text-2); background: none; border: 0;
+  border-radius: var(--r-sm); cursor: pointer;
+  font-size: 15px; line-height: 1;
+  transition: color var(--t-press) linear, background-color var(--t-press) linear,
+    transform var(--t-press) var(--ease);
+}
+button.icon::after { content: ""; position: absolute; inset: -4px -2px; }
+button.icon:hover { color: var(--text); background: var(--surface-hi); }
+/* 0.94, not 0.97 as for text buttons: the icon is three times narrower, and at 30px the same
+   factor gives half a pixel - the press stops reading. The .toggle/.gear chip
+   in the overlay has exactly the same, it is the same size with the same duration. */
+button.icon:active { transform: scale(0.94); background: var(--surface-press); }
+button.icon.danger:hover { color: var(--bad); background: var(--bad-soft); }
+/* An icon without a border does not dim by itself: disabled has to be shown explicitly,
+   otherwise a dead button even lights up under the cursor. */
+button.icon:disabled { opacity: 0.4; cursor: default; }
+button.icon:disabled:hover { color: var(--text-2); background: none; }
+
+/* ---------- input fields ---------- */
+
+input[type="text"], input[type="search"], input[type="password"], select {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-md);
+  padding: 7px 10px;
+  font: inherit;
+}
+select { cursor: pointer; }
+input::placeholder { color: var(--text-3); }
+
+/* The open list of a select is drawn by Chrome itself, in a separate window. It takes the window background
+   from the select background, and in the dark theme that is the translucent --surface: on Windows
+   the window came out white (translucent over a white backdrop), and the items
+   inherited the light --text - light grey on white, only the selected one was readable
+   (reported in user feedback). So the items have their own OPAQUE background and an explicit
+   text color in both themes; the closed select stays as it was. The values are the same as
+   --surface with reduced transparency: the same material, only without the glass. */
+option, optgroup {
+  color: light-dark(#1c1c1e, #f2f3f5);
+  background-color: light-dark(#ffffff, #202227);
+}
+option:checked {
+  color: light-dark(#1c1c1e, #f2f3f5);
+  background-color: light-dark(#e3e3e8, #3a3d44);
+}
+/* A disabled item is quieter but readable: at least 4.5:1 against the list background in both themes. */
+option:disabled { color: light-dark(#5f6268, #a2a7ae); }
+
+/* accent-color paints only the checked state, the empty square stayed
+   native - white and the brightest object on a dark page. The fill matches the input
+   fields above, so that an empty checkbox reads as an empty field. The border does not: the field rim
+   is meant for a large object, on a 15px square it gave 1.2-1.6:1 against the card,
+   and an unchecked checkbox read as disabled (reported by a tester: the grey options looked
+   like features that cannot be turned on). The border has its own token --edge-control:
+   at least 3:1 against the card and the page background, an unchecked square is seen as an object. */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  vertical-align: middle;
+  background: var(--surface);
+  border: 1.5px solid var(--edge-control);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color var(--t-press) linear, border-color var(--t-press) linear;
+}
+/* The check mark is a pseudo-element border, transparent when unchecked: the state
+   changes by a color transition, and the row layout is not recalculated. */
+input[type="checkbox"]::after {
+  content: "";
+  width: 3px;
+  height: 7px;
+  margin-top: -1px;
+  border: solid transparent;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+/* Hover - both on the control itself and on the label: the whole row is a label. */
+input[type="checkbox"]:not(:checked):not(:disabled):hover,
+label:hover > input[type="checkbox"]:not(:checked):not(:disabled) {
+  background: var(--surface-hi);
+  border-color: var(--text-2);
+}
+input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+input[type="checkbox"]:checked::after { border-color: var(--accent-ink); }
+input[type="checkbox"]:checked:not(:disabled):hover,
+label:hover > input[type="checkbox"]:checked:not(:disabled) {
+  background: var(--accent-hi);
+  border-color: var(--accent-hi);
+}
+/* Disabled is paler than unchecked: "off" and "not allowed" no longer look alike. */
+input[type="checkbox"]:disabled { opacity: 0.4; cursor: default; }
+
+/* The switch is for a feature that turns on immediately, without "Save": it is a
+   toggle, not a mark in a list. The same input with role="switch": checked,
+   change and label work as before, a screen reader calls it a switch.
+   Off - outline and a dot on the left, on - yellow fill and a dark dot on the right:
+   "empty - full", like the square, plus direction. The dot is larger when on,
+   the fill reads peripherally too. Colors are the same text and accent tokens,
+   so increased contrast strengthens it as well. */
+input[type="checkbox"][role="switch"] {
+  width: 30px;
+  height: 18px;
+  border-radius: var(--r-pill);
+}
+input[type="checkbox"][role="switch"]::after {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--text-2);
+  transform: none;
+  translate: -6px 0;
+  scale: 0.84;
+  transition: translate var(--t-move) var(--ease), scale var(--t-move) var(--ease),
+    background-color var(--t-press) linear;
+}
+input[type="checkbox"][role="switch"]:not(:checked):not(:disabled):hover::after,
+label:hover > input[type="checkbox"][role="switch"]:not(:checked):not(:disabled)::after {
+  background: var(--text);
+}
+input[type="checkbox"][role="switch"]:checked::after {
+  background: var(--accent-ink);
+  translate: 6px 0;
+  scale: 1;
+}
+
+/* 1.20. A switch that is on never fades, even when disabled:
+   opacity .4 turned yellow into an olive "grey on". Why a feature is unavailable
+   is told by the line under the row. Yellow on white is only 1.45:1, so the light theme gets
+   an inner rim; the dark one does not need it. */
+input[type="checkbox"][role="switch"]:checked { box-shadow: inset 0 0 0 1px light-dark(rgba(0, 0, 0, 0.16), transparent); }
+input[type="checkbox"][role="switch"]:checked:disabled { opacity: 1; }
+
+/* The Chromium flag "Auto Dark Mode for Web Contents" (chrome://flags/#enable-force-dark)
+   with the browser in light mode puts every element into the dark scheme - light-dark()
+   returns the dark branch while prefers-color-scheme stays light - and on top of that paints
+   the rendering with its own filter: a background brighter than 205 by the W3C formula (0.299R + 0.587G + 0.114B)
+   is inverted in lightness. #ffd140 has brightness 206, and a switch that was on
+   became an olive "grey on". There is no opt-out: with the browser in light mode
+   the filter applies with any color-scheme, with only too.
+   The mode shows as the combination "system light, but light-dark() dark"; with normal themes
+   that happens only with an explicitly chosen dark theme, which is left alone. There the fill is #ffd040:
+   brightness 205, the filter lets it through, to the eye the same yellow. Hover there has no
+   lightening - the filter would darken anything lighter. The dot has background #1a1400, the filter leaves it alone.
+   Buttons and squares cannot do this: the filter lightens dark text and the check mark, and on
+   yellow they would vanish. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) input[type="checkbox"][role="switch"] {
+    --accent: light-dark(#ffd140, #ffd040);
+    --accent-hi: light-dark(#ffdb66, #ffd040);
+  }
+}
+:root[data-theme="light"] input[type="checkbox"][role="switch"] {
+  --accent: light-dark(#ffd140, #ffd040);
+  --accent-hi: light-dark(#ffdb66, #ffd040);
+}
+
+/* appearance: none removes the control from Windows high contrast mode
+   entirely - there the native checkbox is brought back. The switch (1.20) stays our own:
+   a native square in its place read as a grey "on". forced-color-adjust: none
+   and system colors: off - ButtonText rim and dot, on - Highlight and HighlightText. */
+@media (forced-colors: active) {
+  input[type="checkbox"] { appearance: auto; -webkit-appearance: auto; }
+  input[type="checkbox"]::after { content: none; }
+  input[type="checkbox"][role="switch"] { appearance: none; -webkit-appearance: none; forced-color-adjust: none;
+    background: Canvas; border: 1.5px solid ButtonText; box-shadow: none; }
+  input[type="checkbox"][role="switch"]::after { content: ""; background: ButtonText; }
+  input[type="checkbox"][role="switch"]:not(:checked):hover,
+  label:hover > input[type="checkbox"][role="switch"]:not(:checked) { background: Canvas; border-color: ButtonText; }
+  input[type="checkbox"][role="switch"]:checked,
+  input[type="checkbox"][role="switch"]:checked:hover,
+  label:hover > input[type="checkbox"][role="switch"]:checked { background: Highlight; border-color: Highlight; }
+  input[type="checkbox"][role="switch"]:checked::after { background: HighlightText; }
+  input[type="checkbox"][role="switch"]:not(:checked):not(:disabled):hover::after,
+  label:hover > input[type="checkbox"][role="switch"]:not(:checked):not(:disabled)::after { background: ButtonText; }
+}
+
+/* The page is navigated with Tab - everything focusable must have a focus ring.
+   The color comes from the text role of the accent, not the fill role: #ffd140 on the white background
+   of the light theme gives 1.45:1, so the ring would not be visible at all. */
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+/* Selection is part of the system too: the native blue highlight would be the only
+   foreign color on a page that has no other chromatic color at all. The fill is
+   solid, and the text is the dark role of the accent: a selection falls on the yellow button
+   and on the always dark .demo frame in the welcome page, and a translucent tint in those
+   two places would leave the text unreadable. */
+::selection { background-color: var(--accent); color: var(--accent-ink); }
+
+/* ---------- surfaces ---------- */
+
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* A large surface reads denser than a small one: deeper shadow, brighter rim. */
+.surface.raised {
+  border-radius: var(--r-xl);
+  border-top-color: var(--edge-top);
+  box-shadow: var(--shadow-md);
+}
+
+.hr { height: 1px; background: var(--edge); border: 0; margin: 0; }
+
+/* ---------- segmented control ---------- */
+/* Underlined tabs are a web habit. Segments show the whole set and the
+   selected item at once: the selected segment looks like a raised plate. */
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-md);
+}
+
+.segmented button {
+  padding: 6px 14px;
+  color: var(--text-2);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 550;
+  white-space: nowrap;
+  /* Label, fill and shadow are one plate: the shadow was missing from the transition list
+     and appeared instantly while the background under it was still fading in for 190ms, and the tab
+     fell apart into two objects during the transition. The duration is shared and the same as
+     the other buttons of the file. */
+  transition: color var(--t-press) linear, background-color var(--t-press) linear,
+    box-shadow var(--t-press) var(--ease), transform var(--t-press) var(--ease);
+}
+.segmented button:hover { color: var(--text); }
+.segmented button:active { transform: scale(0.97); }
+.segmented button[aria-selected="true"] {
+  color: var(--text);
+  background: var(--surface-hi);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- system preferences ---------- */
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --surface: light-dark(#ffffff, #202227);
+    --surface-hi: light-dark(#f2f2f5, #2a2d33);
+    --surface-press: light-dark(#e6e6ea, #34373f);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --edge: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.45));
+    --text-2: light-dark(#3a3d42, #d0d4d9);
+    --text-3: light-dark(#55585e, #b3b8bf);
+    --edge-control: light-dark(#55585e, #b3b8bf);
+  }
+}
+
+/* Reduced motion is not the absence of feedback but calmer feedback:
+   scale and shift are removed, color changes stay.
+   The duration is changed through the token, not with transition-duration on *: the initial value of
+   transition-property is all, so a rule on * did not shorten transitions but
+   started them where there were none. The focus ring, for example, began to grow
+   on every Tab - with reduced motion the page moved more than usual. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-move: var(--t-press); }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    /* The delay is clamped together with the duration: an animation with delay and fill: both
+       holds the start frame for the whole delay, so the duration alone is not enough -
+       the staircase would survive without motion, objects would just pop up one by one
+       out of nowhere. One clamp for all three pages: otherwise this case would have to be
+       remembered in each recipe separately. */
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  button.b:active:not(:disabled),
+  button.icon:active,
+  .segmented button:active { transform: none; }
+  input[type="checkbox"][role="switch"]::after { transition: background-color var(--t-press) linear; }
+}

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="theme-boot.js"></script>
+<title>Subtitle Translator</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { padding: 0 20px 60px; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+
+  header { display: flex; align-items: center; gap: 10px; padding: 26px 0 16px; }
+  header h1 { font-size: 20px; line-height: 1.2; letter-spacing: -0.015em; }
+  header .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  header .spacer { flex: 1; }
+  header .count { color: var(--text-2); font-size: 13px; }
+
+  nav { margin-bottom: 22px; }
+
+  section[hidden] { display: none; }
+  /* The tab is switched not only by the pill on top: the whole block under it changes, and
+     its height jumps from the 264px card to eight hundred for statistics. Without motion
+     this reads as a page reload, not as moving to another part of it.
+     The change of display on [hidden] itself starts the animation, so no JS is needed, and
+     a repeated click on the already selected tab does not restart it: hidden = false
+     on an element without the attribute does not change the attribute. */
+  section:not([hidden]) { animation: panel-in var(--t-move) var(--ease); }
+  /* 6px and no more: an object as wide as the column and as tall as the screen looks
+     falling, not arriving, with a bigger throw. */
+  @keyframes panel-in { from { opacity: 0; transform: translateY(6px); } }
+
+  /* ---------- cards ---------- */
+  /* The card is the main object of the page, and it must read above everything
+     else: it has the largest radius, the deepest shadow and a light rim
+     on the top edge. A larger surface means a denser material. */
+  .card {
+    padding: 38px 28px; text-align: center; min-height: 264px;
+    display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    /* The width comes from the content, not the column: the widest row is four grades,
+       that is 496px. At the full 880px width the object becomes a frame around emptiness.
+       620px is the same measure already declared for .ctx below. */
+    max-width: 620px; margin: 0 auto;
+  }
+  /* The word on the card is the largest text in the extension: negative tracking,
+     tight leading. The same value at 13px would read as stuck together. */
+  .card .front { font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; word-break: break-word; }
+  .card .back { font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; color: var(--accent-text); word-break: break-word; }
+  .card .ctx { color: var(--text-2); font-size: 13px; line-height: 1.55; max-width: 620px; margin: 0 auto; }
+  .card .ctx b { color: var(--text); font-weight: 600; }
+  .card .meta { color: var(--text-3); font-size: 12px; letter-spacing: 0.01em; }
+
+  .grades { display: flex; gap: 8px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+  .grades button { min-width: 118px; }
+  /* The extreme grades get a colored border: "forgot" and "easy" are opposite poles,
+     and the hand must find them without reading. */
+  .grades .g0 { border-color: rgba(255, 157, 143, 0.45); }
+  .grades .g3 { border-color: rgba(125, 223, 143, 0.45); }
+
+  /* renderCard rebuilds the card entirely, so the answer, the source line and the
+     four grades drop in within one frame. The order of appearance sets the reading
+     order: first the answer, then the line it came from, and only then the grades.
+     :has(.back) is the only sign of a revealed card after a full
+     rebuild, so a new card with "Show" is not touched at all. */
+  .card:has(.back) .back,
+  .card:has(.back) .ctx,
+  .card:has(.back) .meta,
+  .card:has(.back) .grades { animation: reveal-in var(--t-move) var(--ease) both; }
+  /* The line and the caption under it are one thought, "where this came from", one step. */
+  .card:has(.back) .ctx,
+  .card:has(.back) .meta { animation-delay: 45ms; }
+  .card:has(.back) .grades { animation-delay: 90ms; }
+  /* pointer-events in the from keyframe: the cursor is exactly where the "Show" button
+     was a moment ago, and a second click would land on a grade. A button
+     that is not visible yet must not take a click - transparency by
+     itself does not stop clicks. A discrete property switches at the midpoint,
+     so the grade row is deaf for about 185ms and comes alive as it appears. */
+  @keyframes reveal-in {
+    from { opacity: 0; transform: translateY(6px); pointer-events: none; }
+  }
+
+  .cardbar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .cardbar .grow { flex: 1; }
+  .cardbar label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+  .due { color: var(--text-2); font-size: 13px; }
+  .due b { color: var(--accent-text); font-weight: 600; }
+
+  /* ---------- quiz ---------- */
+  .segmented.small button { padding: 4px 11px; font-size: 13px; }
+  .qnote { max-width: 620px; margin: 0 auto 12px; color: var(--text-2); font-size: 13px; text-align: center; }
+  .card.quiz { gap: 12px; }
+  .card.quiz .qprog, .card.quiz .qask { color: var(--text-3); font-size: 12px; letter-spacing: 0.01em; }
+  .card.quiz .qscore { font-size: 18px; color: var(--text); }
+  .card.quiz.done h2 { margin: 0; }
+  /* Two columns of two: four answers read at a glance, and the digit on the left is
+     the key used to answer. */
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; text-align: left; }
+  .options .opt { display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 48px;
+    white-space: normal; word-break: break-word; }
+  .options .opt .n { flex: 0 0 auto; width: 20px; height: 20px; line-height: 20px; text-align: center;
+    border-radius: 6px; background: var(--surface-hi); color: var(--text-2); font-size: 12px; font-weight: 600; }
+  .options .opt:disabled { cursor: default; opacity: 1; }
+  .options .opt.right { border-color: var(--ok); color: var(--ok); }
+  .options .opt.wrong { border-color: var(--bad); color: var(--bad); background: var(--bad-soft); }
+  .qres { font-size: 15px; font-weight: 600; }
+  .qres.ok { color: var(--ok); }
+  .qres.bad { color: var(--bad); }
+  @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
+
+  .empty { text-align: center; color: var(--text-2); padding: 52px 20px; }
+  .empty h2 { color: var(--text); margin: 0 0 8px; }
+  /* The only completion in the whole product. The card disappears in one frame, and
+     without a slide-in the swap reads as a rendering failure, not as "the queue is done".
+     JS sets the class by a 500ms window, not CSS by .empty appearing: the same
+     block is drawn for an empty dictionary too. 260ms is longer than --t-move on purpose - this
+     happens once a day, it is not a working surface seen every minute. */
+  #card-host .empty.in { animation: done-in 260ms var(--ease); }
+  @keyframes done-in { from { opacity: 0; transform: translateY(10px); } }
+
+  /* ---------- rare words ---------- */
+  .rare-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  table.list .n { color: var(--text-2); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  table.list .ctxs { color: var(--text-3); font-size: 12px; max-width: 340px; }
+  table.list .act .b.add { width: auto; height: auto; padding: 4px 10px; font-size: 12px; }
+  table.list .act .have { color: var(--text-3); font-size: 12px; }
+
+  /* ---------- list ---------- */
+  .tools { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tools input { flex: 1; min-width: 180px; }
+
+  table.list { width: 100%; border-collapse: collapse; }
+  table.list th {
+    text-align: left; color: var(--text-3); font-weight: 600; font-size: 11px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0 8px 8px; border-bottom: 1px solid var(--edge); white-space: nowrap;
+  }
+  table.list td { padding: 9px 8px; border-bottom: 1px solid var(--edge); vertical-align: top; }
+  table.list tr.ph td:first-child { border-left: 2px solid var(--accent); }
+  table.list .w { font-weight: 600; word-break: break-word; }
+  table.list .t { color: var(--text-2); word-break: break-word; }
+  table.list .s { color: var(--text-3); font-size: 12px; white-space: nowrap; }
+  table.list .act { text-align: right; white-space: nowrap; }
+  table.list .act button { width: 28px; height: 28px; margin: 0 2px; }
+  /* Margins separate "speak" and "remove", a pseudo-element gives these pixels back to
+     a miss; 2px per side exactly closes the 4px gap - at 3px the halos
+     overlapped, and the disputed strip went to "remove" as the second in the DOM.
+     Rows are spaced apart, so vertically the halos do not meet. */
+  table.list .act button::after { inset: -6px -2px; }
+  table.list .act button.say:hover { color: var(--accent-text); background: var(--surface-hi); }
+
+  /* the delete undo bar; the narrow button padding is set by the selector
+     .undobar button.b - it is more specific than a single button.b */
+  .undobar {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    padding: 9px 13px; color: var(--text-2);
+  }
+  .undobar button.b { padding: 4px 11px; }
+  /* The bar pushes the table apart instead of shoving it in one frame: at the moment of deletion
+     the cursor is on the row's delete button, and an instant shift would put the next row's button
+     under it. Chrome interpolates height: auto only with interpolate-size,
+     so it is declared on the bar itself. */
+  .undobar.in {
+    overflow: hidden;
+    interpolate-size: allow-keywords;
+    animation: undobar-in var(--t-move) var(--ease);
+  }
+  @keyframes undobar-in {
+    from { height: 0; opacity: 0; margin-bottom: 0; padding-block: 0; }
+  }
+
+  /* ---------- statistics ---------- */
+  .cards4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+  .stat { padding: 15px 17px; }
+  .stat .n { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 650; }
+  .stat .l { color: var(--text-2); font-size: 12px; margin-top: 4px; }
+
+  .chart { position: relative; display: flex; align-items: flex-end; gap: 5px; height: 130px; padding: 0 2px; }
+  .chart .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+  .chart .fill { background: var(--accent); border-radius: 3px 3px 0 0; min-height: 2px; }
+  /* A bar is a quantity measured from the axis: it grows from the axis. Scale
+     the fill, not the height: the row is already computed in drawChart, there is no reason
+     to recompute the layout 28 times in a row. The sweep goes left to right - along the very time
+     axis the chart is read by. */
+  .chart .fill.rise {
+    transform-origin: 50% 100%;
+    animation: bar-rise 280ms var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 18ms);
+  }
+  /* Not from scale(0): a bar starts at the same height as an empty day. */
+  @keyframes bar-rise { from { transform: scaleY(0.02); opacity: 0; } }
+  .chart .fill.none { background: var(--surface-hi); }
+
+  /* The target is the whole day column, not the fill: for an empty day the fill is two pixels. */
+  .chart .bar { position: relative; border-radius: 4px; }
+  .chart .bar[data-anchor] { anchor-name: --chart-tip; }
+  /* The other bars recede while one is being read: that shows
+     which day the hint describes. */
+  .chart .fill { transition: opacity 120ms var(--ease), background-color 120ms var(--ease); }
+  .chart:has(.bar[data-active]) .bar:not([data-active]) .fill { opacity: 0.45; }
+  .chart .bar[data-active] .fill.none { background: var(--text-3); }
+  .chart .bar:focus-visible { outline-offset: 3px; }
+
+  /* The hint lives in the top layer (popover), so it needs an opaque background:
+     a translucent --surface would let the page show through. */
+  .chart-tip {
+    position-anchor: --chart-tip;
+    position-area: top;
+    position-try-fallbacks: top span-right, top span-left, flip-block;
+    inset: auto;
+    margin: 0 0 8px;
+    padding: 8px 11px 9px;
+    min-width: 128px;
+    max-width: 260px;
+    border: 1px solid var(--edge);
+    border-radius: var(--r-md);
+    background: light-dark(#ffffff, #202226);
+    color: var(--text);
+    box-shadow: var(--shadow-md);
+    font: 12px/1.4 var(--font);
+    /* Leaving is one step faster than arriving - as for all pop-up surfaces. */
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 90ms var(--ease), translate 90ms var(--ease),
+      display 90ms allow-discrete, overlay 90ms allow-discrete;
+  }
+  .chart-tip:popover-open { transition-duration: 150ms; }
+  .chart-tip:not(:popover-open) { opacity: 0; translate: 0 3px; }
+  @starting-style { .chart-tip:popover-open { opacity: 0; translate: 0 3px; } }
+  .chart-tip .tip-day { color: var(--text-3); font-size: 11px; }
+  .chart-tip .tip-main { font-weight: 650; font-size: 13px; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .chart-tip .tip-sub { color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .chart-tip .tip-words { color: var(--text-2); margin-top: 4px; padding-top: 5px;
+    border-top: 1px solid var(--edge); overflow-wrap: anywhere; }
+  /* The placeholder covers the bars, not replaces them: the day grid stays visible. */
+  .chart .nodata {
+    position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; text-align: center;
+    color: var(--text-2); font-size: 13px;
+  }
+  .chart:has(.nodata) .fill { visibility: hidden; }
+  /* The same side padding as .chart: without it the bars and labels share different
+     widths and drift apart toward the row edges. */
+  .days { display: flex; gap: 5px; margin-top: 7px; padding: 0 2px; }
+  .days span { flex: 1; text-align: center; color: var(--text-3); font-size: 10px; letter-spacing: 0.02em; }
+  /* The source counter is pinned to the same edge where the line's ruler ends:
+     otherwise the number hangs in the middle of the row. Tabular digits so that the column
+     does not jump when the count passes ten. */
+  #sources td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  h3 { color: var(--text-2); margin: 24px 0 11px; }
+
+  /* ---------- export ---------- */
+  .row2 { display: flex; gap: 14px; align-items: flex-start; padding: 15px 0; border-bottom: 1px solid var(--edge); }
+  /* Group captions on the import and export tab - in the rhythm of the statistics headings. */
+  #export-rows h3.grp { margin-top: 26px; }
+  #export-rows h3.grp:first-of-type { margin-top: 4px; }
+  /* The way to import from an empty card list. */
+  #card-host .empty .move { display: flex; gap: 12px; align-items: center; justify-content: center;
+    flex-wrap: wrap; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--edge);
+    color: var(--text-2); font-size: 13px; }
+  .row2 .txt { flex: 1; }
+  .row2 .txt b { display: block; margin-bottom: 3px; font-weight: 600; }
+  .row2 .txt span { color: var(--text-2); font-size: 13px; }
+  .row2 button { flex: 0 0 auto; min-width: 132px; }
+  .note { color: var(--text-2); font-size: 12px; margin-top: 16px; }
+  .warn { color: var(--accent-text); }
+
+  /* ---------- print ---------- */
+  #print-root { display: none; }
+  @media print {
+    body { background: #fff; color: #000; padding: 0; }
+    .wrap { display: none; }
+    #print-root { display: block; }
+    @page { size: A4; margin: 14mm; }
+    #print-root h1 { font-size: 16pt; margin: 0 0 2mm; }
+    #print-root .sub { font-size: 9pt; color: #444; margin-bottom: 5mm; }
+    #print-root table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+    /* the header must fit on one line: in Blink it repeats on every
+       page only while its height is at most a quarter of the sheet */
+    #print-root thead { break-inside: avoid; }
+    #print-root tr { break-inside: avoid; }
+    #print-root th {
+      text-align: left; font-size: 8.5pt; letter-spacing: 0.04em; text-transform: uppercase;
+      border-bottom: 1.2pt solid #000; padding: 0 3mm 1.5mm 0; white-space: nowrap;
+    }
+    #print-root td { padding: 1.6mm 3mm 1.6mm 0; border-bottom: 0.4pt solid #bbb; vertical-align: top; }
+    /* printing without fills: the user sets the "background graphics" checkbox, and by
+       default it is off - the structure is held by rules and font styles */
+    #print-root .w { font-weight: 700; }
+    #print-root .t { }
+    #print-root .s { color: #333; font-size: 8.5pt; font-style: italic; }
+    #print-root .n { color: #666; font-size: 8pt; text-align: right; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="dot"></span>
+      <h1 id="t-title">Subtitle Translator</h1>
+      <span class="spacer"></span>
+      <span class="count" id="hdr-count"></span>
+    </header>
+
+    <nav id="tabs" class="segmented">
+      <button id="tab-cards" aria-selected="true">Карточки</button>
+      <button id="tab-list">Список</button>
+      <button id="tab-rare">Редкие слова</button>
+      <button id="tab-stats">Статистика</button>
+      <button id="tab-export">Импорт и экспорт</button>
+    </nav>
+
+    <section id="s-cards">
+      <div class="cardbar">
+        <nav class="segmented small" id="study-mode">
+          <button type="button" id="sm-cards" aria-selected="true">Карточки</button>
+          <button type="button" id="sm-quiz" aria-selected="false">Тест</button>
+        </nav>
+        <span class="due" id="due-line"></span>
+        <span class="grow"></span>
+        <label class="due"><input type="checkbox" id="dir" role="switch"> <span id="t-dir">Показывать перевод первым</span></label>
+        <button class="icon" id="btn-say">🔊</button>
+      </div>
+      <div id="card-host"></div>
+    </section>
+
+    <section id="s-list" hidden>
+      <div class="tools">
+        <input type="search" id="q" autocomplete="off" placeholder="поиск">
+        <select id="filter"></select>
+        <select id="sort"></select>
+      </div>
+      <div id="list-host"></div>
+    </section>
+
+    <section id="s-rare" hidden>
+      <div class="rare-head">
+        <span class="due" id="rare-line"></span>
+      </div>
+      <div id="rare-host"></div>
+    </section>
+
+    <section id="s-stats" hidden>
+      <div class="cards4" id="stat-cards"></div>
+      <h3 id="t-chart">Сохранено за последние 14 дней</h3>
+      <div class="chart" id="chart-added"></div>
+      <div class="days" id="chart-days"></div>
+      <h3 id="t-chart2">Повторено за последние 14 дней</h3>
+      <div class="chart" id="chart-rev"></div>
+      <div class="days" id="chart-days2"></div>
+      <h3 id="t-sources">Откуда слова</h3>
+      <div id="sources"></div>
+    </section>
+
+    <section id="s-export" hidden>
+      <div id="export-rows"></div>
+      <div class="note" id="export-note"></div>
+    </section>
+  </div>
+
+  <div id="print-root"></div>
+
+  <script src="ui-lang.js"></script>
+  <script src="study.js"></script>
+</body>
+</html>

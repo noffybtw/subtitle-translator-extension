@@ -1,0 +1,20 @@
+$ ls extension/_locales
+cs
+de
+en
+es
+fr
+id
+it
+ja
+ko
+pl
+pt_BR
+pt_PT
+ru
+tr
+uk
+zh_CN
+zh_TW
+$ node -e "console.log(require('fs').readdirSync('extension/_locales').length)"
+17

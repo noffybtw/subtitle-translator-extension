@@ -1,0 +1,43 @@
+// The public tree is the 1.21.0 store build: these tests pin the parts a reader of the
+// repo relies on (manifest surface and locales), so a drift from the store build shows up.
+'use strict';
+
+var test = require('node:test');
+var assert = require('node:assert/strict');
+var fs = require('fs');
+var path = require('path');
+var u = require('./unit.js');
+
+var manifest = JSON.parse(u.read('manifest.json'));
+
+test('manifest: version 1.21.0, MV3, permissions and hosts of the store build', function () {
+  assert.equal(manifest.manifest_version, 3);
+  assert.equal(manifest.version, '1.21.0');
+  assert.deepEqual(manifest.permissions, ['storage', 'activeTab', 'contextMenus']);
+  assert.deepEqual(manifest.host_permissions, ['https://api-free.deepl.com/*', 'https://api.deepl.com/*']);
+  assert.equal(manifest.background.service_worker, 'background.js');
+});
+
+test('manifest: every referenced file exists in extension/', function () {
+  var files = [manifest.background.service_worker, manifest.action.default_popup]
+    .concat(Object.values(manifest.icons));
+  manifest.content_scripts.forEach(function (cs) { files = files.concat(cs.js); });
+  files.forEach(function (f) {
+    assert.ok(fs.existsSync(path.join(u.EXT, f)), 'missing ' + f);
+  });
+});
+
+test('locales: each _locales folder has messages.json with extName and extDesc, default locale present', function (t) {
+  var dir = path.join(u.EXT, '_locales');
+  var locales = fs.readdirSync(dir).filter(function (n) {
+    return fs.existsSync(path.join(dir, n, 'messages.json'));
+  });
+  t.diagnostic('locales: ' + locales.length);
+  assert.equal(locales.length, 17);
+  assert.ok(locales.indexOf(manifest.default_locale) !== -1);
+  locales.forEach(function (n) {
+    var m = JSON.parse(fs.readFileSync(path.join(dir, n, 'messages.json'), 'utf8'));
+    assert.ok(m.extName && m.extName.message, n + ': extName');
+    assert.ok(m.extDesc && m.extDesc.message, n + ': extDesc');
+  });
+});

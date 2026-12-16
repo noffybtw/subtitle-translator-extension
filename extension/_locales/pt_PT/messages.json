@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - Traduza legendas de vídeo ao passar o rato"
+  },
+  "extDesc": {
+    "message": "Passe o rato por uma palavra da legenda e veja a tradução. Guarde palavras com a frase, cartões, exportação Anki. Grátis, IA local."
+  },
+  "menuTranslatePage": {
+    "message": "Traduzir página",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Remover tradução da página",
+    "description": "The same context menu item after the page was translated."
+  }
+}

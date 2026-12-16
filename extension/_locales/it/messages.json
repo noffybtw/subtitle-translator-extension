@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - Traduci i sottotitoli dei video col mouse"
+  },
+  "extDesc": {
+    "message": "Passa il mouse su una parola dei sottotitoli e vedi la traduzione. Salva parole con la frase, flashcard, Anki. Gratis, IA locale."
+  },
+  "menuTranslatePage": {
+    "message": "Traduci la pagina",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Rimuovi la traduzione della pagina",
+    "description": "The same context menu item after the page was translated."
+  }
+}

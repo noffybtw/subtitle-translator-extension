@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - переклад субтитрів у відео наведенням"
+  },
+  "extDesc": {
+    "message": "Наведи на слово в субтитрах - побачиш переклад. Зберігай слова з фразою, картки, експорт в Anki. Безкоштовно, ШІ на пристрої."
+  },
+  "menuTranslatePage": {
+    "message": "Перекласти сторінку",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Прибрати переклад сторінки",
+    "description": "The same context menu item after the page was translated."
+  }
+}

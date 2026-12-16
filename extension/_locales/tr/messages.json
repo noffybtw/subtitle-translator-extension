@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - Video altyazılarını fareyle üzerine gelerek çevir"
+  },
+  "extDesc": {
+    "message": "Altyazıdaki kelimenin üzerine gel, çevirisini gör. Kelimeleri cümleyle kaydet, kartlar, Anki'ye aktar. Ücretsiz, cihazda yapay zekâ."
+  },
+  "menuTranslatePage": {
+    "message": "Sayfayı çevir",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Sayfa çevirisini kaldır",
+    "description": "The same context menu item after the page was translated."
+  }
+}

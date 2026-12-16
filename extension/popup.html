@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="theme-boot.js"></script>
+<link rel="stylesheet" href="ui.css">
+<style>
+  /* Popup: a narrow column, so everything lives in one column as grouped
+     cards - like a settings list, not a set of tiles. */
+  body { width: 300px; padding: 14px 16px 16px; font-size: 13px; }
+
+  h1 {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 15px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 12px;
+  }
+  h1 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+
+  .group { margin-bottom: 12px; }
+  .group > .caption { margin: 0 0 6px 2px; }
+  /* The group caption is a sentence, not a label: all caps on a phrase with brackets
+     reads as shouting. */
+  .glabel { margin: 0 0 6px 2px; color: var(--text-2); font-size: 11px; line-height: 1.35; }
+
+  /* Grouped list: rows inside one surface, separated by a hairline,
+     not three separate plates with gaps between them. */
+  .rows { padding: 2px 12px; }
+  .row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 8px 0; border-top: 1px solid var(--edge);
+  }
+  .row:first-child { border-top: 0; }
+  .row .k { color: var(--text-2); }
+  .row .v { font-weight: 600; text-align: right; }
+  .v.ok { color: var(--ok); }
+  .v.warn { color: var(--accent-text); }
+  .v.bad { color: var(--bad); }
+  /* "Unavailable" without red when nothing is broken: the browser or computer
+     simply cannot do it. Red is kept for failures. The line under the rows
+     gives the reason in plain words. */
+  .v.off { color: var(--text-2); }
+  /* The hint sits right under the engine rows, like the notes under "Rare words":
+     no line between a row and its explanation, the line comes before the next row. The color is one
+     step brighter than those notes: this is not a feature description but the reason it is missing. */
+  #status-hint {
+    margin: 0; padding: 0 0 8px;
+    color: var(--text-2); font-size: 11px; line-height: 1.4; text-wrap: pretty;
+  }
+  /* While the popup is open this number grows only because a word was saved in
+     a video tab: the popup itself can only decrease it. The highlight is the
+     confirmation of that click - it is seen peripherally, and the row does
+     not move. The flag is in data- because the className of this element
+     is rewritten on every render. There is no final keyframe on purpose: the color
+     returns to the element's own color, not to a hard-coded token. */
+  #v-words[data-bump] { animation: v-bump 700ms linear; }
+  @keyframes v-bump { 0%, 35% { color: var(--accent-text); } }
+
+  button.wide { width: 100%; }
+  .buttons { display: flex; gap: 8px; }
+  .buttons button { flex: 1; padding: 7px 0; }
+
+  .segmented.theme { display: flex; width: 100%; }
+  .segmented.theme button { flex: 1; padding: 6px 4px; }
+
+  .vocab { display: none; margin-top: 10px; }
+  /* Opening the list pushes down everything below it at once - site, DeepL key,
+     hotkeys, two hundred pixels in one frame. Only the list itself fades in:
+     then it is visible what arrived and what merely moved. Otherwise both events
+     happen at the same time and there is nothing to tell them apart.
+     Height is not animated on purpose: the popup window follows the document height, and
+     a height transition would make Chrome resize the window every frame. */
+  .vocab.open { display: block; animation: vocab-in var(--t-move) var(--ease); }
+  @keyframes vocab-in { from { opacity: 0; translate: 0 -6px; } }
+  .vocab input.q { width: 100%; }
+  #list { max-height: 190px; overflow-y: auto; margin-top: 6px; }
+  #list .item {
+    display: flex; align-items: baseline; gap: 6px; padding: 5px 2px;
+    border-bottom: 1px solid var(--edge);
+  }
+  #list .item.ph { border-left: 2px solid var(--accent); padding-left: 6px; }
+  #list .w { flex: 0 1 auto; font-weight: 600; word-break: break-word; }
+  #list .t { flex: 1 1 auto; color: var(--text-2); font-size: 12px; word-break: break-word; }
+  /* ✕ deletes an entry with no way back, so the tap target is wider than the icon. It cannot
+     grow further - it would stick out of #list with overflow-y: auto and turn on scrolling. */
+  #list .x { width: 26px; height: 26px; line-height: 26px; font-size: 14px; }
+  #list .x::after { inset: -4px -2px -4px -6px; }
+  #list .none { color: var(--text-2); padding: 6px 2px; }
+
+  /* Site switch: the main thing here is the site name, so it is set in body text,
+     and the caption "On this site" sits above the row and does not fight it for width. */
+  .site .row { padding: 7px 0; gap: 8px; }
+  .site .host {
+    flex: 1 1 auto; min-width: 0; color: var(--text); font-weight: 600;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  button.site-toggle { flex: 0 0 auto; min-width: 88px; padding: 5px 10px; font-size: 12px; }
+  button.site-toggle[data-off="1"] { color: var(--bad); border-color: var(--bad); }
+  #site-note { padding: 0 0 8px; color: var(--text-3); font-size: 11px; line-height: 1.4; }
+  #site-list, #typing-sites { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 8px; }
+  #site-list .chip, #typing-sites .chip {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 4px 3px 9px;
+    color: var(--text-2); background: var(--surface-hi); border-radius: var(--r-pill);
+    font-size: 11px;
+  }
+  #site-list .chip button, #typing-sites .chip button {
+    flex: 0 0 auto; width: 16px; height: 16px; padding: 0; line-height: 15px;
+    color: var(--text-3); background: none; border: 0; border-radius: 50%;
+    cursor: pointer; font-size: 12px;
+  }
+  #site-list .chip button:hover, #typing-sites .chip button:hover { color: var(--bad); background: var(--bad-soft); }
+  /* 1.21: subtitle language of this site - the same choice as in ⚙ on the video. */
+  .site .row.srclang .k { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #site-src { flex: 1 1 0; min-width: 0; max-width: 160px; padding: 5px 6px; font-size: 12px; }
+  /* The button is in the row above, and its effect is a pill in another list below.
+     The appearance is that link: without it the list looks as if it had always
+     been like that. Only the host just turned off animates - the others were already there. */
+  #site-list .chip.in { animation: chip-in var(--t-move) var(--ease); transform-origin: left center; }
+  @keyframes chip-in { from { opacity: 0; scale: 0.92; } }
+
+  /* The key is long and the column narrow: the field takes the whole line, the buttons go under it.
+     With three in one row the field had eight characters left. */
+  .deeplrow { padding: 9px 0 0; }
+  .deeplrow input { width: 100%; padding: 6px 9px; }
+  .deeplbtns { display: flex; gap: 6px; padding-top: 6px; }
+  .deeplbtns button { flex: 1; padding: 6px 0; font-size: 12px; }
+  #deepl-status { padding: 7px 0 8px; color: var(--text-3); font-size: 11px; line-height: 1.4; }
+  #deepl-status.ok { color: var(--ok); }
+  #deepl-status.warn { color: var(--accent-text); }
+  #deepl-status.bad { color: var(--bad); }
+  /* DeepL's answer comes from the network hundreds of milliseconds after the click, and until now
+     the line was simply replaced - no link to the button was visible, and "Save" has no
+     other sign of being done. The flag is in data-, not in a class: a test compares the class
+     of this block as a whole ('ok' / 'warn' / 'bad'). */
+  #deepl-status[data-in] { animation: status-in var(--t-move) var(--ease); }
+  @keyframes status-in { from { opacity: 0; translate: 0 -3px; } }
+
+  .hotkeys { color: var(--text-2); font-size: 12px; padding: 4px 12px 10px; }
+  .hotkeys b { color: var(--text); font-weight: 600; }
+  .hotkeys div { margin-bottom: 4px; }
+  .hotkeys div:last-child { margin-bottom: 0; }
+
+  /* Keys: the action label on the left, the combo as a button on the right. A click on the button
+     waits for a key press; while waiting, the button is highlighted with the accent. */
+  /* Hotkeys are one card. Users could not find the 11px caption above the list
+     (it was far too small): the summary itself is now the card title -
+     a full-height row, a keyboard icon, "Change" in the accent color and a chevron.
+     Hints are always visible, the editor expands between the row and them. */
+  .keyshead {
+    display: flex; align-items: center; gap: 8px; min-height: 36px; box-sizing: border-box;
+    padding: 8px 12px; cursor: pointer; list-style: none;
+    border-radius: calc(var(--r-lg) - 1px) calc(var(--r-lg) - 1px) 0 0;
+    transition: background-color var(--t-press) linear;
+  }
+  .keyshead::-webkit-details-marker { display: none; }
+  .keyshead:hover { background: var(--surface-hi); }
+  .keyshead:active { background: var(--surface-press); }
+  /* The row touches the card edges: the focus ring goes inward, otherwise it would lie on the border. */
+  .keyshead:focus-visible { outline-offset: -2px; }
+  .keyshead svg, .hk-open svg {
+    flex: 0 0 auto; width: 16px; height: 16px;
+    fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .keyshead .kg { color: var(--text-2); }
+  .keyshead .kl { flex: 1 1 auto; min-width: 0; color: var(--text); font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .keyshead .ke { flex: 0 0 auto; color: var(--accent-text); font-size: 12px; font-weight: 600; }
+  .keyshead .kc { width: 14px; height: 14px; margin-right: -2px; color: var(--accent-text); stroke-width: 1.75;
+    transition: rotate var(--t-move) var(--ease); }
+  .keysbox[open] .kc { rotate: 180deg; }
+  .keysbox[open] .ke { display: none; }
+  .keysedit { padding: 0 12px 12px; border-top: 1px solid var(--edge); scroll-margin-top: 52px; }
+  .keysedit .rows { padding: 0; }
+  .keysedit .keys-note { padding: 8px 0 0; }
+  .keysedit #keys-mac { padding: 8px 0 2px; }
+  .keyscard .hotkeys { padding: 6px 12px 10px; border-top: 1px solid var(--edge); }
+
+  /* Entry to the keys right in the header: the window is limited to 600px, and the keys card
+     ends up below the edge as soon as the word list is open. A link to the editor -
+     Chrome itself expands a collapsed details when the link target is inside it. */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; }
+  .top h1 { margin: 0; }
+  .hk-open {
+    flex: 0 0 auto; display: inline-grid; place-content: center;
+    width: 28px; height: 28px; margin: -5px -6px -5px 0;
+    color: var(--text-2); border-radius: var(--r-sm);
+    transition: color var(--t-press) linear, background-color var(--t-press) linear;
+  }
+  .hk-open:hover { color: var(--text); background: var(--surface-hi); }
+  .hk-open:active { background: var(--surface-press); }
+  /* 1.20: the bare icon became a chip button labelled "Keys". The title
+     in the header never wraps, the chip does not shrink. */
+  .top h1 { white-space: nowrap; min-width: 0; }
+  .hk-open.chip { flex: 0 0 auto; white-space: nowrap; width: auto; height: 26px; margin: 0; display: inline-flex;
+    align-items: center; gap: 6px; padding: 0 10px 0 8px; border-radius: var(--r-pill); background: var(--surface);
+    border: 1px solid var(--edge); color: var(--text); font-size: 12px; font-weight: 600; text-decoration: none; }
+  .hk-open.chip svg { width: 15px; height: 15px; color: var(--accent-text); }
+  .hk-open.chip:hover { background: var(--surface-hi); }
+  @media (prefers-reduced-motion: reduce) { .keyshead .kc { transition: none; } }
+
+  /* 1.21: "Typing translation". The popup is already taller than 600px, so the section is
+     collapsed like the keys: the summary itself is the title. Rows 2-4 are hidden while
+     the main switch is off. */
+  .tnew { flex: 0 0 auto; padding: 2px 7px; border-radius: var(--r-pill); background: var(--accent); color: var(--accent-ink);
+    font-size: 11px; font-weight: 600; line-height: 1.3; }
+  .tset .row { min-height: 24px; }
+  .tset .optnote:last-child { padding-bottom: 0; }
+  .hk { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; }
+  .hk kbd { box-sizing: border-box; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; display: inline-grid; place-items: center;
+    font: 600 12px/1 var(--font); color: var(--text); background: var(--surface-hi); border: 1px solid var(--edge); box-shadow: 0 1px 0 var(--edge); }
+  .hk .knone, .hk .kpress { color: var(--text-3); font-size: 12px; }
+  .hk .kpress { color: var(--accent-text); font-weight: 600; }
+  .lnk { margin-left: 6px; height: 24px; padding: 0 4px; border: 0; border-radius: 6px; background: none; color: var(--accent-text);
+    font: 600 12px/1 var(--font); cursor: pointer; }
+  .lnk:hover, .lnk[data-rec="1"] { background: var(--surface-hi); }
+  .langs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+  .opts .langs select { width: 100%; min-width: 0; }
+  .langs .arr { color: var(--text-3); font-size: 13px; }
+  #typing-note { padding: 0 0 8px; }
+  .keys .row { padding: 5px 0; }
+  .keys .k { font-size: 12px; line-height: 1.3; }
+  button.key {
+    flex: 0 0 auto; min-width: 74px; padding: 4px 8px; font-size: 12px;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  button.key[data-empty="1"] { color: var(--text-3); }
+  button.key[data-rec="1"] { color: var(--accent-text); border-color: var(--accent); }
+  .keys-note { min-height: 0; padding: 6px 2px 0; color: var(--text-3); font-size: 11px; line-height: 1.4; }
+  .keys-note:empty { display: none; }
+  .keys-note.bad { color: var(--bad); }
+  #keys-mac { padding: 0 2px 6px; }
+  button.keys-reset { margin-top: 8px; padding: 6px 0; font-size: 12px; }
+
+  /* hidden on the row is overridden by its display: flex - give the attribute its force back. */
+  [hidden] { display: none !important; }
+  /* The whole checkbox row is the tap target, as in the video panel. */
+  .opts .row.chk { cursor: pointer; }
+  .opts .row.chk input { flex: 0 0 auto; }
+  .opts .row.stack { flex-direction: column; align-items: stretch; gap: 6px; }
+  .opts select { width: 100%; padding: 5px 6px; font-size: 12px; }
+  .optnote { padding: 0 0 8px; color: var(--text-3); font-size: 11px; line-height: 1.4; }
+
+  .support { margin-top: 12px; text-align: center; color: var(--text-3); font-size: 12px; }
+  .support a { color: var(--accent-text); text-decoration: none; }
+  .support a:hover { text-decoration: underline; }
+  /* Link to the data source in the hint: hint color with an underline,
+     text color on hover. The accent here would compete with the row label. */
+  .optnote a { color: inherit; text-decoration: underline; }
+  .optnote a:hover { color: var(--text); }
+  /* 1.20: the review request - a card under the header, above the status. */
+  .ask { margin: 0 0 12px; padding: 12px 12px 10px; border-radius: var(--r-lg); overflow: hidden; }
+  .ask-t { display: flex; align-items: center; gap: 7px; margin: 0 0 4px; font-size: 13px; font-weight: 650; color: var(--text); }
+  .ask-t::before { content: ""; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .ask-x { margin: 0 0 10px; font-size: 12px; line-height: 1.4; color: var(--text-2); }
+  .ask-b { display: flex; align-items: center; gap: 6px; }
+  .ask-b button { height: 28px; padding: 0 10px; border-radius: var(--r-sm); font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap;
+    border: 1px solid var(--edge); background: var(--surface-hi); color: var(--text); cursor: pointer; }
+  .ask-b .y { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .ask-b .t { margin-left: auto; padding: 0 2px; background: none; border-color: transparent; color: var(--text-2); }
+  /* Closing: the height collapses and the card fades out in 180 ms. */
+  .ask.closing { transition: height 180ms ease, opacity 180ms linear, margin 180ms ease, padding 180ms ease;
+    height: 0 !important; opacity: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; }
+  /* 1.20: "Share" - a text button without a background under the row of buttons. */
+  .share { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 32px; margin: -4px 0 10px;
+    border: 0; border-radius: var(--r-sm); background: none; color: var(--accent-text); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .share svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .share:hover { background: var(--surface-hi); }
+  .share.done { color: var(--ok); }
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1><span class="dot"></span>Subtitle Translator</h1>
+    <a class="hk-open chip" id="hk-open" href="#keys-edit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.75h9.5a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5h-9.5a1.5 1.5 0 0 1-1.5-1.5v-5.5a1.5 1.5 0 0 1 1.5-1.5zM5 6.75h.01M8 6.75h.01M11 6.75h.01M5.5 9.5h5"/></svg><span id="hk-label">Shortcuts</span></a>
+  </div>
+
+  <!-- 1.20: review request. reviewAskShow() in popup.js decides whether it shows. -->
+  <div class="ask surface" id="ask" role="region" aria-labelledby="ask-t" hidden>
+    <p class="ask-t" id="ask-t">Rate Subtitle Translator</p>
+    <p class="ask-x" id="ask-x"></p>
+    <div class="ask-b"><button type="button" class="y" id="ask-rate">Rate</button><button type="button" id="ask-later">Later</button><button type="button" class="t" id="ask-never">Don't show again</button></div>
+  </div>
+
+  <div class="group">
+    <div class="surface rows">
+      <div class="row"><span class="k" id="l-translator">Translator</span><span class="v" id="v-translator">…</span></div>
+      <div class="row"><span class="k" id="l-model">AI explain</span><span class="v" id="v-model">…</span></div>
+      <p id="status-hint" hidden></p>
+      <div class="row"><span class="k" id="l-words">Saved words</span><span class="v" id="v-words">…</span></div>
+    </div>
+  </div>
+
+  <div class="group">
+    <button id="btn-study" class="b primary wide">Study</button>
+  </div>
+
+  <div class="group buttons">
+    <button id="btn-export" class="b">Export</button>
+    <button id="btn-list" class="b">List</button>
+    <button id="btn-clear" class="b">Clear</button>
+  </div>
+  <!-- 1.20: quiet "Share" button. It only copies text to the clipboard -
+       it sends nothing itself: the store forbids sending messages on the user's behalf. -->
+  <button id="btn-share" class="share" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path id="share-ico" d="M8 10V2.5M5.25 5.25L8 2.5l2.75 2.75M4.5 7.5H4a1 1 0 0 0-1 1v4.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8.5a1 1 0 0 0-1-1h-.5"/></svg><span id="share-label" aria-live="polite">Share with a friend</span></button>
+
+  <div class="vocab" id="vocab">
+    <input type="search" class="q" id="q" autocomplete="off">
+    <div id="list"></div>
+  </div>
+
+  <div class="group">
+    <div class="glabel" id="l-theme">Theme</div>
+    <nav class="segmented theme" id="theme">
+      <button type="button" data-theme-value="auto" id="th-auto">System</button>
+      <button type="button" data-theme-value="light" id="th-light">Light</button>
+      <button type="button" data-theme-value="dark" id="th-dark">Dark</button>
+    </nav>
+  </div>
+
+  <div class="group">
+    <div class="glabel" id="l-features">Features</div>
+    <div class="surface rows opts">
+      <div class="row stack"><label class="k" id="l-uilang" for="ui-lang">Interface language</label><select id="ui-lang"></select></div>
+      <label class="row chk"><span class="k" id="l-rare">Rare words</span><input type="checkbox" id="opt-rare" role="switch"></label>
+      <div class="optnote" id="n-rare"></div>
+      <label class="row chk" id="row-web" hidden><span class="k" id="l-web">Translate on websites</span><input type="checkbox" id="opt-web" role="switch"></label>
+      <div class="optnote" id="n-web" hidden></div>
+      <label class="row chk" id="row-ads"><span class="k" id="l-ads">Skip ads in videos</span><input type="checkbox" id="opt-ads" role="switch"></label>
+      <div class="optnote" id="n-ads"></div>
+    </div>
+  </div>
+
+  <!-- 1.21: typing translation. Storage - subtitle-translator:typing,
+       keys - the typing scope in keymap.js (not part of the shared list below). -->
+  <div class="group">
+    <div class="surface keyscard">
+      <details class="keysbox" id="typingbox">
+        <summary class="keyshead">
+          <svg class="kg" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3.25h10a1.25 1.25 0 0 1 1.25 1.25V10A1.25 1.25 0 0 1 13 11.25H7.25L4.5 13.5v-2.25H3A1.25 1.25 0 0 1 1.75 10V4.5A1.25 1.25 0 0 1 3 3.25zM4.75 6.25h6.5M4.75 8.5h4"/></svg>
+          <span class="kl" id="l-typing">Typing translation</span>
+          <span class="tnew" id="typing-new" hidden>New</span>
+          <svg class="kc" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.25 8 9.75l3.5-3.5"/></svg>
+        </summary>
+        <div class="keysedit opts tset" id="typing-edit">
+          <div class="rows">
+            <label class="row chk"><span class="k" id="l-typing-on">Translate as I type</span><input type="checkbox" id="opt-typing" role="switch"></label>
+            <div class="optnote" id="n-typing"></div>
+            <div class="optnote" id="n-typing-privacy"></div>
+            <div class="row" id="row-typing-key" hidden><span class="k" id="l-typing-key">Key</span><span class="hk"><span class="hk" id="typing-key"></span><button class="lnk" type="button" id="btn-typing-key" data-action="typeTranslate">Change</button></span></div>
+            <label class="row chk" id="row-typing-auto" hidden><span class="k" id="l-typing-auto">Auto</span><input type="checkbox" id="opt-typing-auto" role="switch"></label>
+            <div class="optnote" id="n-typing-auto" hidden></div>
+            <div class="row" id="row-typing-autokey" hidden><span class="k" id="l-typing-autokey">Auto key</span><span class="hk"><span class="hk" id="typing-autokey"></span><button class="lnk" type="button" id="btn-typing-autokey" data-action="typeAuto">Change</button></span></div>
+            <div class="keys-note" id="typing-note" role="status" aria-live="polite"></div>
+            <div class="row stack" id="row-typing-langs" hidden><span class="k" id="l-typing-langs">Languages</span><div class="langs"><select id="typing-from"></select><span class="arr" aria-hidden="true">→</span><select id="typing-to"></select></div></div>
+            <div id="typing-sites" hidden></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="group site">
+    <div class="glabel" id="l-site">On this site</div>
+    <div class="surface rows">
+      <div class="row">
+        <span class="host" id="site-host"></span>
+        <button id="btn-site" class="b site-toggle">On</button>
+      </div>
+      <div id="site-note"></div>
+      <div id="site-list"></div>
+      <div class="row srclang" id="row-srclang" hidden><label class="k" id="l-srclang" for="site-src">Subtitle language</label><select id="site-src"></select></div>
+    </div>
+  </div>
+
+  <div class="group deepl">
+    <div class="glabel" id="l-deepl">DeepL API key</div>
+    <div class="surface rows">
+      <div class="deeplrow">
+        <input type="password" id="deepl-key" placeholder="xxxxxxxx-xxxx-…:fx" autocomplete="off">
+      </div>
+      <div class="deeplbtns">
+        <button id="btn-deepl" class="b">Save</button>
+        <button id="btn-deepl-clear" class="b">Remove</button>
+      </div>
+      <div id="deepl-status"></div>
+    </div>
+  </div>
+
+  <!-- Eleven key rows made the popup twice as long, and they are rarely changed:
+       the editor is collapsed, the card's title row opens it. The hints under it
+       are always visible. -->
+  <div class="group">
+    <div class="surface keyscard">
+      <details class="keysbox" id="keysbox">
+        <summary class="keyshead">
+          <svg class="kg" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 3.75h9.5a1.5 1.5 0 0 1 1.5 1.5v5.5a1.5 1.5 0 0 1-1.5 1.5h-9.5a1.5 1.5 0 0 1-1.5-1.5v-5.5a1.5 1.5 0 0 1 1.5-1.5zM5 6.75h.01M8 6.75h.01M11 6.75h.01M5.5 9.5h5"/></svg>
+          <span class="kl" id="l-keys">Keyboard shortcuts</span>
+          <span class="ke" id="l-keys-edit">Edit</span>
+          <svg class="kc" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 6.25 8 9.75l3.5-3.5"/></svg>
+        </summary>
+        <div class="keysedit" id="keys-edit">
+          <div class="keys-note" id="keys-mac" hidden></div>
+          <div class="rows keys" id="keys"></div>
+          <div class="keys-note" id="keys-note" role="status" aria-live="polite"></div>
+          <button id="btn-keys-reset" class="b wide keys-reset">Reset to defaults</button>
+        </div>
+      </details>
+      <div class="hotkeys" id="hotkeys"></div>
+    </div>
+  </div>
+
+  <div class="support"><a id="l-support" href="https://boosty.to/noffybtw" target="_blank" rel="noopener"></a> · <a id="l-kofi" href="https://ko-fi.com/noffybtw" target="_blank" rel="noopener">Ko-fi</a></div>
+
+  <script src="features.js"></script>
+  <script src="ui-lang.js"></script>
+  <script src="keymap.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

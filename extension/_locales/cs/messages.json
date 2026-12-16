@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - překlad titulků ve videu najetím myší"
+  },
+  "extDesc": {
+    "message": "Najeď na slovo v titulcích a uvidíš překlad. Ukládej slova i s větou, kartičky, export do Anki. Zdarma, AI přímo v zařízení."
+  },
+  "menuTranslatePage": {
+    "message": "Přeložit stránku",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Odebrat překlad stránky",
+    "description": "The same context menu item after the page was translated."
+  }
+}

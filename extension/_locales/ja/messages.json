@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - 動画の字幕をマウスオーバーで翻訳"
+  },
+  "extDesc": {
+    "message": "字幕の単語にマウスを乗せると翻訳を表示。例文つきで単語を保存、フラッシュカード、Anki へエクスポート。無料、端末内 AI。"
+  },
+  "menuTranslatePage": {
+    "message": "ページを翻訳",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "ページの翻訳を解除",
+    "description": "The same context menu item after the page was translated."
+  }
+}

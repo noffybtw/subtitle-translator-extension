@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - Translate Video Subtitles on Hover"
+  },
+  "extDesc": {
+    "message": "Hover any word in video subtitles to see its translation. Save words with the sentence, flashcards, Anki export. Free, on-device AI."
+  },
+  "menuTranslatePage": {
+    "message": "Translate page",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Remove page translation",
+    "description": "The same context menu item after the page was translated."
+  }
+}

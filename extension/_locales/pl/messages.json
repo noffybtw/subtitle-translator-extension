@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - tłumaczenie napisów w filmach po najechaniu"
+  },
+  "extDesc": {
+    "message": "Najedź na słowo w napisach - zobaczysz tłumaczenie. Zapisuj słowa ze zdaniem, fiszki, eksport do Anki. Za darmo, AI na urządzeniu."
+  },
+  "menuTranslatePage": {
+    "message": "Przetłumacz stronę",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Usuń tłumaczenie strony",
+    "description": "The same context menu item after the page was translated."
+  }
+}

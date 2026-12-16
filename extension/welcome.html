@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="theme-boot.js"></script>
+<title>Subtitle Translator</title>
+<link rel="stylesheet" href="ui.css">
+<style>
+  body { padding: 46px 20px 60px; font-size: 15px; }
+  .wrap { max-width: 620px; margin: 0 auto; }
+
+  h1 { display: flex; align-items: center; gap: 13px; margin: 0 0 7px; }
+  h1 img { width: 36px; height: 36px; border-radius: 10px; }
+  .sub { color: var(--text-2); margin: 0 0 30px; }
+
+  .card { padding: 18px 20px; margin-bottom: 14px; }
+  .card h2 { font-size: 14px; line-height: 1.3; letter-spacing: 0.01em; margin: 0 0 9px; color: var(--accent-text); }
+  .card p { margin: 0 0 7px; color: var(--text-2); }
+  .card p:last-child { margin-bottom: 0; }
+
+  /* 1.20: "Five quick steps" - a line under the title and one list. */
+  .sub { font-size: 14px; margin: 0 0 12px; }
+  .steps { list-style: none; margin: 0 0 14px; padding: 4px 16px; border-radius: var(--r-xl); }
+  .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 12px 0; }
+  .steps li + li { border-top: 1px solid var(--edge); }
+  .steps .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-ink); font-size: 13px; font-weight: 700; }
+  .steps .req .n { background: none; box-shadow: inset 0 0 0 1.5px var(--edge-control); color: var(--text-2); }
+  .steps h2 { margin: 2px 0 3px; font-size: 15px; font-weight: 650; color: var(--text); }
+  .steps p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+  .steps kbd { display: inline-block; min-width: 20px; text-align: center; padding: 1px 6px; border-radius: 6px;
+    border: 1px solid var(--edge); border-bottom-width: 1px; box-shadow: 0 1px 0 var(--edge); font-size: 12px; font-weight: 600; }
+  /* The old cards - under a collapsed "More". */
+  .more { margin-bottom: 14px; }
+  .more > summary { cursor: pointer; margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+  .more > summary:hover { color: var(--text); }
+
+  kbd {
+    background: var(--surface-hi); border: 1px solid var(--edge); border-bottom-width: 2px;
+    border-radius: var(--r-xs); padding: 1px 6px; color: var(--text);
+    /* separately on purpose: in the font shorthand the family cannot be set to
+       inherit - Chrome dropped the whole declaration, and the chips fell back to 15px monospace */
+    font-family: inherit; font-size: 12px; line-height: 1.4; font-weight: 600;
+  }
+
+  /* 1.21: the "Download translation" card above the demo line. While
+     downloading there is no button: a cancel that may stop nothing in Chrome would be misleading. */
+  .dl { display: flex; align-items: center; gap: 16px; padding: 14px 16px; margin-bottom: 14px; }
+  .dl[hidden], .dl [hidden] { display: none !important; }
+  .dl-txt { flex: 1; min-width: 0; }
+  .dl-t { margin: 0; font-size: 15px; line-height: 1.3; font-weight: 650; color: var(--text); }
+  .dl-pair { margin-left: 6px; font-size: 12px; font-weight: 600; color: var(--text-2); white-space: nowrap; }
+  .dl-s { margin: 3px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-2); }
+  .dl-s.bad { color: var(--bad); }
+  .dl-act { flex: none; }
+  .dl-act .b { white-space: nowrap; }
+  .st-prog { margin-top: 8px; height: 6px; border-radius: 3px; overflow: hidden;
+    background: light-dark(rgba(0, 0, 0, .08), rgba(255, 255, 255, .12)); }
+  .st-prog i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width 200ms linear; }
+  .dl .ok { display: inline-block; width: 16px; height: 16px; margin: -3px 6px -3px 0; vertical-align: middle; color: var(--ok); }
+  @media (max-width: 480px) { .dl { flex-direction: column; align-items: stretch; } }
+
+  /* The demo is a video frame, not a page element: it is always dark,
+     because that is how it will be seen over a real player. */
+  .demo {
+    background: #0b0b0d; border-radius: var(--r-xl); padding: 36px 16px 24px;
+    text-align: center; margin-bottom: 14px; box-shadow: var(--shadow-md);
+  }
+  .line { font-size: 21px; line-height: 1.22; letter-spacing: -0.01em; font-weight: 600; color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+  .line .hl {
+    background: rgba(255,209,64,.32); box-shadow: inset 0 -2px 0 rgba(255,209,64,.9);
+    border-radius: 3px; padding: 0 2px; cursor: help;
+  }
+  /* 1.21: the line is live - each word is a separate element; the hovered one is highlighted. */
+  /* The word padding is cancelled by a negative margin: the highlight is wider than the word, but the line does not spread. */
+  .line .w { border-radius: 3px; padding: 0 2px; margin: 0 -2px; cursor: default; outline: none; }
+  .line .w.live { cursor: help; }
+  .line .w.hint, .line .w.live:hover, .line .w.live:focus-visible, .line .w.on {
+    background: rgba(255,209,64,.32); box-shadow: inset 0 -2px 0 rgba(255,209,64,.9); }
+  .line .w:focus-visible { box-shadow: 0 0 0 2px #ffd140; }
+  /* The hint is pinned to the bottom of its slot and grows upward: the line under it does not jump, otherwise the word
+     would move from under the cursor and the hint would fade by itself. */
+  .tipslot { position: relative; height: 84px; }
+  .tipslot .tip { position: absolute; left: 50%; bottom: 14px; translate: -50% 0; width: max-content; max-width: 100%;
+    box-sizing: border-box; margin-bottom: 0; visibility: hidden; opacity: 0; }
+  .tipslot .tip.on { visibility: visible; opacity: 1; transition: opacity 90ms linear; }
+  .demo-hint { margin: 14px 0 0; font-size: 13px; color: #adb2b9; }
+  /* The same hint as on the video: material, light rim, the same radius. */
+  .tip {
+    position: relative; display: inline-block; margin-bottom: 14px;
+    /* Under the hint here is the flat fill of .demo, not a video frame: blurring such a
+       background gives back the same color and only adds a needless compositing layer. */
+    background: rgba(24,24,27,.76);
+    border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 9px 14px;
+    text-align: left;
+    /* The rim is an inset shadow, as in the overlay: a 1px pseudo-element stuck out
+       past the rounding - at that height border-radius collapses to zero. */
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 30px rgba(0,0,0,.6);
+  }
+  .tip .w { font-size: 11px; color: #adb2b9; font-weight: 500; letter-spacing: .02em; }
+  .tip .t { font-size: 15px; font-weight: 650; color: #fff; }
+  .tip .p {
+    font-size: 12px; color: #d2d6da; border-top: 1px solid rgba(255,255,255,.1);
+    margin-top: 7px; padding-top: 7px;
+  }
+
+  /* The page is opened exactly once, and the first thing it must convey is
+     the reading order: name, promise, video frame. Arriving from top to bottom sets this
+     order with motion, not only with layout. It is the only place in the extension
+     where such a staircase is justified: the other surfaces are opened every day. */
+  h1, .sub, .dl, .demo { animation: hello 240ms var(--ease) backwards; }
+  .sub { animation-delay: 60ms; }
+  .dl { animation-delay: 90ms; }
+  .demo { animation-delay: 120ms; }
+  @keyframes hello { from { opacity: 0; translate: 0 10px; } }
+
+  /* Inside the frame there is a story of its own, and it must start after the frame
+     itself has arrived: the hint comes after the word, not together with it.
+     Together is a picture, after is cause and effect. */
+  .demo .line .w.hint { animation: demo-hl 200ms var(--ease) 400ms both; }
+  @keyframes demo-hl {
+    from { background: rgba(255,209,64,0); box-shadow: inset 0 -2px 0 rgba(255,209,64,0); }
+  }
+
+  /* Four steps arrive one by one while the demo plays in the frame above:
+     the page is read top to bottom once. Indexes count from the children of .wrap:
+     h1, .sub, .demo, then the cards. The footer moves with the last one: the cards
+     keep their place but are transparent, otherwise it would hang alone under emptiness. */
+  .card, .foot { animation: card-in 220ms var(--ease) backwards; }
+  .card:nth-child(4) { animation-delay: 340ms; }
+  .card:nth-child(5) { animation-delay: 380ms; }
+  .card:nth-child(6) { animation-delay: 420ms; }
+  .card:nth-child(7) { animation-delay: 460ms; }
+  .foot { animation-delay: 460ms; }
+  @keyframes card-in { from { opacity: 0; translate: 0 6px; } }
+
+  .foot { color: var(--text-3); font-size: 13px; margin-top: 22px; }
+  .foot a { color: var(--accent-text); text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><img src="icons/icon48.png" alt=""><span id="t-title"></span></h1>
+  <p class="sub" id="t-sub"></p>
+
+  <!-- 1.20: five steps in one list; step 5 is a requirement, not an action. -->
+  <ol class="steps surface" id="steps">
+    <li><span class="n">1</span><div><h2 id="t-st1h"></h2><p id="t-st1"></p></div></li>
+    <li><span class="n">2</span><div><h2 id="t-st2h"></h2><p id="t-st2"></p></div></li>
+    <li><span class="n">3</span><div><h2 id="t-st3h"></h2><p id="t-st3"></p></div></li>
+    <li><span class="n">4</span><div><h2 id="t-st4h"></h2><p id="t-st4"></p></div></li>
+    <li class="req"><span class="n">5</span><div><h2 id="t-st5h"></h2><p id="t-st5"></p></div></li>
+  </ol>
+
+  <!-- 1.21: the pack is downloaded here, on a button (user gesture), progress through downloadprogress. -->
+  <section class="surface dl" id="dl" data-state="check" aria-labelledby="dl-title" aria-busy="false" hidden>
+    <div class="dl-txt">
+      <p class="dl-t"><span id="dl-title"></span><span class="dl-pair" id="dl-pair"></span></p>
+      <div class="st-prog" id="dl-bar" role="progressbar" aria-labelledby="dl-title" aria-valuemin="0" aria-valuemax="100" hidden><i></i></div>
+      <p class="dl-s" id="dl-text" aria-live="polite"></p>
+    </div>
+    <div class="dl-act"><button class="b primary" type="button" id="dl-btn" hidden></button></div>
+  </section>
+
+  <div class="demo">
+    <div class="tipslot">
+      <div class="tip" id="t-demo-tip" aria-live="polite">
+        <div class="w" id="t-demo-src"></div>
+        <div class="t" id="t-demo-word"></div>
+        <div class="p" id="t-demo-phrase" hidden></div>
+      </div>
+    </div>
+    <div class="line" id="t-demo-line" lang="en"></div>
+    <p class="demo-hint" id="t-demo-hint"></p>
+  </div>
+
+  <details class="more" id="more">
+  <summary id="t-more">More</summary>
+  <div class="surface card"><h2 id="t-s1h"></h2><div id="t-s1"></div></div>
+  <div class="surface card"><h2 id="t-s2h"></h2><div id="t-s2"></div></div>
+  <div class="surface card"><h2 id="t-s3h"></h2><div id="t-s3"></div></div>
+  <div class="surface card"><h2 id="t-s4h"></h2><div id="t-s4"></div></div>
+  </details>
+
+  <p class="foot" id="t-foot"></p>
+  <p class="foot"><a id="t-support" href="https://boosty.to/noffybtw" target="_blank" rel="noopener"></a> · <a href="https://ko-fi.com/noffybtw" target="_blank" rel="noopener">Ko-fi</a></p>
+</div>
+<script src="ui-lang.js"></script>
+<script src="keymap.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

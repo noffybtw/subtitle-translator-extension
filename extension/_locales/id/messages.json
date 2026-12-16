@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - Terjemahkan subtitle video saat kursor diarahkan"
+  },
+  "extDesc": {
+    "message": "Arahkan kursor ke kata di subtitle, lihat terjemahannya. Simpan kata beserta kalimat, kartu hafalan, ekspor Anki. Gratis, AI lokal."
+  },
+  "menuTranslatePage": {
+    "message": "Terjemahkan halaman",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "Hapus terjemahan halaman",
+    "description": "The same context menu item after the page was translated."
+  }
+}

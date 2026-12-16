@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - 마우스를 올려 영상 자막 번역"
+  },
+  "extDesc": {
+    "message": "자막 속 단어에 마우스를 올리면 바로 번역해 줍니다. 예문과 함께 단어 저장, 플래시카드, Anki 내보내기. 무료, 기기 내 AI."
+  },
+  "menuTranslatePage": {
+    "message": "페이지 번역",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "페이지 번역 제거",
+    "description": "The same context menu item after the page was translated."
+  }
+}

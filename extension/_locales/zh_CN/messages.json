@@ -1,0 +1,16 @@
+{
+  "extName": {
+    "message": "Subtitle Translator - 鼠标悬停即时翻译视频字幕"
+  },
+  "extDesc": {
+    "message": "鼠标悬停在字幕单词上即可查看翻译。连同例句保存单词、闪卡复习、导出到 Anki。免费，设备端 AI。"
+  },
+  "menuTranslatePage": {
+    "message": "翻译页面",
+    "description": "Context menu item: translate the page bilingually (each paragraph keeps its original)."
+  },
+  "menuUndoPage": {
+    "message": "移除页面翻译",
+    "description": "The same context menu item after the page was translated."
+  }
+}

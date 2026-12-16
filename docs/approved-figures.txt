@@ -1,0 +1,4 @@
+# Store figures quoted in README.md without a docs/RESULTS.md row (check_results.py --approved).
+# They come from the Chrome Web Store dashboard and listing, not from a command in this repo.
+2,000+ installs
+4.8 rating
