@@ -1,0 +1,2839 @@
+TAP version 13
+# Subtest: bad sample: <img onerror> cue text is painted as text, no HTML sink is touched
+ok 1 - bad sample: <img onerror> cue text is painted as text, no HTML sink is touched
+  ---
+  duration_ms: 19.718844
+  type: 'test'
+  ...
+# elements created under the line: ["SPAN","SPAN","SPAN","SPAN","SPAN"]
+# Subtest: bad sample through the cue cleaner: an escaped tag stays literal text in the line
+ok 2 - bad sample through the cue cleaner: an escaped tag stays literal text in the line
+  ---
+  duration_ms: 3.176502
+  type: 'test'
+  ...
+# elements created under the line: ["SPAN","SPAN","SPAN","SPAN","SPAN"]
+# Subtest: bad sample as a raw tag in a cue: the cleaner drops the tag, nothing reaches the DOM as markup
+ok 3 - bad sample as a raw tag in a cue: the cleaner drops the tag, nothing reaches the DOM as markup
+  ---
+  duration_ms: 1.852991
+  type: 'test'
+  ...
+# Subtest: bad sample in the DUAL translation line: a translation holding markup is set as text
+ok 4 - bad sample in the DUAL translation line: a translation holding markup is set as text
+  ---
+  duration_ms: 13.761905
+  type: 'test'
+  ...
+# Subtest: bad sample in the DUAL translation line from the phrase cache: a cached translation holding markup is set as text
+ok 5 - bad sample in the DUAL translation line from the phrase cache: a cached translation holding markup is set as text
+  ---
+  duration_ms: 1.811637
+  type: 'test'
+  ...
+# Subtest: tokenizer keeps every character of a hostile cue (nothing is lost or reinterpreted)
+ok 6 - tokenizer keeps every character of a hostile cue (nothing is lost or reinterpreted)
+  ---
+  duration_ms: 1.599812
+  type: 'test'
+  ...
+# Subtest: cue cleaner: karaoke timestamps, style tags and entities
+ok 7 - cue cleaner: karaoke timestamps, style tags and entities
+  ---
+  duration_ms: 1.573911
+  type: 'test'
+  ...
+# Subtest: manifest: version 1.21.0, MV3, permissions and hosts of the store build
+ok 8 - manifest: version 1.21.0, MV3, permissions and hosts of the store build
+  ---
+  duration_ms: 2.681659
+  type: 'test'
+  ...
+# Subtest: manifest: every referenced file exists in extension/
+ok 9 - manifest: every referenced file exists in extension/
+  ---
+  duration_ms: 0.913313
+  type: 'test'
+  ...
+# Subtest: locales: each _locales folder has messages.json with extName and extDesc, default locale present
+ok 10 - locales: each _locales folder has messages.json with extName and extDesc, default locale present
+  ---
+  duration_ms: 8.063217
+  type: 'test'
+  ...
+# locales: 17
+# Subtest: features: typed text to DeepL stays off in this build (deepl-user-text)
+ok 11 - features: typed text to DeepL stays off in this build (deepl-user-text)
+  ---
+  duration_ms: 3.643006
+  type: 'test'
+  ...
+# tokenizer
+#   ok   a number is one token: "45,000" in "It cost 45,000 dollars.» -> ["45,000"]
+#   ok   the digits of a number did not become words: ["It","cost","dollars"]
+#   ok   tokens join back without loss: It cost 45,000 dollars.
+#   ok   a number is one token: "1.5" in "About 1.5 million» -> ["1.5"]
+#   ok   the digits of a number did not become words: ["About","million"]
+#   ok   tokens join back without loss: About 1.5 million
+#   ok   a number is one token: "3,5" in "Er kostet 3,5 Euro» -> ["3,5"]
+#   ok   the digits of a number did not become words: ["Er","kostet","Euro"]
+#   ok   tokens join back without loss: Er kostet 3,5 Euro
+#   ok   a number is one token: "10:30" in "Meet me at 10:30 tomorrow» -> ["10:30"]
+#   ok   the digits of a number did not become words: ["Meet","me","at","tomorrow"]
+#   ok   tokens join back without loss: Meet me at 10:30 tomorrow
+#   ok   a number is one token: "2024-25" in "the 2024-25 season» -> ["2024-25"]
+#   ok   the digits of a number did not become words: ["the","season"]
+#   ok   tokens join back without loss: the 2024-25 season
+#   ok   a number is one token: "$1,200" in "only $1,200 left» -> ["$1,200"]
+#   ok   the digits of a number did not become words: ["only","left"]
+#   ok   tokens join back without loss: only $1,200 left
+#   ok   a number is one token: "50%" in "a 50% chance» -> ["50%"]
+#   ok   the digits of a number did not become words: ["a","chance"]
+#   ok   tokens join back without loss: a 50% chance
+#   ok   a number is one token: "1,000,000" in "1,000,000 views» -> ["1,000,000"]
+#   ok   the digits of a number did not become words: ["views"]
+#   ok   tokens join back without loss: 1,000,000 views
+#   ok   a number is one token: "1/2" in "half is 1/2» -> ["1/2"]
+#   ok   the digits of a number did not become words: ["half","is"]
+#   ok   tokens join back without loss: half is 1/2
+#   ok   a number is one token: "100€" in "it costs 100€» -> ["100€"]
+#   ok   the digits of a number did not become words: ["it","costs"]
+#   ok   tokens join back without loss: it costs 100€
+#   ok   a number is one token: "£3.50" in "£3.50 please» -> ["£3.50"]
+#   ok   the digits of a number did not become words: ["please"]
+#   ok   tokens join back without loss: £3.50 please
+#   ok   a number is one token: "3.14.15" in "3.14.15» -> ["3.14.15"]
+#   ok   the digits of a number did not become words: []
+#   ok   tokens join back without loss: 3.14.15
+#   ok   words around the number in place: ["It","cost","dollars"]
+#   ok   a comma with a space does not glue numbers: ["5","6","7"]
+#   ok   a sentence-final period does not stick to the number
+#   ok   abbreviations with periods are cut as before
+#   ok   an apostrophe inside a word, as before
+#   ok   "10-year-old" stays one word, as before
+#   ok   alphanumeric tokens stay words: ["the","1990s","and","the","4th","of","July","COVID-19"]
+#   ok   a currency sign and percent stick only to digits
+#   ok   Cyrillic: words and the number separately
+#   ok   Cyrillic: the number is one token
+#   ok   isWordChar did not change
+# keymap
+#   ok   default mode = Alt+KeyS (as in 1.13)
+#   ok   default replay = Alt+KeyR (as in 1.13)
+#   ok   default saveLine = Alt+KeyA (as in 1.13)
+#   ok   default undo = Alt+KeyZ (as in 1.13)
+#   ok   default explain = Alt+KeyE (as in 1.13)
+#   ok   default speak = Alt+KeyD (as in 1.13)
+#   ok   new actions have no default key - nothing is intercepted for existing users
+#   ok   save on site defaults to Alt+S
+#   ok   the default table has no conflicts: []
+#   ok   no key in storage - defaults
+#   ok   garbage in storage is dropped instead of breaking the table
+#   ok   saved differences are laid over the defaults
+#   ok   only differences go to storage: {"explain":"Ctrl+Shift+KeyX","speak":""}
+#   ok   the default table is an empty diff
+#   ok   modifiers in one order
+#   ok   Alt+E label
+#   ok   label with a digit
+#   ok   arrow label
+#   ok   an empty combo - an empty label
+#   ok   Windows: not a Mac
+#   ok   Windows: the Alt+E label unchanged
+#   ok   Windows: all modifiers unchanged
+#   ok   Linux: not a Mac
+#   ok   Linux: the Alt+E label unchanged
+#   ok   Linux: all modifiers unchanged
+#   ok   without navigator - not a Mac
+#   ok   Mac by userAgentData
+#   ok   Mac (userAgentData): ⌥ Option+E
+#   ok   Mac by navigator.platform
+#   ok   Mac (navigator.platform): ⌥ Option+E
+#   ok   Mac by userAgent
+#   ok   Mac (userAgent): ⌥ Option+E
+#   ok   Mac: ⌘ Cmd
+#   ok   Mac: ⌃ Ctrl and ⇧ Shift
+#   ok   Mac: all modifiers in order
+#   ok   Mac: an empty combo - an empty label
+#   ok   Mac: the label "mode" has no "Alt"
+#   ok   Mac: the label "replay" has no "Alt"
+#   ok   Mac: the label "prevLine" has no "Alt"
+#   ok   Mac: the label "nextLine" has no "Alt"
+#   ok   Mac: the label "pause" has no "Alt"
+#   ok   Mac: the label "saveWord" has no "Alt"
+#   ok   Mac: the label "saveLine" has no "Alt"
+#   ok   Mac: the label "undo" has no "Alt"
+#   ok   Mac: the label "explain" has no "Alt"
+#   ok   Mac: the label "speak" has no "Alt"
+#   ok   Mac: the label "adSkip" has no "Alt"
+#   ok   Mac: the label "pageSave" has no "Alt"
+#   ok   Mac: the label "typeTranslate" has no "Alt"
+#   ok   Mac: the label "typeAuto" has no "Alt"
+#   ok   Mac: Option+E is recorded as Alt+KeyE
+#   ok   Mac: Option+E matches Alt+KeyE
+#   ok   Mac: the default table is the same
+#   ok   Mac: normalize does not touch the format
+#   ok   fromEvent: Alt+E
+#   ok   fromEvent: a single modifier - keep waiting
+#   ok   fromEvent: Esc cannot be assigned
+#   ok   fromEvent without code: the Russian-layout letter on the E key is KeyE
+#   ok   Alt+S matches
+#   ok   Alt+S on a Russian layout matches
+#   ok   Ctrl+Alt+S is not Alt+S
+#   ok   S without Alt is not Alt+S
+#   ok   find: Alt+E -> explain
+#   ok   find in scope page: Alt+S -> pageSave
+#   ok   find in scope video: Alt+S -> mode
+#   ok   a removed key no longer fires
+#   ok   the new key fires
+#   ok   conflict found: Alt+E already belongs to explain
+#   ok   different scopes do not conflict
+#   ok   its own combo is not a conflict
+#   ok   conflicts sees the pair
+# weblangs
+#   ok   TARGET_LANGUAGES: 39 languages
+#   ok   site key: without www. and in lower case
+#   ok   other subdomains are not touched
+#   ok   an empty host - an empty key
+#   ok   no choice in the card - the language from ⚙
+#   ok   null - also from ⚙
+#   ok   the card choice beats ⚙
+#   ok   an unknown code - ⚙ again
+#   ok   zh-Hant as is
+#   ok   empty settings - the fallback language
+#   ok   no more than 200 sites: 200
+#   ok   the oldest dropped out
+#   ok   the input map does not change
+#   ok   a new choice goes to the end, with the new language
+#   ok   "Detect" forgets the site
+#   ok   from an empty storage
+#   ok   recent: a repeat moves to the top
+#   ok   no more than three recent
+#   ok   recent from scratch
+#   ok   search without diacritics and case
+#   ok   without a query: "Detect", 2 recent, 39 languages: 42
+#   ok   order: "Detect", recent, all
+#   ok   an unknown recent one is skipped, the target list has no "Detect"
+#   ok   a name in the UI language (a Russian prefix) -> de
+#   ok   native name: "deutsch" -> de
+#   ok   English name: "german" -> de
+#   ok   code: "DE" -> de first
+#   ok   without diacritics: "cest" -> Čeština
+#   ok   case does not matter: an upper-case Russian name -> he
+#   ok   right to left: "עבר" -> he
+#   ok   code with a script: zh-hant
+#   ok   nothing found - empty
+#   ok   in Ukrainian: a Ukrainian prefix -> uk first
+#   ok   "Detect" is searchable too
+#   ok   ru: Russian in the prepositional form
+#   ok   ru: English in the prepositional form
+#   ok   ru: Hebrew in the prepositional form
+#   ok   ru: an indeclinable name keeps its form
+#   ok   ru: Chinese with a script
+#   ok   uk: the adverbial form
+#   ok   uk: the adverbial form (Norwegian)
+#   ok   uk: an indeclinable name with a preposition
+#   ok   uk: Hebrew in the adverbial form
+#   ok   en: in Russian
+#   ok   without Intl: the name in quotes
+#   ok   ru: the "already in ..." form for all 39 languages
+#   ok   uk: the "already in ..." form for all 39 languages
+# adskip_bg
+#   ok   stub 200: 68 objects with exactly videoID/segments, segments with exactly the 8 keys of the live answer
+# adskip_content
+#   ok   youtube.com and subdomains
+#   ok   look-alike hosts - no
+#   ok   watch page: v=
+#   ok   embed: /embed/ID
+#   ok   Shorts - no
+#   ok   home and search - no
+#   ok   broken id - no
+#   ok   another site - no
+#   ok   before the segment - no
+#   ok   slightly before the start (tolerance 0.3 s) - already the segment
+#   ok   inside the segment
+#   ok   at the very end - no point jumping
+#   ok   second segment
+#   ok   an already skipped segment is not skipped again by itself
+#   ok   for the key (without done) - the skipped one too
+#   ok   no segments - no
+#   ok   remaining time: "0:15", "1:05", "-0:15"
+#   ok   remaining time with hours: "1:02:03"
+#   ok   remaining time inside text in any UI language
+#   ok   a bare number (countdown to "Skip") and text without a time - not a remaining time
+#   ok   empty and unreadable - not a remaining time
+#   ok   tolerance of matching the remaining ad time against the source - 2 s
+#   ok   remaining time: the two older elements in place: .ytp-ad-duration-remaining, .ytp-ad-preview-container, .ytp-ad-duration-remaining--clean-player
+#   ok   remaining time: and the stitched-ad element (--clean-player)
+#   ok   autohide: class on the remaining time, ytp-autohide on the player - read it
+#   ok   no ytp-autohide on the player - not autohide
+#   ok   remaining time without the autohide class - no
+#   ok   display: none in the style of the element itself (its own hide()) - no
+#   ok   display: none in the style of an ancestor inside the player - no
+#   ok   the element is not inside this player - no
+#   ok   no element or player - no
+# adskip_keymap
+#   ok   action adSkip: Alt+Q, scope video
+#   ok   default keys without conflicts
+#   ok   Alt+Q on a Russian layout - adSkip
+#   ok   reassignable like the rest
+#   ok   AltGr+Q on a German layout (Ctrl+Alt, "@") - not ad skip
+#   ok   AltGr+Q on Linux (without altKey) - not ad skip
+#   ok   the user own Alt+Q from 1.17 is in place
+#   ok   the new action yields Alt+Q and stays without a key: ""
+#   ok   no conflict after the update: []
+#   ok   Alt+Q calls the user action
+#   ok   adSkip reassigned by hand is not touched
+#   ok   another scope (page) - no conflict, Alt+Q stays with adSkip
+#   ok   and with several own keys
+# adskip_manifest
+#   ok   manifest 1.21: typing-core/typing-write/typing.js at the end of the content script list: ["features.js","keymap.js","content.js","typing-core.js","typing-write.js","typing.js"]
+#   ok   manifest: permissions as in 1.17.0 plus only contextMenus: ["storage","activeTab","contextMenus"]
+#   ok   manifest: host_permissions as in 1.17.0
+#   ok   manifest: optional_permissions as in 1.17.0
+#   ok   manifest: optional_host_permissions as in 1.17.0
+#   ok   manifest: web_accessible_resources as in 1.17.0
+#   ok   manifest: content_scripts as in 1.17.0 (except typing-*.js of 1.21)
+#   ok   manifest: minimum_chrome_version as in 1.17.0
+#   ok   manifest: apart from the version (and contextMenus, typing-*.js) nothing changed
+# adskip_texts
+#   ok   en: all ad-skip labels in place: {"label":"Skip ads in videos","note":"YouTube ads and ad blocks, sponsor parts marked by viewers. Data: SponsorBlock","act":"Skip ad","skipped":"Segment skipped","undo":"Undo","none":"No segment marked here","legend":"skip ad","welcome":"skip ad: a YouTube ad, or a sponsor segment if viewers marked it in SponsorBlock."}
+#   ok   en: hyphen only, no U+2013 / U+2014
+#   ok   en: hint <= 80 characters and ends with the word SponsorBlock (78)
+#   ok   en: the key hint in ⚙ - the same action: skip ad / Skip ad
+#   ok   en: the welcome page names the action the same way: skip ad: a YouTube ad, or a sponsor segment if viewers marked it in SponsorBlock.
+#   ok   en: the row label without "YouTube" (ads in videos, not a page blocker): Skip ads in videos
+#   ok   en: label = «Skip ads in videos»: Skip ads in videos
+#   ok   en: note = «YouTube ads and ad blocks, sponsor parts marked by viewers. Data: SponsorBlock»: YouTube ads and ad blocks, sponsor parts marked by viewers. Data: SponsorBlock
+#   ok   en: act = «Skip ad»: Skip ad
+#   ok   en: skipped = «Segment skipped»: Segment skipped
+#   ok   en: undo = «Undo»: Undo
+#   ok   en: none = «No segment marked here»: No segment marked here
+#   ok   uk: all ad-skip labels in place: {"label":"Пропуск реклами в роликах","note":"Реклама та її блоки на YouTube, вставки, позначені глядачами. Дані SponsorBlock","act":"Пропустити рекламу","skipped":"Вставку пропущено","undo":"Повернути","none":"Тут вставку не позначено","legend":"пропустити рекламу","welcome":"пропустити рекламу: рекламу YouTube або вставку блогера, якщо її позначили глядачі в SponsorBlock."}
+#   ok   uk: hyphen only, no U+2013 / U+2014
+#   ok   uk: hint <= 80 characters and ends with the word SponsorBlock (79)
+#   ok   uk: the key hint in ⚙ - the same action: пропустити рекламу / Пропустити рекламу
+#   ok   uk: the welcome page names the action the same way: пропустити рекламу: рекламу YouTube або вставку блогера, якщо її позначили глядачі в SponsorBlock.
+#   ok   uk: the row label without "YouTube" (ads in videos, not a page blocker): Пропуск реклами в роликах
+#   ok   ru: all ad-skip labels in place: {"label":"Пропуск рекламы в роликах","note":"Реклама и её блоки на YouTube, вставки по отметкам зрителей. Данные SponsorBlock","act":"Пропустить рекламу","skipped":"Вставка пропущена","undo":"Вернуть","none":"Здесь вставка не отмечена","legend":"пропустить рекламу","welcome":"пропустить рекламу: рекламу YouTube или вставку блогера, если её отметили зрители в SponsorBlock."}
+#   ok   ru: hyphen only, no U+2013 / U+2014
+#   ok   ru: hint <= 80 characters and ends with the word SponsorBlock (80)
+#   ok   ru: the key hint in ⚙ - the same action: пропустить рекламу / Пропустить рекламу
+#   ok   ru: the welcome page names the action the same way: пропустить рекламу: рекламу YouTube или вставку блогера, если её отметили зрители в SponsorBlock.
+#   ok   ru: the row label without "YouTube" (ads in videos, not a page blocker): Пропуск рекламы в роликах
+#   ok   ru: label = «Пропуск рекламы в роликах»: Пропуск рекламы в роликах
+#   ok   ru: note = «Реклама и её блоки на YouTube, вставки по отметкам зрителей. Данные SponsorBlock»: Реклама и её блоки на YouTube, вставки по отметкам зрителей. Данные SponsorBlock
+#   ok   ru: act = «Пропустить рекламу»: Пропустить рекламу
+#   ok   ru: skipped = «Вставка пропущена»: Вставка пропущена
+#   ok   ru: undo = «Вернуть»: Вернуть
+#   ok   ru: none = «Здесь вставка не отмечена»: Здесь вставка не отмечена
+#   ok   es: all ad-skip labels in place: {"label":"Saltar anuncios en vídeos","note":"Anuncios de YouTube y sus bloques, patrocinios marcados. Datos: SponsorBlock","act":"Saltar anuncio","skipped":"Segmento saltado","undo":"Volver","none":"Aquí no hay ningún segmento marcado","legend":"saltar anuncio","welcome":"saltar anuncio: un anuncio de YouTube o un patrocinio, si los espectadores lo marcaron en SponsorBlock."}
+#   ok   es: hyphen only, no U+2013 / U+2014
+#   ok   es: hint <= 80 characters and ends with the word SponsorBlock (76)
+#   ok   es: the key hint in ⚙ - the same action: saltar anuncio / Saltar anuncio
+#   ok   es: the welcome page names the action the same way: saltar anuncio: un anuncio de YouTube o un patrocinio, si los espectadores lo marcaron en SponsorBlock.
+#   ok   es: the row label without "YouTube" (ads in videos, not a page blocker): Saltar anuncios en vídeos
+#   ok   de: all ad-skip labels in place: {"label":"Videowerbung überspringen","note":"YouTube-Werbung und Werbeblöcke, markierte Sponsorteile. Daten: SponsorBlock","act":"Werbung überspringen","skipped":"Abschnitt übersprungen","undo":"Zurück","none":"Hier ist kein Abschnitt markiert","legend":"Werbung überspringen","welcome":"Werbung überspringen: YouTube-Werbung oder einen Sponsorteil, wenn Zuschauer ihn in SponsorBlock markiert haben."}
+#   ok   de: hyphen only, no U+2013 / U+2014
+#   ok   de: hint <= 80 characters and ends with the word SponsorBlock (76)
+#   ok   de: the key hint in ⚙ - the same action: Werbung überspringen / Werbung überspringen
+#   ok   de: the welcome page names the action the same way: Werbung überspringen: YouTube-Werbung oder einen Sponsorteil, wenn Zuschauer ihn in SponsorBlock markiert haben.
+#   ok   de: the row label without "YouTube" (ads in videos, not a page blocker): Videowerbung überspringen
+#   ok   pt: all ad-skip labels in place: {"label":"Pular anúncios nos vídeos","note":"Anúncios do YouTube e seus blocos, patrocínios marcados. Dados: SponsorBlock","act":"Pular anúncio","skipped":"Trecho pulado","undo":"Voltar","none":"Nenhum trecho marcado aqui","legend":"pular anúncio","welcome":"pular anúncio: um anúncio do YouTube ou um patrocínio, se os espectadores o marcaram no SponsorBlock."}
+#   ok   pt: hyphen only, no U+2013 / U+2014
+#   ok   pt: hint <= 80 characters and ends with the word SponsorBlock (76)
+#   ok   pt: the key hint in ⚙ - the same action: pular anúncio / Pular anúncio
+#   ok   pt: the welcome page names the action the same way: pular anúncio: um anúncio do YouTube ou um patrocínio, se os espectadores o marcaram no SponsorBlock.
+#   ok   pt: the row label without "YouTube" (ads in videos, not a page blocker): Pular anúncios nos vídeos
+#   ok   pl: all ad-skip labels in place: {"label":"Pomijanie reklam w filmach","note":"Reklamy YouTube i ich bloki, wstawki oznaczone przez widzów. Dane: SponsorBlock","act":"Pomiń reklamę","skipped":"Pominięto wstawkę","undo":"Cofnij","none":"Tu nie oznaczono wstawki","legend":"pomiń reklamę","welcome":"pomiń reklamę: reklamę YouTube albo wstawkę, jeśli widzowie oznaczyli ją w SponsorBlock."}
+#   ok   pl: hyphen only, no U+2013 / U+2014
+#   ok   pl: hint <= 80 characters and ends with the word SponsorBlock (79)
+#   ok   pl: the key hint in ⚙ - the same action: pomiń reklamę / Pomiń reklamę
+#   ok   pl: the welcome page names the action the same way: pomiń reklamę: reklamę YouTube albo wstawkę, jeśli widzowie oznaczyli ją w SponsorBlock.
+#   ok   pl: the row label without "YouTube" (ads in videos, not a page blocker): Pomijanie reklam w filmach
+#   ok   cs: all ad-skip labels in place: {"label":"Přeskočit reklamy ve videích","note":"Reklamy a reklamní bloky YouTube, vložky označené diváky. Data: SponsorBlock","act":"Přeskočit reklamu","skipped":"Vložka přeskočena","undo":"Vrátit","none":"Tady není označená žádná vložka","legend":"přeskočit reklamu","welcome":"přeskočit reklamu: reklamu YouTube nebo vložku, pokud ji diváci označili v SponsorBlock."}
+#   ok   cs: hyphen only, no U+2013 / U+2014
+#   ok   cs: hint <= 80 characters and ends with the word SponsorBlock (76)
+#   ok   cs: the key hint in ⚙ - the same action: přeskočit reklamu / Přeskočit reklamu
+#   ok   cs: the welcome page names the action the same way: přeskočit reklamu: reklamu YouTube nebo vložku, pokud ji diváci označili v SponsorBlock.
+#   ok   cs: the row label without "YouTube" (ads in videos, not a page blocker): Přeskočit reklamy ve videích
+# adskip_old_texts
+#   ok   first-version labels (47) nowhere in the public tree: []
+# cjk
+#   ok   Node has Intl.Segmenter (otherwise the test is not honest)
+#   ok   "私は学生です" - at least 3 words: ["私","は","学生","です"]
+#   ok   "私は学生です" - has the words 私 and 学生: ["私","は","学生","です"]
+#   ok   "私は学生です" - joined tokens == cue
+#   ok   "我喜欢学习中文" - at least 3 words: ["我","喜欢","学习","中文"]
+#   ok   "我喜欢学习中文" - has the word 中文: ["我","喜欢","学习","中文"]
+#   ok   "我喜欢学习中文" - joined == cue
+#   ok   "iPhoneを買った" - iPhone is a separate word, like Latin before: ["iPhone","を","買","っ","た"]
+#   ok   "iPhoneを買った" - joined == cue
+#   ok   "東京2024年" - 2024 is a number, not a word: [{"word":true,"text":"東京"},{"word":false,"number":true,"text":"2024"},{"word":true,"text":"年"}]
+#   ok   "東京2024年" - 東京 is a word
+#   ok   "東京2024年" - joined == cue
+#   ok   «「はい、そうです。」" - punctuation is neither words nor inside words: ["はい","そう","です"]
+#   ok   «「はい、そうです。」" - はい is a word
+#   ok   «「はい、そうです。」" - joined == cue
+#   ok   "。。。" - not a single word, the text is intact
+#   ok   "Hello世界" - Hello and 世界 are different words: ["Hello","世界"]
+#   ok   "Hello世界" - joined == cue
+#   ok   "COVID-19の検査" - COVID-19 whole, as before
+#   ok   "COVID-19の検査、ok" - joined == cue
+#   ok   byte for byte as on 1.20.1: "Don't worry, it's $1,200 - e.g. COVID-19 in the U.S.!»
+#   ok   track language ja does not touch a line without ideographs: "Don't worry, it's $1,200 - e.g. COVID-19 in the U.S.!»
+#   ok   byte for byte as on 1.20.1: "Ну что, по-русски: 3,5 рубля… «Привет»?»
+#   ok   track language ja does not touch a line without ideographs: "Ну что, по-русски: 3,5 рубля… «Привет»?»
+#   ok   byte for byte as on 1.20.1: "שָׁלוֹם, צה"ל בארה"ב 50%»
+#   ok   track language ja does not touch a line without ideographs: "שָׁלוֹם, צה"ל בארה"ב 50%»
+#   ok   byte for byte as on 1.20.1: "안녕하세요, 저는 학생입니다.»
+#   ok   track language ja does not touch a line without ideographs: "안녕하세요, 저는 학생입니다.»
+#   ok   kana in the cue -> Segmenter("ja"): ["ja"]
+#   ok   ideographs only, no language -> Segmenter("zh"): ["ja","zh"]
+#   ok   Segmenter is created once per language and is not needed for a line without ideographs: ["ja","zh"]
+#   ok   ideographs and track ja-JP -> Segmenter("ja"): ["ja"]
+#   ok   kana beats track language zh -> Segmenter("ja"): ["ja"]
+#   ok   Chinese line with 。、「」【】 -> Segmenter("zh"): 我喜欢学习中文。 ["zh"]
+#   ok   Chinese line with 。、「」【】 -> Segmenter("zh"): 他说：「你好」、再见 ["zh"]
+#   ok   Chinese line with 。、「」【】 -> Segmenter("zh"): 【新闻】今天天气很好 ["zh"]
+#   ok   katakana with punctuation -> Segmenter("ja"): ["ja"]
+#   ok   without Intl.Segmenter - as on 1.20.1: ["私は学生です"]
+#   ok   Segmenter throws - the cue is intact, as before
+# detect
+# fade_1311
+#   ok   fade-in 150 ms; shorter than 300 ms - fast change; a gap up to 500 ms - the same cue
+#   ok   after a gap between cues - fade-in
+#   ok   another cue right after the previous one - fade-in
+#   ok   the cue is gone - nothing to fade in
+#   ok   the previous one stayed 120 ms - fast change, no fade-in (no blinking)
+#   ok   exactly 300 ms - already a normal change
+#   ok   the cue grows word by word - no fade-in
+#   ok   lines scrolled up - no fade-in
+#   ok   the cue got shorter (a line removed) - no fade-in
+#   ok   two new lines - a new cue
+#   ok   empty lines do not count as shared
+#   ok   the same cue - no fade-in
+# he_word_in_line
+#   ok   the word in brackets, a line break becomes a space: הלכתי [לספר] אתמול והוא קיצר
+#   ok   the word is not in the cue - null
+#   ok   the cue already has brackets - null (cannot tell which are ours)
+#   ok   captions of saved words do not go into the cue: הוא שם [את] הספר בצד
+#   ok   content of the brackets
+#   ok   edge punctuation is trimmed
+#   ok   the brackets got lost - null
+#   ok   two pairs of brackets - null
+#   ok   empty brackets - null
+#   ok   Hebrew stayed in the brackets - null
+#   ok   more than 5 words - no longer a word translation
+#   ok   brackets reversed - null
+#   ok   since 1.17 all languages go through the cue, Hebrew too (he and the old code iw)
+# he_tokenizer
+#   ok   a word with vowel points is one word
+#   ok   abbreviations with gershayim (" and ״) are one word
+#   ok   geresh ׳ and an apostrophe inside a word
+#   ok   quotes around a word do not stick to the neighbours: ["הוא","אמר","שלום","ו\\"להתראות"]
+#   ok   maqaf ־ still separates words
+#   ok   not Hebrew: the split is as before the change on 25 lines
+# he_save
+# i18n
+#   ok   content.js STRINGS: all 149 keys in en/ru/uk/es/de/pt/pl/cs/fr/it/tr/ja/ko/id/zh-CN/zh-TW
+#   ok   T(...) with a ternary is checked too: webCopyFail,webStop,webCopied
+#   ok   content.js: every T(...) exists in STRINGS
+#   ok   content.js: every key action has a short name
+#   ok   popup.js: en/ru/uk/es/de/pt/pl/cs/fr/it/tr/ja/ko/id/zh-CN/zh-TW - 101 keys, the shape matches (failures above, if any)
+#   ok   popup.js: S_ALL knows all 16 languages
+#   ok   popup.js: every S.* from the code exists in the dictionary
+#   ok   study.js: en/ru/uk/es/de/pt/pl/cs/fr/it/tr/ja/ko/id/zh-CN/zh-TW - 98 keys, the shape matches (failures above, if any)
+#   ok   study.js: S_ALL knows all 16 languages
+#   ok   study.js: every S.* from the code exists in the dictionary
+#   ok   welcome.js: en/ru/uk/es/de/pt/pl/cs/fr/it/tr/ja/ko/id/zh-CN/zh-TW - 41 keys, the shape matches (failures above, if any)
+#   ok   welcome.js: S_ALL knows all 16 languages
+#   ok   welcome.js: every S.* from the code exists in the dictionary
+#   ok   popup en: labels of all key actions
+#   ok   popup ru: labels of all key actions
+#   ok   popup uk: labels of all key actions
+#   ok   popup es: labels of all key actions
+#   ok   popup de: labels of all key actions
+#   ok   popup pt: labels of all key actions
+#   ok   popup pl: labels of all key actions
+#   ok   popup cs: labels of all key actions
+#   ok   popup fr: labels of all key actions
+#   ok   popup it: labels of all key actions
+#   ok   popup tr: labels of all key actions
+#   ok   popup ja: labels of all key actions
+#   ok   popup ko: labels of all key actions
+#   ok   popup id: labels of all key actions
+#   ok   popup zh-CN: labels of all key actions
+#   ok   popup zh-TW: labels of all key actions
+#   ok   _locales/en: the same keys as en
+#   ok   _locales/en/extName is not empty
+#   ok   _locales/en/extDesc is not empty
+#   ok   _locales/en/menuTranslatePage is not empty
+#   ok   _locales/en/menuUndoPage is not empty
+#   ok   _locales/en: extDesc no longer than 132 characters
+#   ok   _locales/en: extName no longer than 75 characters
+#   ok   _locales/ru: the same keys as en
+#   ok   _locales/ru/extName is not empty
+#   ok   _locales/ru/extDesc is not empty
+#   ok   _locales/ru/menuTranslatePage is not empty
+#   ok   _locales/ru/menuUndoPage is not empty
+#   ok   _locales/ru: extDesc no longer than 132 characters
+#   ok   _locales/ru: extName no longer than 75 characters
+#   ok   _locales/uk: the same keys as en
+#   ok   _locales/uk/extName is not empty
+#   ok   _locales/uk/extDesc is not empty
+#   ok   _locales/uk/menuTranslatePage is not empty
+#   ok   _locales/uk/menuUndoPage is not empty
+#   ok   _locales/uk: extDesc no longer than 132 characters
+#   ok   _locales/uk: extName no longer than 75 characters
+#   ok   _locales/es: the same keys as en
+#   ok   _locales/es/extName is not empty
+#   ok   _locales/es/extDesc is not empty
+#   ok   _locales/es/menuTranslatePage is not empty
+#   ok   _locales/es/menuUndoPage is not empty
+#   ok   _locales/es: extDesc no longer than 132 characters
+#   ok   _locales/es: extName no longer than 75 characters
+#   ok   _locales/de: the same keys as en
+#   ok   _locales/de/extName is not empty
+#   ok   _locales/de/extDesc is not empty
+#   ok   _locales/de/menuTranslatePage is not empty
+#   ok   _locales/de/menuUndoPage is not empty
+#   ok   _locales/de: extDesc no longer than 132 characters
+#   ok   _locales/de: extName no longer than 75 characters
+#   ok   _locales/pt_BR: the same keys as en
+#   ok   _locales/pt_BR/extName is not empty
+#   ok   _locales/pt_BR/extDesc is not empty
+#   ok   _locales/pt_BR/menuTranslatePage is not empty
+#   ok   _locales/pt_BR/menuUndoPage is not empty
+#   ok   _locales/pt_BR: extDesc no longer than 132 characters
+#   ok   _locales/pt_BR: extName no longer than 75 characters
+#   ok   _locales/pt_PT: the same keys as en
+#   ok   _locales/pt_PT/extName is not empty
+#   ok   _locales/pt_PT/extDesc is not empty
+#   ok   _locales/pt_PT/menuTranslatePage is not empty
+#   ok   _locales/pt_PT/menuUndoPage is not empty
+#   ok   _locales/pt_PT: extDesc no longer than 132 characters
+#   ok   _locales/pt_PT: extName no longer than 75 characters
+#   ok   _locales/pl: the same keys as en
+#   ok   _locales/pl/extName is not empty
+#   ok   _locales/pl/extDesc is not empty
+#   ok   _locales/pl/menuTranslatePage is not empty
+#   ok   _locales/pl/menuUndoPage is not empty
+#   ok   _locales/pl: extDesc no longer than 132 characters
+#   ok   _locales/pl: extName no longer than 75 characters
+#   ok   _locales/cs: the same keys as en
+#   ok   _locales/cs/extName is not empty
+#   ok   _locales/cs/extDesc is not empty
+#   ok   _locales/cs/menuTranslatePage is not empty
+#   ok   _locales/cs/menuUndoPage is not empty
+#   ok   _locales/cs: extDesc no longer than 132 characters
+#   ok   _locales/cs: extName no longer than 75 characters
+#   ok   _locales/zh_TW: the same keys as en
+#   ok   _locales/zh_TW/extName is not empty
+#   ok   _locales/zh_TW/extDesc is not empty
+#   ok   _locales/zh_TW/menuTranslatePage is not empty
+#   ok   _locales/zh_TW/menuUndoPage is not empty
+#   ok   _locales/zh_TW: extDesc no longer than 132 characters
+#   ok   _locales/zh_TW: extName no longer than 75 characters
+#   ok   _locales/zh_CN: the same keys as en
+#   ok   _locales/zh_CN/extName is not empty
+#   ok   _locales/zh_CN/extDesc is not empty
+#   ok   _locales/zh_CN/menuTranslatePage is not empty
+#   ok   _locales/zh_CN/menuUndoPage is not empty
+#   ok   _locales/zh_CN: extDesc no longer than 132 characters
+#   ok   _locales/zh_CN: extName no longer than 75 characters
+#   ok   _locales/tr: the same keys as en
+#   ok   _locales/tr/extName is not empty
+#   ok   _locales/tr/extDesc is not empty
+#   ok   _locales/tr/menuTranslatePage is not empty
+#   ok   _locales/tr/menuUndoPage is not empty
+#   ok   _locales/tr: extDesc no longer than 132 characters
+#   ok   _locales/tr: extName no longer than 75 characters
+#   ok   _locales/it: the same keys as en
+#   ok   _locales/it/extName is not empty
+#   ok   _locales/it/extDesc is not empty
+#   ok   _locales/it/menuTranslatePage is not empty
+#   ok   _locales/it/menuUndoPage is not empty
+#   ok   _locales/it: extDesc no longer than 132 characters
+#   ok   _locales/it: extName no longer than 75 characters
+#   ok   _locales/fr: the same keys as en
+#   ok   _locales/fr/extName is not empty
+#   ok   _locales/fr/extDesc is not empty
+#   ok   _locales/fr/menuTranslatePage is not empty
+#   ok   _locales/fr/menuUndoPage is not empty
+#   ok   _locales/fr: extDesc no longer than 132 characters
+#   ok   _locales/fr: extName no longer than 75 characters
+#   ok   _locales/ja: the same keys as en
+#   ok   _locales/ja/extName is not empty
+#   ok   _locales/ja/extDesc is not empty
+#   ok   _locales/ja/menuTranslatePage is not empty
+#   ok   _locales/ja/menuUndoPage is not empty
+#   ok   _locales/ja: extDesc no longer than 132 characters
+#   ok   _locales/ja: extName no longer than 75 characters
+#   ok   _locales/ko: the same keys as en
+#   ok   _locales/ko/extName is not empty
+#   ok   _locales/ko/extDesc is not empty
+#   ok   _locales/ko/menuTranslatePage is not empty
+#   ok   _locales/ko/menuUndoPage is not empty
+#   ok   _locales/ko: extDesc no longer than 132 characters
+#   ok   _locales/ko: extName no longer than 75 characters
+#   ok   _locales/id: the same keys as en
+#   ok   _locales/id/extName is not empty
+#   ok   _locales/id/extDesc is not empty
+#   ok   _locales/id/menuTranslatePage is not empty
+#   ok   _locales/id/menuUndoPage is not empty
+#   ok   _locales/id: extDesc no longer than 132 characters
+#   ok   _locales/id: extName no longer than 75 characters
+# ui_lang
+#   ok   browser language -> UI language (ui-lang.js and content.js): ok
+#   ok   ui-lang.js knows all 16 languages: en,uk,ru,es,de,pt,pl,cs,fr,it,tr,ja,ko,id,zh-CN,zh-TW
+#   ok   the user choice beats the browser language
+#   ok   popup: UI languages under their own names
+#   ok   content.js UI_LANGS - all 16 languages
+# dashes
+#   ok   no long dashes in extension/
+# reasons
+#   ok   en: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   en: popup why.noAi == STRINGS.errNoPrompt
+#   ok   en: popup why.pair == STRINGS.errUnavailable
+#   ok   en: popup why.packDownload == STRINGS.errGesture
+#   ok   en: popup why.device == STRINGS.errNoModel
+#   ok   ru: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   ru: popup why.noAi == STRINGS.errNoPrompt
+#   ok   ru: popup why.pair == STRINGS.errUnavailable
+#   ok   ru: popup why.packDownload == STRINGS.errGesture
+#   ok   ru: popup why.device == STRINGS.errNoModel
+#   ok   uk: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   uk: popup why.noAi == STRINGS.errNoPrompt
+#   ok   uk: popup why.pair == STRINGS.errUnavailable
+#   ok   uk: popup why.packDownload == STRINGS.errGesture
+#   ok   uk: popup why.device == STRINGS.errNoModel
+#   ok   es: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   es: popup why.noAi == STRINGS.errNoPrompt
+#   ok   es: popup why.pair == STRINGS.errUnavailable
+#   ok   es: popup why.packDownload == STRINGS.errGesture
+#   ok   es: popup why.device == STRINGS.errNoModel
+#   ok   de: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   de: popup why.noAi == STRINGS.errNoPrompt
+#   ok   de: popup why.pair == STRINGS.errUnavailable
+#   ok   de: popup why.packDownload == STRINGS.errGesture
+#   ok   de: popup why.device == STRINGS.errNoModel
+#   ok   pt: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   pt: popup why.noAi == STRINGS.errNoPrompt
+#   ok   pt: popup why.pair == STRINGS.errUnavailable
+#   ok   pt: popup why.packDownload == STRINGS.errGesture
+#   ok   pt: popup why.device == STRINGS.errNoModel
+#   ok   pl: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   pl: popup why.noAi == STRINGS.errNoPrompt
+#   ok   pl: popup why.pair == STRINGS.errUnavailable
+#   ok   pl: popup why.packDownload == STRINGS.errGesture
+#   ok   pl: popup why.device == STRINGS.errNoModel
+#   ok   cs: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   cs: popup why.noAi == STRINGS.errNoPrompt
+#   ok   cs: popup why.pair == STRINGS.errUnavailable
+#   ok   cs: popup why.packDownload == STRINGS.errGesture
+#   ok   cs: popup why.device == STRINGS.errNoModel
+#   ok   fr: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   fr: popup why.noAi == STRINGS.errNoPrompt
+#   ok   fr: popup why.pair == STRINGS.errUnavailable
+#   ok   fr: popup why.packDownload == STRINGS.errGesture
+#   ok   fr: popup why.device == STRINGS.errNoModel
+#   ok   it: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   it: popup why.noAi == STRINGS.errNoPrompt
+#   ok   it: popup why.pair == STRINGS.errUnavailable
+#   ok   it: popup why.packDownload == STRINGS.errGesture
+#   ok   it: popup why.device == STRINGS.errNoModel
+#   ok   tr: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   tr: popup why.noAi == STRINGS.errNoPrompt
+#   ok   tr: popup why.pair == STRINGS.errUnavailable
+#   ok   tr: popup why.packDownload == STRINGS.errGesture
+#   ok   tr: popup why.device == STRINGS.errNoModel
+#   ok   ja: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   ja: popup why.noAi == STRINGS.errNoPrompt
+#   ok   ja: popup why.pair == STRINGS.errUnavailable
+#   ok   ja: popup why.packDownload == STRINGS.errGesture
+#   ok   ja: popup why.device == STRINGS.errNoModel
+#   ok   ko: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   ko: popup why.noAi == STRINGS.errNoPrompt
+#   ok   ko: popup why.pair == STRINGS.errUnavailable
+#   ok   ko: popup why.packDownload == STRINGS.errGesture
+#   ok   ko: popup why.device == STRINGS.errNoModel
+#   ok   id: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   id: popup why.noAi == STRINGS.errNoPrompt
+#   ok   id: popup why.pair == STRINGS.errUnavailable
+#   ok   id: popup why.packDownload == STRINGS.errGesture
+#   ok   id: popup why.device == STRINGS.errNoModel
+#   ok   zh-CN: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   zh-CN: popup why.noAi == STRINGS.errNoPrompt
+#   ok   zh-CN: popup why.pair == STRINGS.errUnavailable
+#   ok   zh-CN: popup why.packDownload == STRINGS.errGesture
+#   ok   zh-CN: popup why.device == STRINGS.errNoModel
+#   ok   zh-TW: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   zh-TW: popup why.noAi == STRINGS.errNoPrompt
+#   ok   zh-TW: popup why.pair == STRINGS.errUnavailable
+#   ok   zh-TW: popup why.packDownload == STRINGS.errGesture
+#   ok   zh-TW: popup why.device == STRINGS.errNoModel
+# reasons_short
+#   ok   en: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   en, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   en: S.whyMore only for reasons from S.why
+#   ok   ru: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ru, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ru: S.whyMore only for reasons from S.why
+#   ok   uk: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   uk, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   uk: S.whyMore only for reasons from S.why
+#   ok   es: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   es, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   es: S.whyMore only for reasons from S.why
+#   ok   de: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   de, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   de: S.whyMore only for reasons from S.why
+#   ok   pt: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   pt, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   pt: S.whyMore only for reasons from S.why
+#   ok   pl: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   pl, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   pl: S.whyMore only for reasons from S.why
+#   ok   cs: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   cs, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   cs: S.whyMore only for reasons from S.why
+#   ok   fr: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   fr, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   fr: S.whyMore only for reasons from S.why
+#   ok   it: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   it, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   it: S.whyMore only for reasons from S.why
+#   ok   tr: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   tr, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   tr: S.whyMore only for reasons from S.why
+#   ok   ja: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ja, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ja: S.whyMore only for reasons from S.why
+#   ok   ko: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ko, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ko: S.whyMore only for reasons from S.why
+#   ok   id: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   id, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   id: S.whyMore only for reasons from S.why
+#   ok   zh-CN: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   zh-CN, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   zh-CN: S.whyMore only for reasons from S.why
+#   ok   zh-TW: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   zh-TW, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   zh-TW: S.whyMore only for reasons from S.why
+# reasons_bg
+#   ok   en: model-unavailable -> errNoModel
+#   ok   en: no-prompt-api -> errNoPrompt
+#   ok   ru: model-unavailable -> errNoModel
+#   ok   ru: no-prompt-api -> errNoPrompt
+#   ok   uk: model-unavailable -> errNoModel
+#   ok   uk: no-prompt-api -> errNoPrompt
+#   ok   es: model-unavailable -> errNoModel
+#   ok   es: no-prompt-api -> errNoPrompt
+#   ok   de: model-unavailable -> errNoModel
+#   ok   de: no-prompt-api -> errNoPrompt
+#   ok   pt: model-unavailable -> errNoModel
+#   ok   pt: no-prompt-api -> errNoPrompt
+#   ok   pl: model-unavailable -> errNoModel
+#   ok   pl: no-prompt-api -> errNoPrompt
+#   ok   cs: model-unavailable -> errNoModel
+#   ok   cs: no-prompt-api -> errNoPrompt
+#   ok   fr: model-unavailable -> errNoModel
+#   ok   fr: no-prompt-api -> errNoPrompt
+#   ok   it: model-unavailable -> errNoModel
+#   ok   it: no-prompt-api -> errNoPrompt
+#   ok   tr: model-unavailable -> errNoModel
+#   ok   tr: no-prompt-api -> errNoPrompt
+#   ok   ja: model-unavailable -> errNoModel
+#   ok   ja: no-prompt-api -> errNoPrompt
+#   ok   ko: model-unavailable -> errNoModel
+#   ok   ko: no-prompt-api -> errNoPrompt
+#   ok   id: model-unavailable -> errNoModel
+#   ok   id: no-prompt-api -> errNoPrompt
+#   ok   zh-CN: model-unavailable -> errNoModel
+#   ok   zh-CN: no-prompt-api -> errNoPrompt
+#   ok   zh-TW: model-unavailable -> errNoModel
+#   ok   zh-TW: no-prompt-api -> errNoPrompt
+# csv_roundtrip
+#   ok   CSV en (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV en (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ru (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ru (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV uk (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV uk (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV es (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV es (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV de (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV de (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV pt (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV pt (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV pl (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV pl (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV cs (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV cs (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV fr (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV fr (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV it (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV it (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV tr (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV tr (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ja (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ja (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ko (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ko (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV id (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV id (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV zh-CN (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV zh-CN (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV zh-TW (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV zh-TW (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+# letters
+#   ok   letters: "Dobrý den, / děkujeme za zprávu, odpovíme vám pravděpodobně už následující pracovní den.» -> cs (got cs)
+#   ok   letters: "příští» -> cs (got cs)
+#   ok   letters: "Děkuji, už jsem to dostal.» -> cs (got cs)
+#   ok   letters: "Ďakujem, ľudia sú tu veľmi milí.» -> sk (got sk)
+#   ok   letters: "ľúbim» -> sk (got sk)
+#   ok   letters: "Dzień dobry, jak się masz?» -> pl (got pl)
+#   ok   letters: "Łódź jest dużym miastem w Polsce.» -> pl (got pl)
+#   ok   letters: "źródło» -> pl (got pl)
+#   ok   letters: "Die Straße ist heute für Fußgänger geschlossen.» -> de (got de)
+#   ok   letters: "Grüße» -> de (got de)
+#   ok   letters: "Köszönöm szépen, ez nagyon jó idő.» -> hu (got hu)
+#   ok   letters: "erőművű» -> hu (got hu)
+#   ok   letters: "Bună ziua, ce mai faceți?» -> ro (got ro)
+#   ok   letters: "Mulțumesc pentru ajutor, ești foarte amabil.» -> ro (got ro)
+#   ok   letters: "Günaydın, nasılsın? Bugün hava çok güzel.» -> tr (got tr)
+#   ok   letters: "teşekkürler» -> tr (got tr)
+#   ok   letters: "¿Dónde está la estación de tren?» -> es (got es)
+#   ok   letters: "La niña juega en el jardín.» -> es (got es)
+#   ok   letters: "mañana» -> es (got es)
+#   ok   letters: "Não sei onde ficam as informações.» -> pt (got pt)
+#   ok   letters: "não» -> pt (got pt)
+#   ok   letters: "Xin chào, bạn khỏe không?» -> vi (got vi)
+#   ok   letters: "Cảm ơn bạn rất nhiều.» -> vi (got vi)
+#   ok   letters: "Ačiū, viskas gerai, ėjau namo.» -> lt (got lt)
+#   ok   upper case - the same answer
+#   ok   NFD (letter and mark separately) - the same answer
+#   ok   no guess: plain ASCII (got null)
+#   ok   no guess: ASCII Czech without special letters (got null)
+#   ok   no guess: café in English (got null)
+#   ok   no guess: naïve in English (got null)
+#   ok   no guess: Müller in English (got null)
+#   ok   no guess: a single Müller (got null)
+#   ok   no guess: a single café (got null)
+#   ok   no guess: Dvořák + café in English (got null)
+#   ok   no guess: Łódź in English (got null)
+#   ok   no guess: Straße in English (got null)
+#   ok   no guess: one ß in five words (threshold 1/4) (got null)
+#   ok   no guess: German without ß (ä ö ü exist in other languages too) (got null)
+#   ok   no guess: Spanish without ñ ¿ ¡ (á é are in many) (got null)
+#   ok   no guess: Czech with a German surname (the letters disagree) (got null)
+#   ok   no guess: Danish/Norwegian (ø æ in both) (got null)
+#   ok   no guess: Finnish (ä ö are not special) (got null)
+#   ok   no guess: Latvian - not a translator language (got null)
+#   ok   one loanword in 3-5 words - no guess: "See you, Łukasz" (got null)
+#   ok   C2: «See you, Łukasz" on lang="en" - English (the old path)
+#   ok   one loanword in 3-5 words - no guess: "I love Dvořák" (got null)
+#   ok   C2: «I love Dvořák" on lang="en" - English (the old path)
+#   ok   one loanword in 3-5 words - no guess: "I said mañana" (got null)
+#   ok   C2: «I said mañana" on lang="en" - English (the old path)
+#   ok   one loanword in 3-5 words - no guess: "We love São Paulo" (got null)
+#   ok   C2: «We love São Paulo" on lang="en" - English (the old path)
+#   ok   one loanword in 3-5 words - no guess: "Thanks Gdańsk team" (got null)
+#   ok   C2: «Thanks Gdańsk team" on lang="en" - English (the old path)
+#   ok   the guess stays: "Děkuji, mám se dobře» -> cs (got cs)
+#   ok   the guess stays: "Dzień dobry, jak się masz» -> pl (got pl)
+#   ok   the guess stays: "Já não sei nada» -> pt (got pt)
+#   ok   the guess stays: "¿Dónde está el baño?» -> es (got es)
+#   ok   the guess stays: "Thanks, Dvořák» -> cs (got cs)
+#   ok   Czech sample on lang="ru" - Czech by its letters
+#   ok   letters beat a lang="en" page (a mail UI in English)
+#   ok   ASCII on lang="cs" - the page language, as in 1.16
+#   ok   ASCII on lang="ru" - English, as in 1.17
+#   ok   ASCII: the site subtitle language in Latin script
+#   ok   one word without special letters on lang="ru" - English (the detector refines it by the sentence)
+#   ok   lang="uk": a shared word - Ukrainian
+#   ok   lang="uk": a shared word - Ukrainian
+#   ok   reverse: a shared word on lang="ru" - Russian
+#   ok   reverse: a shared word without lang - Russian, as before
+#   ok   lang="uk", but a Russian-only letter - Russian
+#   ok   lang="uk", but a Russian-only letter - Russian
+#   ok   lang="uk", but the hard sign - not Ukrainian (hard sign without Russian-only letters is Bulgarian, as before)
+#   ok   lang="uk", but a Russian-only letter - Russian
+#   ok   Ukrainian-only letters - Ukrainian on any page
+#   ok   lang="ja": ideographs only - Japanese
+#   ok   reverse: ideographs on lang="zh" - Chinese
+#   ok   reverse: ideographs on lang="en" - Chinese, as before
+#   ok   kana - Japanese on any page
+# shadow
+#   ok   span[breakafter] - a line break, the words did not stick together: "Nobody expected the committee\\nto reach a verdict so quickly."
+#   ok   <br> - a line break
+#   ok   blocks (regions, p) - separate lines
+#   ok   deeply nested text in a shadow tree is read
+#   ok   in the normal DOM the old depth limit (6) did not change
+#   ok   empty container - empty cue
+#   ok   container of spaces - empty cue
+#   ok   from <video> in a shadow: div[aria-live] from the open smp-subtitles root
+#   ok   shadowHostOf and composedContains across shadow boundaries
+#   ok   a closed smp-subtitles root is not touched
+#   ok   our overlay host is not entered
+#   ok   node cap: the walk on another site stops
+#   ok   another site with video in a shadow: the old walk, no new queries {}
+#   ok   no shadow and no smp-toucan-player - one querySelector, no walk (0, 1, {})
+#   ok   10 polls in 1 s without a BBC player - queries to the document: 1
+#   ok   a late BBC player (after 3 s) noticed after 1000 ms
+#   ok   a URL change resets the cached "player exists"
+#   ok   the player is detached from the document - cache reset
+#   ok   3000 controls before smp-subtitles - container found
+#   ok   smp-subtitles one level deeper, behind 3000 controls - found
+#   ok   smp-subtitles one level deeper (without a big bar) - found
+#   ok   an smp-* host above without smp-toucan-player in the document - found
+# translate
+# translate_target
+# translate_progress
+# translate_progress_bg
+# typing
+#   ok   self.SubtitleTyping.core exports fieldKind
+#   ok   module.exports and self.SubtitleTyping.core - the same set of names
+#   ok   typing-core.js has no chrome.*
+#   ok   typing-core.js has no importScripts
+#   ok   textarea allowed
+#   ok   input type=text allowed, single-line
+#   ok   input without type allowed
+#   ok   contenteditable allowed
+#   ok   div without contenteditable - not a field
+#   ok   role=textbox (Telegram, Slate) allowed
+#   ok   hint names do not apply to textarea (only to a single-line input)
+#   ok   input type=text with a neutral name allowed
+#   ok   autocomplete=off and inputmode=text do not forbid
+#   ok   aria-autocomplete=none does not forbid
+#   ok   input type=password forbidden
+#   ok   input type=email forbidden
+#   ok   input type=number forbidden
+#   ok   input type=url forbidden
+#   ok   input type=tel forbidden
+#   ok   input type=search forbidden
+#   ok   input type=date forbidden
+#   ok   input type=datetime-local forbidden
+#   ok   input type=month forbidden
+#   ok   input type=week forbidden
+#   ok   input type=time forbidden
+#   ok   input type=color forbidden
+#   ok   input type=file forbidden
+#   ok   input type=hidden forbidden
+#   ok   input type=checkbox forbidden
+#   ok   input type=range forbidden
+#   ok   role=searchbox forbidden
+#   ok   role=combobox forbidden
+#   ok   input aria-autocomplete=list forbidden
+#   ok   input aria-autocomplete=inline forbidden
+#   ok   input aria-autocomplete=both forbidden
+#   ok   contenteditable role=textbox aria-autocomplete=list (Discord) allowed
+#   ok   contenteditable aria-autocomplete=list (Slack, X) allowed
+#   ok   textarea aria-autocomplete=both allowed
+#   ok   search: contenteditable role=combobox aria-autocomplete=list forbidden
+#   ok   search: textarea role=combobox (Google) forbidden
+#   ok   inputmode=numeric forbidden
+#   ok   inputmode=decimal forbidden
+#   ok   inputmode=tel forbidden
+#   ok   inputmode=email forbidden
+#   ok   inputmode=url forbidden
+#   ok   inputmode=search forbidden
+#   ok   autocomplete="cc-number" forbidden
+#   ok   autocomplete="cc-name" forbidden
+#   ok   autocomplete="cc-exp" forbidden
+#   ok   autocomplete="cc-csc" forbidden
+#   ok   autocomplete="street-address" forbidden
+#   ok   autocomplete="address-line1" forbidden
+#   ok   autocomplete="billing address-level2" forbidden
+#   ok   autocomplete="postal-code" forbidden
+#   ok   autocomplete="country" forbidden
+#   ok   autocomplete="country-name" forbidden
+#   ok   autocomplete="name" forbidden
+#   ok   autocomplete="given-name" forbidden
+#   ok   autocomplete="family-name" forbidden
+#   ok   autocomplete="tel" forbidden
+#   ok   autocomplete="tel-national" forbidden
+#   ok   autocomplete="email" forbidden
+#   ok   autocomplete="username" forbidden
+#   ok   autocomplete="new-password" forbidden
+#   ok   autocomplete="current-password" forbidden
+#   ok   autocomplete="one-time-code" forbidden
+#   ok   autocomplete="organization" forbidden
+#   ok   autocomplete="bday" forbidden
+#   ok   autocomplete="bday-day" forbidden
+#   ok   autocomplete="section-blue shipping street-address" forbidden
+#   ok   readOnly forbidden
+#   ok   aria-readonly=true forbidden
+#   ok   disabled forbidden
+#   ok   aria-disabled=true forbidden
+#   ok   aria-disabled=false does not forbid
+#   ok   designMode=on forbidden
+#   ok   ancestor .CodeMirror forbidden
+#   ok   ancestor .cm-editor forbidden
+#   ok   ancestor .monaco-editor forbidden
+#   ok   ancestor .ace_editor forbidden
+#   ok   a namesake class CodeMirror-code (not an editor ancestor) is not confused
+#   ok   a code editor behind a shadow DOM boundary (host) is recognized
+#   ok   docs.google.com forbidden
+#   ok   mail.google.com (Gmail) allowed
+#   ok   host can be passed explicitly (iframe)
+#   ok   about:blank in a Docs frame: host from ancestorOrigins[0] - forbidden
+#   ok   about:blank in a Docs frame without ancestorOrigins: host from document.domain - forbidden
+#   ok   empty hostname and the host cannot be found - not translated (may be Docs)
+#   ok   sandbox (origin "null") without domain - not translated
+#   ok   about:blank Gmail message editor (parent host mail.google.com) allowed
+#   ok   about:blank with an inherited domain of an ordinary site allowed
+#   ok   own SUBTITLE-TRANSLATOR* elements forbidden
+#   ok   own element behind a shadow boundary forbidden
+#   ok   field name with "search" (input) forbidden
+#   ok   field name with "Поиск" (input) forbidden
+#   ok   field name with "find" (input) forbidden
+#   ok   field name with "query" (input) forbidden
+#   ok   field name with "login" (input) forbidden
+#   ok   field name with "username" (input) forbidden
+#   ok   field name with "pass" (input) forbidden
+#   ok   field name with "card" (input) forbidden
+#   ok   field name with "cvv" (input) forbidden
+#   ok   field name with "cvc" (input) forbidden
+#   ok   field name with "iban" (input) forbidden
+#   ok   field name with "e-mail" (input) forbidden
+#   ok   field name with "email" (input) forbidden
+#   ok   field name with "phone" (input) forbidden
+#   ok   field name with "zip" (input) forbidden
+#   ok   field name with "postal" (input) forbidden
+#   ok   field name with "otp" (input) forbidden
+#   ok   field name with "coupon" (input) forbidden
+#   ok   field name with "promo" (input) forbidden
+#   ok   placeholder with the Russian word for "search" forbidden
+#   ok   aria-label "Card number" forbidden
+#   ok   id "user-name" forbidden
+#   ok   fieldKind(null) - not a field, no exception
+#   ok   textarea 60 px - a message field: line and Enter
+#   ok   tall editor (e-mail): the line is shown, Enter is not intercepted
+#   ok   a single-line input does not take part in auto mode
+#   ok   a forbidden field is not a message field
+#   ok   invisible (height 0) - not a message field
+#   ok   exactly 200 px is still a message field
+#   ok   the height can be passed explicitly: 201 px - tall
+#   ok   mask/unmask returns it byte for byte: "смотри https://a.b/c?d=1 и @user 😀"
+#   ok   mask/unmask returns it byte for byte: "ок)))"
+#   ok   mask/unmask returns it byte for byte: "пиши на a.b@example.com до 10:30 или 3,5 часа"
+#   ok   mask/unmask returns it byte for byte: "\#тег `код()` и ```\\nа = 1\\n```"
+#   ok   mask/unmask returns it byte for byte: "привет :) как дела ;) xD"
+#   ok   mask/unmask returns it byte for byte: "👨‍👩‍👧 🇷🇺 👍🏽 1️⃣"
+#   ok   mask/unmask returns it byte for byte: "в 5 кг и 10pm"
+#   ok   mask/unmask returns it byte for byte: "(привет) (мир"
+#   ok   mask/unmask returns it byte for byte: "сайт www.example.com/путь, ещё t.me/chan."
+#   ok   url, mention, emoji found in order
+#   ok   a dot after a link is not part of it
+#   ok   a closing bracket after a link is not part of it
+#   ok   a paired bracket inside a link stays
+#   ok   e-mail found
+#   ok   numbers: time and decimal comma as one
+#   ok   numbers: a range with a dash as one
+#   ok   a number glued to letters is not masked
+#   ok   hashtags
+#   ok   code in backticks
+#   ok   a code block with line breaks - one placeholder (lines are split after the mask)
+#   ok   ZWJ family, flag and skin tone - one emoji each
+#   ok   smileys :) ;) xD
+#   ok   bracket smileys of three and more
+#   ok   an address without a scheme with a known domain - a link
+#   ok   non-links are not touched
+#   ok   word:letter - not a smiley (see:p and a Cyrillic word:d)
+#   ok   "Maybe.Be" - not a link (domain all lower or all upper case)
+#   ok   smileys :p (standalone), :P and :D stay
+#   ok   scheme, www. and an upper-case domain - links
+#   ok   without protected parts the text does not change
+#   ok   empty string
+#   ok   ph(n) - the very placeholders in the mask
+#   ok   the order of placeholders may change
+#   ok   an eaten placeholder is noticed
+#   ok   a doubled placeholder is noticed
+#   ok   no placeholders - nothing to check
+#   ok   styleOf: no capitals, no commas
+#   ok   styleOf: a capital and a comma
+#   ok   styleOf: a script without case - noCaps off
+#   ok   styleOf: there are capitals
+#   ok   mirror directly
+#   ok   chatKey: Telegram K, group
+#   ok   chatKey: Telegram A, @name
+#   ok   chatKey: Telegram A, id
+#   ok   chatKey: forum topic - the same chat
+#   ok   chatKey: Telegram without a chat - the site
+#   ok   chatKey: Discord channel
+#   ok   chatKey: Discord, link to a message - the same channel
+#   ok   chatKey: Discord, direct messages
+#   ok   chatKey: Discord without a channel - the site
+#   ok   chatKey: Messenger
+#   ok   chatKey: facebook.com/messages - the same chat as in Messenger
+#   ok   chatKey: Messenger e2ee
+#   ok   chatKey: Instagram
+#   ok   chatKey: Instagram outside direct messages - the site
+#   ok   chatKey: Slack
+#   ok   chatKey: Slack, thread - the same channel
+#   ok   chatKey: Slack without a channel - the site
+#   ok   chatKey: WhatsApp - the host
+#   ok   chatKey: others - the host without www
+#   ok   chatKey: accepts a Location-like object
+#   ok   chatKey: Location-like, hash as a separate field
+#   ok   chatKey: garbage - empty string, no exception
+#   ok   chatKey: case does not matter
+#   ok   hash: FNV-1a empty vector
+#   ok   hash: FNV-1a «a»
+#   ok   hash: FNV-1a «foobar»
+#   ok   hash: Cyrillic as UTF-8 (checked against a Python FNV-1a)
+#   ok   chatHash: same chat - same hash, another chat - another hash
+#   ok   chatHash - a hash of the key, no id or site in plain text: c81f2618
+#   ok   hostOf: without www, lower case, without port
+#   ok   hostOf: Location-like
+#   ok   docHost exported
+#   ok   docHost: own host without www, as hostOf
+#   ok   docHost: about:blank frame of a host page - the parent host
+#   ok   docHost: srcdoc frame - the parent host without port
+#   ok   docHost: top frame without a host - empty
+#   ok   docHost: no document - empty
+#   ok   language: Cyrillic with target en - not the target
+#   ok   language: Latin with target en, from 20 characters - detector needed
+#   ok   language: short Latin - no detector needed
+#   ok   language: no letters
+#   ok   language: Cyrillic with a Cyrillic target
+#   ok   language: Latin with target ru
+#   ok   language: Han characters with target ja - maybe
+#   ok   language: kana with target zh - Japanese, not the target
+#   ok   language: Han characters
+#   ok   language: Hangul
+#   ok   language: a mix - by the dominant script
+#   ok   language: target code with a region
+#   ok   language: unknown target - the engine decides
+#   ok   normText: spaces, nbsp, CRLF, empty lines, zero width
+#   ok   normText: tabs
+#   ok   normText: NFC
+#   ok   normText: ZWJ inside an emoji stays
+#   ok   normText: not a string - empty
+#   ok   sameText: only whitespace differs
+#   ok   sameText: an extra empty editor line does not matter
+#   ok   sameText: case differs
+#   ok   sameText: different text
+# words_mark
+#   ok   latin: word in brackets: We sat on the [bank]
+#   ok   cyrillic: word in brackets: Я потерял ключ от [замка]
+#   ok   hebrew: word in brackets: קראתי את [הספר]
+#   ok   arabic: word in brackets: جلسنا على [ضفة] النهر
+#   ok   cjk: word in brackets: 昨日 [銀行] に行った
+#   ok   thai: word in brackets: เรา นั่ง [ริมตลิ่ง]
+#   ok   korean: word in brackets: 어제 [은행에] 갔어
+#   ok   CJK: the cue already has brackets - null
+#   ok   CJK: the cue has full-width brackets 【】［］ - null (in the answer they would become ours)
+#   ok   a line break is a space
+# words_pick
+#   ok   en->ru: bracket contents
+#   ok   ru->en: bracket contents
+#   ok   en->ru: Latin left in the brackets - null
+#   ok   ru->en: Cyrillic left in the brackets - null
+#   ok   en->de: one script, translation from the brackets
+#   ok   en->de: the same word in the original script is not dropped here (wordTranslation decides)
+#   ok   ru->uk: one script
+#   ok   two pairs of brackets - null
+#   ok   brackets lost - null
+#   ok   empty brackets - null
+#   ok   more than 5 words - no longer a word translation
+#   ok   reversed brackets outside RTL - null
+#   ok   Spanish ¿ ? at the edges do not get in the way
+#   ok   spaces and a dot inside the brackets are trimmed
+#   ok   the separate word translation differs, but it is not outside the brackets - the brackets are right
+#   ok   the brackets moved to the next word (the word translation is outside the brackets) - null
+#   ok   without a word translation, moved brackets are not visible - take the brackets
+#   ok   he->ru: bracket contents
+#   ok   he->ru: Hebrew left in the brackets - null
+#   ok   a call without languages - as in 1.15 (Hebrew)
+#   ok   en->ar: bracket contents
+#   ok   en->ar: mirrored RTL brackets are accepted
+#   ok   ar->en: bracket contents
+#   ok   ar->en: Arabic left in the brackets - null
+#   ok   en->ja: 【】 - our brackets
+#   ok   en->ja: ［］ - our brackets
+#   ok   en->ja: 「」 instead of brackets, no quotes in the cue - take it
+#   ok   en->ja: 「」 with quotes in the cue itself - not ours, null
+#   ok   two pairs of 「」 - null
+#   ok   en->zh: spaces around and inside the brackets
+#   ok   en->zh: Latin left in the brackets - null
+#   ok   ja->en: bracket contents
+#   ok   ja->en: ideographs left in the brackets - null
+#   ok   CJK: two pairs of full-width brackets - null
+#   ok   zh: the brackets moved (word translation outside the brackets, no spaces) - null
+#   ok   en->ko: bracket contents
+#   ok   ko->en: Hangul left in the brackets - null
+#   ok   zh->ja: one CJK script - wordTranslation decides
+#   ok   en->th: bracket contents without spaces
+#   ok   en->th: Latin left in the brackets - null
+# words_flow
+#   ok   Thai - the old path; Japanese, Chinese, Hebrew - through the cue
+#   ok   script of a language
+#   ok   early word translation - about 400 ms: 400
+# words_race
+# script_fit
+#   ok   Latin
+#   ok   Cyrillic, Hebrew, Arabic, CJK, Hangul, Thai, Greek, Devanagari
+#   ok   no letters - no script
+#   ok   Latin: not ru, uk, bg, ja
+#   ok   Latin: cs, en, de fit
+#   ok   Cyrillic: not en, cs, pl; ru and sr fit
+#   ok   Hebrew, CJK, Hangul, Thai - only their own languages
+#   ok   a language of an unknown script does not fit Latin
+#   ok   text without letters conflicts with nothing
+# words_save_guess
+#   - Latin: the detector said ru - the language is not accepted
+#   ok   th: the old path, one request per word: th:הספר
+#   - iframe: the pair is "unavailable" in the frame, the worker translates - the word is translated by the worker
+#   ok   language: short text - detector not called, the engine decides
+#   ok   language: Cyrillic with target en - detector not called
+#   ok   language: only emoji - nothing to translate
+#   ok   language: no detector - translate
+#   ok   Hebrew: the tooltip gets the translation from the cue: книгу
+#   ok   Hebrew: cue with brackets, the word alone was not requested (the cue answered at once): he:קראתי את [הספר] הזה
+#   ok   the word alone failed, the cue did not: take the cue
+#   ok   brackets lost - a single-word translation, as before: книга
+#   ok   the cue was not translated - a single-word translation: книга
+#   ok   a translator refusal reaches the tooltip as before: needs-gesture
+#   ok   no letters "😀😀": translator not called, text unchanged
+#   ok   no letters "123": translator not called, text unchanged
+#   ok   no letters "https://a.b/c": translator not called, text unchanged
+#   ok   no letters "  \\n ": translator not called, text unchanged
+#   ok   no letters "@user \#x": translator not called, text unchanged
+#   ok   no letters ":)": translator not called, text unchanged
+#   ok   no letters "": translator not called, text unchanged
+#   ok   language: detector "en" 0.93 - not translated
+#   ok   language: confidence 0.59 - translated
+#   ok   language: detector "es" - translated
+#   ok   language: "en-US" = en
+#   ok   language: the detector failed - do not get in the way, translate
+#   ok   language: the detector returned nothing - translate
+#   ok   stub 200: content-type and ACAO as from the server
+#   ok   stub 404: body [] (2 bytes), content-type and ACAO as from the server
+#   ok   a synchronous translator exception - a rejected promise
+#   ok   no opts.translate - a rejected promise
+#   ok   a translator refusal arrives as is
+#   ok   xml: the translator gets <x>…</x> and escaped text: "смотри <x>https://a.b/?x=1&amp;y=2</x> &lt; <x>3</x>"
+#   ok   xml: after translation the link and "<" are in place: "look at https://a.b/?x=1&y=2 < 3"
+#   ok   xml: the whole path
+#   ok   style: no capitals, no commas, no final dot - mirrored: "привет как дела" -> "hello how are you"
+#   ok   style: the question mark of the translator stays: "привет как дела" -> "hello how are you?"
+#   ok   style: capital, comma and question mark of the original: "Привет, как дела?" -> "Hello, how are you?"
+#   ok   style: commas of the original - as the translator gave them: "привет, как дела" -> "hello, how are you"
+#   ok   style: a ))) smiley - brackets in place: "ок)))" -> "okay)))"
+#   ok   style: the ellipsis of the original is copied: "потом..." -> "later..."
+#   ok   style: ??? of the original is copied as is: "ты серьёзно???" -> "are you serious???"
+#   ok   style: original with ?, translation without the mark: "ты где?" -> "where are you?"
+#   ok   style: original with a dot - the translator dot stays: "Привет." -> "Hello."
+#   ok   style: link, mention and emoji in place: "смотри https://a.b/c?d=1 и @user 😀" -> "look at https://a.b/c?d=1 and @user 😀"
+#   ok   style, link case: placeholders do not stick out in the text
+#   ok   style, link case: the whole path
+#   ok   style: two lines - two lines: "привет\\nпотом" -> "hello\\nlater"
+#   ok   style: an empty line and spaces at the line edges are kept: "  привет  \\n\\n потом " -> "  hello  \\n\\n later "
+#   ok   style, empty line case: the empty line is not sent to the translator (2 calls)
+#   ok   style: emoji at the start and at the end: "😀 привет 👍" -> "😀 hello 👍"
+#   ok   style: a line break inside a code block stays: "```\\nx = 1\\n```\\nпривет" -> "```\\nx = 1\\n```\\nhello"
+#   ok   style: a capital in the original - a capital in the translation: "Привет" -> "Hello"
+#   ok   style: no capitals - sentence starts go lower case too: "привет. потом" -> "hello. later"
+#   ok   style: a capital in the original - sentence starts are not touched: "Привет. потом" -> "Hello. Later"
+#   ok   style: a name in the middle stays: "привет, Вася" -> "hello, Vasya"
+#   ok   style: no capitals - a name in the middle stays (correctness over mimicry): "привет вася" -> "hello Vasya"
+#   ok   style: all capitals - as the translator gave it: "ПРИВЕТ" -> "Hello"
+#   ok   style de: "Hund" is not lowered: "собака там" -> "Hund da"
+#   ok   style de: a pronoun is lowered: "я здесь" -> "ich bin hier"
+#   ok   style de: "Hund" mid-sentence - not touched even with no capitals: "я здесь собака там" -> "ich habe Hund da"
+#   ok   style I: "I" at the start is not lowered: "я думаю да" -> "I think so"
+#   ok   style I'm: "I'm" is not lowered: "я здесь" -> "I'm here"
+#   ok   style I after a dot: not lowered: "привет. я здесь" -> "hello. I'm here"
+#   ok   style I not English: "I" (Polish "and") is lowered: "привет" -> "i tak"
+#   ok   style abbreviation: "OK" stays: "ок" -> "OK"
+#   ok   style CJK: original without case - the translator case stays: "你好" -> "Hello there"
+#   ok   swapped placeholders: "смотри @a и @b" -> "look at @b and @a"
+#   ok   swapped placeholders: the whole path, not an error
+#   ok   an empty translator answer - refusal "empty"
+#   ok   xml: a change inside <x> is noticed -> pieces, address intact: "look at https://a.b/c"
+#   ok   translated: local:half
+#   ok   model created for en->de: de
+#   ok   settings.targetLanguage untouched
+#   ok   cache of the en|de pair
+#   ok   not in the cache of the settings pair (en|ru)
+#   ok   ate placeholders: "смотри https://a.b/c?d=1 и @user" -> "look at https://a.b/c?d=1 and @user"
+#   ok   ate placeholders: the piece-by-piece path ran (pieces)
+#   ok   ate placeholders: link and mention once each
+#   ok   ate placeholders: no placeholders stick out
+#   ok   doubled placeholders: "смотри https://a.b/c?d=1 и @user" -> "look at https://a.b/c?d=1 and @user"
+#   ok   doubled placeholders: the piece-by-piece path ran (pieces)
+#   ok   doubled placeholders: link once
+#   ok   pieces: inner pieces without a dot and in lower case: "смотри @a и @b" -> "look at @a and @b"
+#   ok   pieces: empty whole answer -> pieces
+#   ok   phenom translated through the worker: "bg:phenom"
+#   ok   went to sub-translate
+#   ok   without a language - the settings pair again: de,ru
+#   ok   the next word is translated too
+#   ok   and right away by the worker - the frame is not asked a second time
+#   - a temporary availability() failure in the frame is not "pair not supported"
+#   ok   sub-phrase with tgt=fr: [{"kind":"sub-phrase","text":"a long phrase","src":"en","tgt":"fr","deep":false}]
+#   ok   cachedPhrase of the en|fr pair
+#   ok   not in the settings pair
+#   ok   without a language - tgt from the settings: ru
+#   ok   word translated by the fallback path: bg:phenom
+#   - dead instance in the frame: translate() refused once - a fresh instance translates
+#   ok   the frame translated en->de: de
+#   ok   de->de - same-language
+#   ok   warmUp downloads the en->it pair: it
+#   ok   half translated: local:half
+#   ok   instance re-created once: create=2
+#   ok   the worker was not needed
+#   ok   en->kn unavailable: unavailable
+#   ok   the subtitle path is not marked broken: unknown
+#   ok   the fresh instance keeps working
+#   - the frame instance is dead for good - the worker translates the word
+#   ok   and after warmUp of the card pair: unknown
+#   ok   the own subtitle pair still sets the state: unavailable
+#   ok   half translated by the worker: bg:half
+#   ok   first a fresh instance in the frame was honestly tried
+#   ok   a card pair success does not "repair" the subtitles: unavailable
+#   - both paths refused - "Translation failed: …", not "pair not supported"
+#   ok   error text: Перевод не удался: Other generic failures occurred.
+#   ok   not "pair not supported"
+#   - a cue of this pair has just been translated - the word cannot get "pair not supported"
+#   ok   cue translated
+#   ok   after the cue translation there is no "pair not supported": Перевод не удался
+#   ok   but a general translation error: Перевод не удался
+#   - the pair really is not supported (both paths, the pair was never translated) - say so
+#   ok   a real pair refusal is shown as is: Переводчик Chrome не поддерживает эту пару языков
+#   - cooldown per path and pair: an en|ru failure does not mute de|ru
+#   ok   en|ru failed (create and the worker refused)
+#   ok   de|ru is translated - a shared cooldown does not hold it: local:eins
+#   - Translator is not visible in the frame (isolated world) - everything goes through the worker, as in 1.13
+#   ok   one path - the worker
+#   ok   translated: bg:half
+#   - translate() hung in the frame - straight to the worker without a second wait
+#   ok   Latin did not become Russian: {"lang":"en","sure":false,"pending":true,"final":false,"by":"fallback"}
+#   - unlabelled Latin: fr is detected by the detector
+#   ok   worker: null before events, then the last percentage of the pair: [null,42,87]
+#   ok   worker: another pair has its own progress (no events - null): {"ok":true,"value":null}
+#   ok   create of one pair succeeded, of the other - not
+#   ok   create finished - the pair progress reset: [{"ok":true,"value":null},{"ok":true,"value":null}]
+#   ok   en: meaning from the cue: берегу
+#   ok   en: fast cue - one request, the word was not asked for separately: en:We sat on the [bank] and watched the boats
+#   ok   fast cue - no early translation
+#   ok   hover again - from the cache, no new requests: 1
+#   ok   Thai: old path, one request: th:ริมตลิ่ง
+#   ok   proper noun: old path, one request: en:Mark
+#   ok   cue longer than 200 characters: old path, one request: en:bank
+#   ok   the word is the whole cue: old path, one request: ja:銀行に行った
+#   ok   unknown script of the language: old path, one request: xx:line
+#   ok   zh: a 【】 label in the cue - old path, translation of the word, not of the label: банк / zh:银行
+#   ok   ja: a ［］ label in the cue - old path, translation of the word, not of the label: bank / ja:銀行
+#   ok   same language - word translation error, as before: same-language
+#   ok   the word alone would not translate, the cue would: take the cue
+#   ok   ru->en: meaning from the cue, one request: key / ru:Я потерял [ключ] от двери
+#   ok   uk->ru: meaning from the cue, one request: скамейку / uk:Ми сіли на [лаву] в парку
+#   ok   he->ru: meaning from the cue, one request: книгу / he:קראתי את [הספר] הזה
+#   ok   ar->en: meaning from the cue, one request: bank / ar:جلسنا على [ضفة] النهر
+#   ok   ja->en: meaning from the cue, one request: bank / ja:昨日 [銀行] に行った
+#   ok   zh->ru: meaning from the cue, one request: банк / zh:我 去 [银行] 取钱
+#   ok   ko->en: meaning from the cue, one request: bank / ko:어제 [은행에] 갔어
+#   ok   en->ja: meaning from the cue, one request: 銀行 / en:I went to the [bank]
+#   ok   en->th: meaning from the cue, one request: ตลิ่ง / en:We sat on the [bank]
+#   ok   cue in flight - not requested a second time: en:We sat on the [bank] and watched the boats
+#   ok   Hebrew without a tooltip - a word translation, as before: книга
+#   ok   Hebrew: the word list gets the tooltip translation, not the cached word alone: парикмахер
+#   ok   since 1.17 other languages too - the translation from the tooltip: chose
+#   ok   the tooltip could not (no gesture) - word translation on the click: книга
+#   ok   line order with different answer speeds: "hello\\nlater\\ntest"
+#   ok   two lines, both failing: the refusal reaches the caller (line2-sync)
+#   ok   two lines, both failing: no unhandled refusal of line 1 ()
+#   ok   the prefix matches sha256 from node: 5f6b,28cb,e7bb,ef65
+#   ok   sb-segments answers with a list
+#   ok   only our video, only skip and sponsor/selfpromo, by time: [{"start":61.2,"end":95.8,"category":"sponsor","uuid":"a"},{"start":300.5,"end":330.25,"category":"selfpromo","uuid":"b"}]
+#   ok   mute, intro, a segment shorter than 0.5 s, broken and other videos dropped
+#   ok   one request
+#   ok   URL: 4-character prefix of sha256(id) and categories, URL-encoded: https://sponsor.ajay.app/api/skipSegments/43f5?categories=%5B%22sponsor%22%2C%22selfpromo%22%5D
+#   ok   the video id itself does not appear in the request
+#   ok   no cookies, with an abort signal
+#   ok   no referrer (the extension worker URL does not go out)
+#   ok   404 with body [] (the live "no segments" answer) - an empty list
+#   ok   429 and any other non-200 - null ("no answer", not "no segments")
+#   ok   network failure - null
+#   ok   broken JSON - null
+#   ok   15 s timeout: request aborted, null
+#   ok   not a video id - no network
+#   ok   brackets lost - word translation, two requests: en:We sat on the [bank] and watched the boats | en:bank
+#   ok   en->de: the same word in the brackets, and the word translation does not change it - trust it: Hamburger
+#   ok   en->de: an untranslated word in the brackets, the word translation differs - word translation: Geschenk
+#   ok   a translator refusal reaches the tooltip as before: needs-gesture
+#   ok   the cue did not translate - word translation: банк
+#   ok   fr: language fr, confident, from the detector (detector)
+#   ok   fr: the detector was asked
+#   - unlabelled Latin: de is detected by the detector
+#   ok   the tooltip was still thinking - the entry waited for its result, not the word cache: парикмахер
+#   ok   the tooltip gave a translation - no separate word request goes out on the click: 
+#   ok   third word: word translation
+#   ok   after two losses on the cue the next word - one request, without the cue: en:boats
+#   ok   de: language de, confident, from the detector (detector)
+#   ok   de: the detector was asked
+#   - unlabelled Latin: es is detected by the detector
+#   ok   after the timeout - the worker: bg:slow
+#   ok   the hung instance was not awaited a second time: create=1
+#   - the same language - an error at once, no fallback paths
+#   ok   same-language without calls to the engines
+#   - the normal case is unchanged: the frame translates itself, the worker is not touched
+#   ok   one create, not a single message to the worker
+#   ok   es: language es, confident, from the detector (detector)
+#   ok   es: the detector was asked
+#   - unlabelled Latin: en is detected by the detector
+#   ok   en: language en, confident, from the detector (detector)
+#   ok   en: the detector was asked
+#   - Cyrillic, Hebrew, CJK - by script, as before, the detector is not touched
+#   ok   ru: by script, ru/script
+#   ok   uk: by script, uk/script
+#   ok   he: by script, he/script
+#   ok   ja: by script, ja/script
+#   ok   zh: by script, zh/script
+#   ok   ko: by script, ko/script
+#   ok   a pair with no bracket success at all - word translation right away: en:fresh
+#   ok   the detector was never called: 0
+#   - little text - the language is not confirmed, the detector is not asked
+#   ok   not sure, fallback en, waiting for text: {"lang":"en","sure":false,"pending":false,"final":false,"by":"fallback"}
+#   ok   the detector does not guess from two words
+#   - much text without a confident answer - the detector gives up, the language is not confirmed
+#   ok   gave up: {"lang":"en","sure":false,"pending":false,"final":true,"by":"fallback"}
+#   - no API: the language is not confirmed at once; equal to the target - a request to pick the language
+#   ok   without a detector - final, not sure
+#   ok   error lang-unknown with the errLangUnknown text, not "already in the target language": lang-unknown
+#   - no API, the target is not English: translation goes from en but is marked as a guess
+#   ok   translation from the fallback en is marked sure=false: en:false
+#   ok   the line is marked for re-render
+#   - a manual choice beats the detector and the site label
+#   ok   fr chosen - it stays: fr/user
+#   ok   with a manual choice the detector is not started
+#   - the video changed - the language is detected again
+#   ok   first video - fr
+#   ok   second video - de: de
+#   - the track changed without a video change - the re-check catches the new language
+#   ok   after 300+ characters of German - de: de
+#   ok   the cue re-rendered for the new language
+#   - the translation waits for the detector in flight and gets its answer, not en
+#   ok   a detector request is in flight
+#   ok   translation went from fr after the answer: fr:true
+#   ok   no re-render was needed - nothing was translated from en
+#   - translated from the fallback language before the answer - re-rendered after it
+#   ok   a short line - fallback en
+#   ok   fast cue: the tooltip shows the meaning from the cue: берегу
+#   ok   fast cue: the word translation was not requested separately: en:We sat on the [bank] and watched
+#   ok   fr and one re-render: 1
+#   - word list: the word translation waits for a confident language
+#   ok   while the language is unclear - no translation
+#   ok   same early and final translation - one write, no flicker: ["берег"]
+#   ok   slow cue: the word translation first: ["банк"]
+#   ok   then the meaning from the cue: берегу
+#   ok   slow cue - two requests (the old one plus one): en:We sat on the [bank] and watched the boats | en:bank
+#   ok   translation into the word list - from fr: fr
+#   - word list: language chosen in ⚙ while the detector accumulated text - the translation goes with it
+#   ok   while the language is unclear - no translation
+#   ok   click while the guessing tooltip is still running - the entry does not take its result: скамейка
+#   ok   after the choice in ⚙ the word list translation is from fr: fr
+#   - word list: the next cue gave the language by script - the translation goes with it
+#   ok   the tooltip translated with a guess (en) - the saved word gets the translation from the sure language, not the guess: скамейка
+#   ok   by script - ru: ru
+#   - a saved-word caption does not write a guessed translation into the word list
+#   ok   no progress events in the worker - no percentages, "…" stays: []
+#   ok   the detector is still answering
+#   ok   while the language is unclear - the entry is empty: 
+#   ok   the language is known - the cue re-rendered: 1
+#   ok   the entry holds the translation from fr: fr>ru:enfants
+#   - site label on the subtitle node (YouTube lang) - without a detector
+#   ok   fr from the site: fr/site
+#   ok   no detector needed
+#   ok   label fr, but Cyrillic on screen (auto-translation) - ru by script
+#   - YouTube timedtext: lang, kind=asr, tlang; hl is not taken for the track language
+#   ok   auto-subtitles fr: {"video":"abcdefghijk","lang":"fr"}
+#   ok   auto-translation - the tlang language: {"video":"x","lang":"de"}
+#   ok   an unrelated request - ignored
+#   ok   video id from the page URL
+#   - detector model not downloaded, no bridge: wait for a gesture, download on the gesture
+#   ok   no model download without a gesture
+#   ok   while waiting for a gesture - fallback language with a mark, the DUAL line does not hang empty
+#   ok   create() was not called
+#   ok   after the gesture - create and fr
+#   - extension: the model is not downloaded in the frame - the service worker detects
+#   ok   went to the worker, nothing downloaded in the frame
+#   ok   es from the worker
+#   - extension: no detector in the frame or in the worker - final, no hangs
+#   ok   race: after ~400 ms word A showed the word translation: банк
+#   ok   race: the late meaning of word A did not overwrite the tooltip of word B: лодки
+#   ok   race: the tooltip and the saved word know word B
+#   ok   final: {"lang":"en","sure":false,"pending":false,"final":true,"by":"fallback"}
+#   - the DUAL line does not show a guess: it waits for the answer and re-renders
+#   ok   lang-wait, not a translation from en: lang-wait
+#   ok   the language arrived - the line re-rendered: 1
+#   - the detector gave up after the line had waited - re-render with the fallback language
+#   ok   while the detector was not tried - the line waits
+#   ok   gave up - the line re-rendered and goes with a mark
+#   ok   after the detector refused, the DUAL line goes with en, as in 1.14.1
+#   - the detector has already answered on the page - the tooltip waits for it while text accumulates
+#   ok   new video, little text, working detector - wait
+#   ok   the tooltip waited for de: de
+#   - confidentLanguage: und and low confidence - not a language
+#   ok   und is not a language
+#   ok   0.5 is too little
+#   ok   pt-BR -> pt
+#   ok   progress from the worker reaches state.downloadPercent, a repeat is not duplicated: [70,35,80,95]
+#   ok   the pack is ready - progress reset
+#   ok   after sub-create progress is no longer asked: 6 -> 6
+#   ok   no unhandled promise rejections: 0
+# checks: 1342, failed: 0
+# Subtest: test/unit.js
+ok 3 - test/unit.js
+  ---
+  duration_ms: 10236.816126
+  type: 'test'
+  ...
+# adskip_bg
+#   ok   stub 200: 68 objects with exactly videoID/segments, segments with exactly the 8 keys of the live answer
+# adskip_content
+#   ok   youtube.com and subdomains
+#   ok   look-alike hosts - no
+#   ok   watch page: v=
+#   ok   embed: /embed/ID
+#   ok   Shorts - no
+#   ok   home and search - no
+#   ok   broken id - no
+#   ok   another site - no
+#   ok   before the segment - no
+#   ok   slightly before the start (tolerance 0.3 s) - already the segment
+#   ok   inside the segment
+#   ok   at the very end - no point jumping
+#   ok   second segment
+#   ok   an already skipped segment is not skipped again by itself
+#   ok   for the key (without done) - the skipped one too
+#   ok   no segments - no
+#   ok   remaining time: "0:15", "1:05", "-0:15"
+#   ok   remaining time with hours: "1:02:03"
+#   ok   remaining time inside text in any UI language
+#   ok   a bare number (countdown to "Skip") and text without a time - not a remaining time
+#   ok   empty and unreadable - not a remaining time
+#   ok   tolerance of matching the remaining ad time against the source - 2 s
+#   ok   remaining time: the two older elements in place: .ytp-ad-duration-remaining, .ytp-ad-preview-container, .ytp-ad-duration-remaining--clean-player
+#   ok   remaining time: and the stitched-ad element (--clean-player)
+#   ok   autohide: class on the remaining time, ytp-autohide on the player - read it
+#   ok   no ytp-autohide on the player - not autohide
+#   ok   remaining time without the autohide class - no
+#   ok   display: none in the style of the element itself (its own hide()) - no
+#   ok   display: none in the style of an ancestor inside the player - no
+#   ok   the element is not inside this player - no
+#   ok   no element or player - no
+# adskip_keymap
+#   ok   action adSkip: Alt+Q, scope video
+#   ok   default keys without conflicts
+#   ok   Alt+Q on a Russian layout - adSkip
+#   ok   reassignable like the rest
+#   ok   AltGr+Q on a German layout (Ctrl+Alt, "@") - not ad skip
+#   ok   AltGr+Q on Linux (without altKey) - not ad skip
+#   ok   the user own Alt+Q from 1.17 is in place
+#   ok   the new action yields Alt+Q and stays without a key: ""
+#   ok   no conflict after the update: []
+#   ok   Alt+Q calls the user action
+#   ok   adSkip reassigned by hand is not touched
+#   ok   another scope (page) - no conflict, Alt+Q stays with adSkip
+#   ok   and with several own keys
+# adskip_manifest
+#   ok   manifest 1.21: typing-core/typing-write/typing.js at the end of the content script list: ["features.js","keymap.js","content.js","typing-core.js","typing-write.js","typing.js"]
+#   ok   manifest: permissions as in 1.17.0 plus only contextMenus: ["storage","activeTab","contextMenus"]
+#   ok   manifest: host_permissions as in 1.17.0
+#   ok   manifest: optional_permissions as in 1.17.0
+#   ok   manifest: optional_host_permissions as in 1.17.0
+#   ok   manifest: web_accessible_resources as in 1.17.0
+#   ok   manifest: content_scripts as in 1.17.0 (except typing-*.js of 1.21)
+#   ok   manifest: minimum_chrome_version as in 1.17.0
+#   ok   manifest: apart from the version (and contextMenus, typing-*.js) nothing changed
+# adskip_texts
+#   ok   en: all ad-skip labels in place: {"label":"Skip ads in videos","note":"YouTube ads and ad blocks, sponsor parts marked by viewers. Data: SponsorBlock","act":"Skip ad","skipped":"Segment skipped","undo":"Undo","none":"No segment marked here","legend":"skip ad","welcome":"skip ad: a YouTube ad, or a sponsor segment if viewers marked it in SponsorBlock."}
+#   ok   en: hyphen only, no U+2013 / U+2014
+#   ok   en: hint <= 80 characters and ends with the word SponsorBlock (78)
+#   ok   en: the key hint in ⚙ - the same action: skip ad / Skip ad
+#   ok   en: the welcome page names the action the same way: skip ad: a YouTube ad, or a sponsor segment if viewers marked it in SponsorBlock.
+#   ok   en: the row label without "YouTube" (ads in videos, not a page blocker): Skip ads in videos
+#   ok   en: label = «Skip ads in videos»: Skip ads in videos
+#   ok   en: note = «YouTube ads and ad blocks, sponsor parts marked by viewers. Data: SponsorBlock»: YouTube ads and ad blocks, sponsor parts marked by viewers. Data: SponsorBlock
+#   ok   en: act = «Skip ad»: Skip ad
+#   ok   en: skipped = «Segment skipped»: Segment skipped
+#   ok   en: undo = «Undo»: Undo
+#   ok   en: none = «No segment marked here»: No segment marked here
+#   ok   uk: all ad-skip labels in place: {"label":"Пропуск реклами в роликах","note":"Реклама та її блоки на YouTube, вставки, позначені глядачами. Дані SponsorBlock","act":"Пропустити рекламу","skipped":"Вставку пропущено","undo":"Повернути","none":"Тут вставку не позначено","legend":"пропустити рекламу","welcome":"пропустити рекламу: рекламу YouTube або вставку блогера, якщо її позначили глядачі в SponsorBlock."}
+#   ok   uk: hyphen only, no U+2013 / U+2014
+#   ok   uk: hint <= 80 characters and ends with the word SponsorBlock (79)
+#   ok   uk: the key hint in ⚙ - the same action: пропустити рекламу / Пропустити рекламу
+#   ok   uk: the welcome page names the action the same way: пропустити рекламу: рекламу YouTube або вставку блогера, якщо її позначили глядачі в SponsorBlock.
+#   ok   uk: the row label without "YouTube" (ads in videos, not a page blocker): Пропуск реклами в роликах
+#   ok   ru: all ad-skip labels in place: {"label":"Пропуск рекламы в роликах","note":"Реклама и её блоки на YouTube, вставки по отметкам зрителей. Данные SponsorBlock","act":"Пропустить рекламу","skipped":"Вставка пропущена","undo":"Вернуть","none":"Здесь вставка не отмечена","legend":"пропустить рекламу","welcome":"пропустить рекламу: рекламу YouTube или вставку блогера, если её отметили зрители в SponsorBlock."}
+#   ok   ru: hyphen only, no U+2013 / U+2014
+#   ok   ru: hint <= 80 characters and ends with the word SponsorBlock (80)
+#   ok   ru: the key hint in ⚙ - the same action: пропустить рекламу / Пропустить рекламу
+#   ok   ru: the welcome page names the action the same way: пропустить рекламу: рекламу YouTube или вставку блогера, если её отметили зрители в SponsorBlock.
+#   ok   ru: the row label without "YouTube" (ads in videos, not a page blocker): Пропуск рекламы в роликах
+#   ok   ru: label = «Пропуск рекламы в роликах»: Пропуск рекламы в роликах
+#   ok   ru: note = «Реклама и её блоки на YouTube, вставки по отметкам зрителей. Данные SponsorBlock»: Реклама и её блоки на YouTube, вставки по отметкам зрителей. Данные SponsorBlock
+#   ok   ru: act = «Пропустить рекламу»: Пропустить рекламу
+#   ok   ru: skipped = «Вставка пропущена»: Вставка пропущена
+#   ok   ru: undo = «Вернуть»: Вернуть
+#   ok   ru: none = «Здесь вставка не отмечена»: Здесь вставка не отмечена
+#   ok   es: all ad-skip labels in place: {"label":"Saltar anuncios en vídeos","note":"Anuncios de YouTube y sus bloques, patrocinios marcados. Datos: SponsorBlock","act":"Saltar anuncio","skipped":"Segmento saltado","undo":"Volver","none":"Aquí no hay ningún segmento marcado","legend":"saltar anuncio","welcome":"saltar anuncio: un anuncio de YouTube o un patrocinio, si los espectadores lo marcaron en SponsorBlock."}
+#   ok   es: hyphen only, no U+2013 / U+2014
+#   ok   es: hint <= 80 characters and ends with the word SponsorBlock (76)
+#   ok   es: the key hint in ⚙ - the same action: saltar anuncio / Saltar anuncio
+#   ok   es: the welcome page names the action the same way: saltar anuncio: un anuncio de YouTube o un patrocinio, si los espectadores lo marcaron en SponsorBlock.
+#   ok   es: the row label without "YouTube" (ads in videos, not a page blocker): Saltar anuncios en vídeos
+#   ok   de: all ad-skip labels in place: {"label":"Videowerbung überspringen","note":"YouTube-Werbung und Werbeblöcke, markierte Sponsorteile. Daten: SponsorBlock","act":"Werbung überspringen","skipped":"Abschnitt übersprungen","undo":"Zurück","none":"Hier ist kein Abschnitt markiert","legend":"Werbung überspringen","welcome":"Werbung überspringen: YouTube-Werbung oder einen Sponsorteil, wenn Zuschauer ihn in SponsorBlock markiert haben."}
+#   ok   de: hyphen only, no U+2013 / U+2014
+#   ok   de: hint <= 80 characters and ends with the word SponsorBlock (76)
+#   ok   de: the key hint in ⚙ - the same action: Werbung überspringen / Werbung überspringen
+#   ok   de: the welcome page names the action the same way: Werbung überspringen: YouTube-Werbung oder einen Sponsorteil, wenn Zuschauer ihn in SponsorBlock markiert haben.
+#   ok   de: the row label without "YouTube" (ads in videos, not a page blocker): Videowerbung überspringen
+#   ok   pt: all ad-skip labels in place: {"label":"Pular anúncios nos vídeos","note":"Anúncios do YouTube e seus blocos, patrocínios marcados. Dados: SponsorBlock","act":"Pular anúncio","skipped":"Trecho pulado","undo":"Voltar","none":"Nenhum trecho marcado aqui","legend":"pular anúncio","welcome":"pular anúncio: um anúncio do YouTube ou um patrocínio, se os espectadores o marcaram no SponsorBlock."}
+#   ok   pt: hyphen only, no U+2013 / U+2014
+#   ok   pt: hint <= 80 characters and ends with the word SponsorBlock (76)
+#   ok   pt: the key hint in ⚙ - the same action: pular anúncio / Pular anúncio
+#   ok   pt: the welcome page names the action the same way: pular anúncio: um anúncio do YouTube ou um patrocínio, se os espectadores o marcaram no SponsorBlock.
+#   ok   pt: the row label without "YouTube" (ads in videos, not a page blocker): Pular anúncios nos vídeos
+#   ok   pl: all ad-skip labels in place: {"label":"Pomijanie reklam w filmach","note":"Reklamy YouTube i ich bloki, wstawki oznaczone przez widzów. Dane: SponsorBlock","act":"Pomiń reklamę","skipped":"Pominięto wstawkę","undo":"Cofnij","none":"Tu nie oznaczono wstawki","legend":"pomiń reklamę","welcome":"pomiń reklamę: reklamę YouTube albo wstawkę, jeśli widzowie oznaczyli ją w SponsorBlock."}
+#   ok   pl: hyphen only, no U+2013 / U+2014
+#   ok   pl: hint <= 80 characters and ends with the word SponsorBlock (79)
+#   ok   pl: the key hint in ⚙ - the same action: pomiń reklamę / Pomiń reklamę
+#   ok   pl: the welcome page names the action the same way: pomiń reklamę: reklamę YouTube albo wstawkę, jeśli widzowie oznaczyli ją w SponsorBlock.
+#   ok   pl: the row label without "YouTube" (ads in videos, not a page blocker): Pomijanie reklam w filmach
+#   ok   cs: all ad-skip labels in place: {"label":"Přeskočit reklamy ve videích","note":"Reklamy a reklamní bloky YouTube, vložky označené diváky. Data: SponsorBlock","act":"Přeskočit reklamu","skipped":"Vložka přeskočena","undo":"Vrátit","none":"Tady není označená žádná vložka","legend":"přeskočit reklamu","welcome":"přeskočit reklamu: reklamu YouTube nebo vložku, pokud ji diváci označili v SponsorBlock."}
+#   ok   cs: hyphen only, no U+2013 / U+2014
+#   ok   cs: hint <= 80 characters and ends with the word SponsorBlock (76)
+#   ok   cs: the key hint in ⚙ - the same action: přeskočit reklamu / Přeskočit reklamu
+#   ok   cs: the welcome page names the action the same way: přeskočit reklamu: reklamu YouTube nebo vložku, pokud ji diváci označili v SponsorBlock.
+#   ok   cs: the row label without "YouTube" (ads in videos, not a page blocker): Přeskočit reklamy ve videích
+# adskip_old_texts
+#   ok   first-version labels (47) nowhere in the public tree: []
+#   ok   stub 200: content-type and ACAO as from the server
+#   ok   stub 404: body [] (2 bytes), content-type and ACAO as from the server
+#   ok   the prefix matches sha256 from node: 5f6b,28cb,e7bb,ef65
+#   ok   sb-segments answers with a list
+#   ok   only our video, only skip and sponsor/selfpromo, by time: [{"start":61.2,"end":95.8,"category":"sponsor","uuid":"a"},{"start":300.5,"end":330.25,"category":"selfpromo","uuid":"b"}]
+#   ok   mute, intro, a segment shorter than 0.5 s, broken and other videos dropped
+#   ok   one request
+#   ok   URL: 4-character prefix of sha256(id) and categories, URL-encoded: https://sponsor.ajay.app/api/skipSegments/43f5?categories=%5B%22sponsor%22%2C%22selfpromo%22%5D
+#   ok   the video id itself does not appear in the request
+#   ok   no cookies, with an abort signal
+#   ok   no referrer (the extension worker URL does not go out)
+#   ok   404 with body [] (the live "no segments" answer) - an empty list
+#   ok   429 and any other non-200 - null ("no answer", not "no segments")
+#   ok   network failure - null
+#   ok   broken JSON - null
+#   ok   15 s timeout: request aborted, null
+#   ok   not a video id - no network
+#   ok   no unhandled promise rejections: 0
+# checks: 133, failed: 0
+# Subtest: test/unit_adskip.js
+ok 4 - test/unit_adskip.js
+  ---
+  duration_ms: 697.236861
+  type: 'test'
+  ...
+# cjk
+#   ok   Node has Intl.Segmenter (otherwise the test is not honest)
+#   ok   "私は学生です" - at least 3 words: ["私","は","学生","です"]
+#   ok   "私は学生です" - has the words 私 and 学生: ["私","は","学生","です"]
+#   ok   "私は学生です" - joined tokens == cue
+#   ok   "我喜欢学习中文" - at least 3 words: ["我","喜欢","学习","中文"]
+#   ok   "我喜欢学习中文" - has the word 中文: ["我","喜欢","学习","中文"]
+#   ok   "我喜欢学习中文" - joined == cue
+#   ok   "iPhoneを買った" - iPhone is a separate word, like Latin before: ["iPhone","を","買","っ","た"]
+#   ok   "iPhoneを買った" - joined == cue
+#   ok   "東京2024年" - 2024 is a number, not a word: [{"word":true,"text":"東京"},{"word":false,"number":true,"text":"2024"},{"word":true,"text":"年"}]
+#   ok   "東京2024年" - 東京 is a word
+#   ok   "東京2024年" - joined == cue
+#   ok   «「はい、そうです。」" - punctuation is neither words nor inside words: ["はい","そう","です"]
+#   ok   «「はい、そうです。」" - はい is a word
+#   ok   «「はい、そうです。」" - joined == cue
+#   ok   "。。。" - not a single word, the text is intact
+#   ok   "Hello世界" - Hello and 世界 are different words: ["Hello","世界"]
+#   ok   "Hello世界" - joined == cue
+#   ok   "COVID-19の検査" - COVID-19 whole, as before
+#   ok   "COVID-19の検査、ok" - joined == cue
+#   ok   byte for byte as on 1.20.1: "Don't worry, it's $1,200 - e.g. COVID-19 in the U.S.!»
+#   ok   track language ja does not touch a line without ideographs: "Don't worry, it's $1,200 - e.g. COVID-19 in the U.S.!»
+#   ok   byte for byte as on 1.20.1: "Ну что, по-русски: 3,5 рубля… «Привет»?»
+#   ok   track language ja does not touch a line without ideographs: "Ну что, по-русски: 3,5 рубля… «Привет»?»
+#   ok   byte for byte as on 1.20.1: "שָׁלוֹם, צה"ל בארה"ב 50%»
+#   ok   track language ja does not touch a line without ideographs: "שָׁלוֹם, צה"ל בארה"ב 50%»
+#   ok   byte for byte as on 1.20.1: "안녕하세요, 저는 학생입니다.»
+#   ok   track language ja does not touch a line without ideographs: "안녕하세요, 저는 학생입니다.»
+#   ok   kana in the cue -> Segmenter("ja"): ["ja"]
+#   ok   ideographs only, no language -> Segmenter("zh"): ["ja","zh"]
+#   ok   Segmenter is created once per language and is not needed for a line without ideographs: ["ja","zh"]
+#   ok   ideographs and track ja-JP -> Segmenter("ja"): ["ja"]
+#   ok   kana beats track language zh -> Segmenter("ja"): ["ja"]
+#   ok   Chinese line with 。、「」【】 -> Segmenter("zh"): 我喜欢学习中文。 ["zh"]
+#   ok   Chinese line with 。、「」【】 -> Segmenter("zh"): 他说：「你好」、再见 ["zh"]
+#   ok   Chinese line with 。、「」【】 -> Segmenter("zh"): 【新闻】今天天气很好 ["zh"]
+#   ok   katakana with punctuation -> Segmenter("ja"): ["ja"]
+#   ok   without Intl.Segmenter - as on 1.20.1: ["私は学生です"]
+#   ok   Segmenter throws - the cue is intact, as before
+#   ok   no unhandled promise rejections: 0
+# checks: 40, failed: 0
+# Subtest: test/unit_cjk.js
+ok 5 - test/unit_cjk.js
+  ---
+  duration_ms: 324.450988
+  type: 'test'
+  ...
+# detect
+#   - Latin: the detector said ru - the language is not accepted
+#   ok   Latin did not become Russian: {"lang":"en","sure":false,"pending":true,"final":false,"by":"fallback"}
+#   - unlabelled Latin: fr is detected by the detector
+#   ok   fr: language fr, confident, from the detector (detector)
+#   ok   fr: the detector was asked
+#   - unlabelled Latin: de is detected by the detector
+#   ok   de: language de, confident, from the detector (detector)
+#   ok   de: the detector was asked
+#   - unlabelled Latin: es is detected by the detector
+#   ok   es: language es, confident, from the detector (detector)
+#   ok   es: the detector was asked
+#   - unlabelled Latin: en is detected by the detector
+#   ok   en: language en, confident, from the detector (detector)
+#   ok   en: the detector was asked
+#   - Cyrillic, Hebrew, CJK - by script, as before, the detector is not touched
+#   ok   ru: by script, ru/script
+#   ok   uk: by script, uk/script
+#   ok   he: by script, he/script
+#   ok   ja: by script, ja/script
+#   ok   zh: by script, zh/script
+#   ok   ko: by script, ko/script
+#   ok   the detector was never called: 0
+#   - little text - the language is not confirmed, the detector is not asked
+#   ok   not sure, fallback en, waiting for text: {"lang":"en","sure":false,"pending":false,"final":false,"by":"fallback"}
+#   ok   the detector does not guess from two words
+#   - much text without a confident answer - the detector gives up, the language is not confirmed
+#   ok   gave up: {"lang":"en","sure":false,"pending":false,"final":true,"by":"fallback"}
+#   - no API: the language is not confirmed at once; equal to the target - a request to pick the language
+#   ok   without a detector - final, not sure
+#   ok   error lang-unknown with the errLangUnknown text, not "already in the target language": lang-unknown
+#   - no API, the target is not English: translation goes from en but is marked as a guess
+#   ok   translation from the fallback en is marked sure=false: en:false
+#   ok   the line is marked for re-render
+#   - a manual choice beats the detector and the site label
+#   ok   fr chosen - it stays: fr/user
+#   ok   with a manual choice the detector is not started
+#   - the video changed - the language is detected again
+#   ok   first video - fr
+#   ok   second video - de: de
+#   - the track changed without a video change - the re-check catches the new language
+#   ok   after 300+ characters of German - de: de
+#   ok   the cue re-rendered for the new language
+#   - the translation waits for the detector in flight and gets its answer, not en
+#   ok   a detector request is in flight
+#   ok   translation went from fr after the answer: fr:true
+#   ok   no re-render was needed - nothing was translated from en
+#   - translated from the fallback language before the answer - re-rendered after it
+#   ok   a short line - fallback en
+#   ok   fr and one re-render: 1
+#   - word list: the word translation waits for a confident language
+#   ok   while the language is unclear - no translation
+#   ok   translation into the word list - from fr: fr
+#   - word list: language chosen in ⚙ while the detector accumulated text - the translation goes with it
+#   ok   while the language is unclear - no translation
+#   ok   after the choice in ⚙ the word list translation is from fr: fr
+#   - word list: the next cue gave the language by script - the translation goes with it
+#   ok   by script - ru: ru
+#   - a saved-word caption does not write a guessed translation into the word list
+#   ok   the detector is still answering
+#   ok   while the language is unclear - the entry is empty: 
+#   ok   the language is known - the cue re-rendered: 1
+#   ok   the entry holds the translation from fr: fr>ru:enfants
+#   - site label on the subtitle node (YouTube lang) - without a detector
+#   ok   fr from the site: fr/site
+#   ok   no detector needed
+#   ok   label fr, but Cyrillic on screen (auto-translation) - ru by script
+#   - YouTube timedtext: lang, kind=asr, tlang; hl is not taken for the track language
+#   ok   auto-subtitles fr: {"video":"abcdefghijk","lang":"fr"}
+#   ok   auto-translation - the tlang language: {"video":"x","lang":"de"}
+#   ok   an unrelated request - ignored
+#   ok   video id from the page URL
+#   - detector model not downloaded, no bridge: wait for a gesture, download on the gesture
+#   ok   no model download without a gesture
+#   ok   while waiting for a gesture - fallback language with a mark, the DUAL line does not hang empty
+#   ok   create() was not called
+#   ok   after the gesture - create and fr
+#   - extension: the model is not downloaded in the frame - the service worker detects
+#   ok   went to the worker, nothing downloaded in the frame
+#   ok   es from the worker
+#   - extension: no detector in the frame or in the worker - final, no hangs
+#   ok   final: {"lang":"en","sure":false,"pending":false,"final":true,"by":"fallback"}
+#   - the DUAL line does not show a guess: it waits for the answer and re-renders
+#   ok   lang-wait, not a translation from en: lang-wait
+#   ok   the language arrived - the line re-rendered: 1
+#   - the detector gave up after the line had waited - re-render with the fallback language
+#   ok   while the detector was not tried - the line waits
+#   ok   gave up - the line re-rendered and goes with a mark
+#   ok   after the detector refused, the DUAL line goes with en, as in 1.14.1
+#   - the detector has already answered on the page - the tooltip waits for it while text accumulates
+#   ok   new video, little text, working detector - wait
+#   ok   the tooltip waited for de: de
+#   - confidentLanguage: und and low confidence - not a language
+#   ok   und is not a language
+#   ok   0.5 is too little
+#   ok   pt-BR -> pt
+#   ok   no unhandled promise rejections: 0
+# checks: 68, failed: 0
+# Subtest: test/unit_detect.js
+ok 6 - test/unit_detect.js
+  ---
+  duration_ms: 3024.975138
+  type: 'test'
+  ...
+# fade_1311
+#   ok   fade-in 150 ms; shorter than 300 ms - fast change; a gap up to 500 ms - the same cue
+#   ok   after a gap between cues - fade-in
+#   ok   another cue right after the previous one - fade-in
+#   ok   the cue is gone - nothing to fade in
+#   ok   the previous one stayed 120 ms - fast change, no fade-in (no blinking)
+#   ok   exactly 300 ms - already a normal change
+#   ok   the cue grows word by word - no fade-in
+#   ok   lines scrolled up - no fade-in
+#   ok   the cue got shorter (a line removed) - no fade-in
+#   ok   two new lines - a new cue
+#   ok   empty lines do not count as shared
+#   ok   the same cue - no fade-in
+#   ok   no unhandled promise rejections: 0
+# checks: 13, failed: 0
+# Subtest: test/unit_fade1311.js
+ok 7 - test/unit_fade1311.js
+  ---
+  duration_ms: 643.559964
+  type: 'test'
+  ...
+# he_word_in_line
+#   ok   the word in brackets, a line break becomes a space: הלכתי [לספר] אתמול והוא קיצר
+#   ok   the word is not in the cue - null
+#   ok   the cue already has brackets - null (cannot tell which are ours)
+#   ok   captions of saved words do not go into the cue: הוא שם [את] הספר בצד
+#   ok   content of the brackets
+#   ok   edge punctuation is trimmed
+#   ok   the brackets got lost - null
+#   ok   two pairs of brackets - null
+#   ok   empty brackets - null
+#   ok   Hebrew stayed in the brackets - null
+#   ok   more than 5 words - no longer a word translation
+#   ok   brackets reversed - null
+#   ok   since 1.17 all languages go through the cue, Hebrew too (he and the old code iw)
+# he_tokenizer
+#   ok   a word with vowel points is one word
+#   ok   abbreviations with gershayim (" and ״) are one word
+#   ok   geresh ׳ and an apostrophe inside a word
+#   ok   quotes around a word do not stick to the neighbours: ["הוא","אמר","שלום","ו\\"להתראות"]
+#   ok   maqaf ־ still separates words
+#   ok   not Hebrew: the split is as before the change on 25 lines
+# he_save
+#   ok   th: the old path, one request per word: th:הספר
+#   ok   Hebrew: the tooltip gets the translation from the cue: книгу
+#   ok   Hebrew: cue with brackets, the word alone was not requested (the cue answered at once): he:קראתי את [הספר] הזה
+#   ok   the word alone failed, the cue did not: take the cue
+#   ok   brackets lost - a single-word translation, as before: книга
+#   ok   the cue was not translated - a single-word translation: книга
+#   ok   a translator refusal reaches the tooltip as before: needs-gesture
+#   ok   Hebrew without a tooltip - a word translation, as before: книга
+#   ok   Hebrew: the word list gets the tooltip translation, not the cached word alone: парикмахер
+#   ok   since 1.17 other languages too - the translation from the tooltip: chose
+#   ok   the tooltip could not (no gesture) - word translation on the click: книга
+#   ok   the tooltip was still thinking - the entry waited for its result, not the word cache: парикмахер
+#   ok   the tooltip gave a translation - no separate word request goes out on the click: 
+#   ok   no unhandled promise rejections: 0
+# checks: 33, failed: 0
+# Subtest: test/unit_he.js
+ok 8 - test/unit_he.js
+  ---
+  duration_ms: 808.826559
+  type: 'test'
+  ...
+# i18n
+#   ok   content.js STRINGS: all 149 keys in en/ru/uk/es/de/pt/pl/cs/fr/it/tr/ja/ko/id/zh-CN/zh-TW
+#   ok   T(...) with a ternary is checked too: webCopyFail,webStop,webCopied
+#   ok   content.js: every T(...) exists in STRINGS
+#   ok   content.js: every key action has a short name
+#   ok   popup.js: en/ru/uk/es/de/pt/pl/cs/fr/it/tr/ja/ko/id/zh-CN/zh-TW - 101 keys, the shape matches (failures above, if any)
+#   ok   popup.js: S_ALL knows all 16 languages
+#   ok   popup.js: every S.* from the code exists in the dictionary
+#   ok   study.js: en/ru/uk/es/de/pt/pl/cs/fr/it/tr/ja/ko/id/zh-CN/zh-TW - 98 keys, the shape matches (failures above, if any)
+#   ok   study.js: S_ALL knows all 16 languages
+#   ok   study.js: every S.* from the code exists in the dictionary
+#   ok   welcome.js: en/ru/uk/es/de/pt/pl/cs/fr/it/tr/ja/ko/id/zh-CN/zh-TW - 41 keys, the shape matches (failures above, if any)
+#   ok   welcome.js: S_ALL knows all 16 languages
+#   ok   welcome.js: every S.* from the code exists in the dictionary
+#   ok   popup en: labels of all key actions
+#   ok   popup ru: labels of all key actions
+#   ok   popup uk: labels of all key actions
+#   ok   popup es: labels of all key actions
+#   ok   popup de: labels of all key actions
+#   ok   popup pt: labels of all key actions
+#   ok   popup pl: labels of all key actions
+#   ok   popup cs: labels of all key actions
+#   ok   popup fr: labels of all key actions
+#   ok   popup it: labels of all key actions
+#   ok   popup tr: labels of all key actions
+#   ok   popup ja: labels of all key actions
+#   ok   popup ko: labels of all key actions
+#   ok   popup id: labels of all key actions
+#   ok   popup zh-CN: labels of all key actions
+#   ok   popup zh-TW: labels of all key actions
+#   ok   _locales/en: the same keys as en
+#   ok   _locales/en/extName is not empty
+#   ok   _locales/en/extDesc is not empty
+#   ok   _locales/en/menuTranslatePage is not empty
+#   ok   _locales/en/menuUndoPage is not empty
+#   ok   _locales/en: extDesc no longer than 132 characters
+#   ok   _locales/en: extName no longer than 75 characters
+#   ok   _locales/ru: the same keys as en
+#   ok   _locales/ru/extName is not empty
+#   ok   _locales/ru/extDesc is not empty
+#   ok   _locales/ru/menuTranslatePage is not empty
+#   ok   _locales/ru/menuUndoPage is not empty
+#   ok   _locales/ru: extDesc no longer than 132 characters
+#   ok   _locales/ru: extName no longer than 75 characters
+#   ok   _locales/uk: the same keys as en
+#   ok   _locales/uk/extName is not empty
+#   ok   _locales/uk/extDesc is not empty
+#   ok   _locales/uk/menuTranslatePage is not empty
+#   ok   _locales/uk/menuUndoPage is not empty
+#   ok   _locales/uk: extDesc no longer than 132 characters
+#   ok   _locales/uk: extName no longer than 75 characters
+#   ok   _locales/es: the same keys as en
+#   ok   _locales/es/extName is not empty
+#   ok   _locales/es/extDesc is not empty
+#   ok   _locales/es/menuTranslatePage is not empty
+#   ok   _locales/es/menuUndoPage is not empty
+#   ok   _locales/es: extDesc no longer than 132 characters
+#   ok   _locales/es: extName no longer than 75 characters
+#   ok   _locales/de: the same keys as en
+#   ok   _locales/de/extName is not empty
+#   ok   _locales/de/extDesc is not empty
+#   ok   _locales/de/menuTranslatePage is not empty
+#   ok   _locales/de/menuUndoPage is not empty
+#   ok   _locales/de: extDesc no longer than 132 characters
+#   ok   _locales/de: extName no longer than 75 characters
+#   ok   _locales/pt_BR: the same keys as en
+#   ok   _locales/pt_BR/extName is not empty
+#   ok   _locales/pt_BR/extDesc is not empty
+#   ok   _locales/pt_BR/menuTranslatePage is not empty
+#   ok   _locales/pt_BR/menuUndoPage is not empty
+#   ok   _locales/pt_BR: extDesc no longer than 132 characters
+#   ok   _locales/pt_BR: extName no longer than 75 characters
+#   ok   _locales/pt_PT: the same keys as en
+#   ok   _locales/pt_PT/extName is not empty
+#   ok   _locales/pt_PT/extDesc is not empty
+#   ok   _locales/pt_PT/menuTranslatePage is not empty
+#   ok   _locales/pt_PT/menuUndoPage is not empty
+#   ok   _locales/pt_PT: extDesc no longer than 132 characters
+#   ok   _locales/pt_PT: extName no longer than 75 characters
+#   ok   _locales/pl: the same keys as en
+#   ok   _locales/pl/extName is not empty
+#   ok   _locales/pl/extDesc is not empty
+#   ok   _locales/pl/menuTranslatePage is not empty
+#   ok   _locales/pl/menuUndoPage is not empty
+#   ok   _locales/pl: extDesc no longer than 132 characters
+#   ok   _locales/pl: extName no longer than 75 characters
+#   ok   _locales/cs: the same keys as en
+#   ok   _locales/cs/extName is not empty
+#   ok   _locales/cs/extDesc is not empty
+#   ok   _locales/cs/menuTranslatePage is not empty
+#   ok   _locales/cs/menuUndoPage is not empty
+#   ok   _locales/cs: extDesc no longer than 132 characters
+#   ok   _locales/cs: extName no longer than 75 characters
+#   ok   _locales/zh_TW: the same keys as en
+#   ok   _locales/zh_TW/extName is not empty
+#   ok   _locales/zh_TW/extDesc is not empty
+#   ok   _locales/zh_TW/menuTranslatePage is not empty
+#   ok   _locales/zh_TW/menuUndoPage is not empty
+#   ok   _locales/zh_TW: extDesc no longer than 132 characters
+#   ok   _locales/zh_TW: extName no longer than 75 characters
+#   ok   _locales/zh_CN: the same keys as en
+#   ok   _locales/zh_CN/extName is not empty
+#   ok   _locales/zh_CN/extDesc is not empty
+#   ok   _locales/zh_CN/menuTranslatePage is not empty
+#   ok   _locales/zh_CN/menuUndoPage is not empty
+#   ok   _locales/zh_CN: extDesc no longer than 132 characters
+#   ok   _locales/zh_CN: extName no longer than 75 characters
+#   ok   _locales/tr: the same keys as en
+#   ok   _locales/tr/extName is not empty
+#   ok   _locales/tr/extDesc is not empty
+#   ok   _locales/tr/menuTranslatePage is not empty
+#   ok   _locales/tr/menuUndoPage is not empty
+#   ok   _locales/tr: extDesc no longer than 132 characters
+#   ok   _locales/tr: extName no longer than 75 characters
+#   ok   _locales/it: the same keys as en
+#   ok   _locales/it/extName is not empty
+#   ok   _locales/it/extDesc is not empty
+#   ok   _locales/it/menuTranslatePage is not empty
+#   ok   _locales/it/menuUndoPage is not empty
+#   ok   _locales/it: extDesc no longer than 132 characters
+#   ok   _locales/it: extName no longer than 75 characters
+#   ok   _locales/fr: the same keys as en
+#   ok   _locales/fr/extName is not empty
+#   ok   _locales/fr/extDesc is not empty
+#   ok   _locales/fr/menuTranslatePage is not empty
+#   ok   _locales/fr/menuUndoPage is not empty
+#   ok   _locales/fr: extDesc no longer than 132 characters
+#   ok   _locales/fr: extName no longer than 75 characters
+#   ok   _locales/ja: the same keys as en
+#   ok   _locales/ja/extName is not empty
+#   ok   _locales/ja/extDesc is not empty
+#   ok   _locales/ja/menuTranslatePage is not empty
+#   ok   _locales/ja/menuUndoPage is not empty
+#   ok   _locales/ja: extDesc no longer than 132 characters
+#   ok   _locales/ja: extName no longer than 75 characters
+#   ok   _locales/ko: the same keys as en
+#   ok   _locales/ko/extName is not empty
+#   ok   _locales/ko/extDesc is not empty
+#   ok   _locales/ko/menuTranslatePage is not empty
+#   ok   _locales/ko/menuUndoPage is not empty
+#   ok   _locales/ko: extDesc no longer than 132 characters
+#   ok   _locales/ko: extName no longer than 75 characters
+#   ok   _locales/id: the same keys as en
+#   ok   _locales/id/extName is not empty
+#   ok   _locales/id/extDesc is not empty
+#   ok   _locales/id/menuTranslatePage is not empty
+#   ok   _locales/id/menuUndoPage is not empty
+#   ok   _locales/id: extDesc no longer than 132 characters
+#   ok   _locales/id: extName no longer than 75 characters
+# ui_lang
+#   ok   browser language -> UI language (ui-lang.js and content.js): ok
+#   ok   ui-lang.js knows all 16 languages: en,uk,ru,es,de,pt,pl,cs,fr,it,tr,ja,ko,id,zh-CN,zh-TW
+#   ok   the user choice beats the browser language
+#   ok   popup: UI languages under their own names
+#   ok   content.js UI_LANGS - all 16 languages
+# dashes
+#   ok   no long dashes in extension/
+# reasons
+#   ok   en: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   en: popup why.noAi == STRINGS.errNoPrompt
+#   ok   en: popup why.pair == STRINGS.errUnavailable
+#   ok   en: popup why.packDownload == STRINGS.errGesture
+#   ok   en: popup why.device == STRINGS.errNoModel
+#   ok   ru: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   ru: popup why.noAi == STRINGS.errNoPrompt
+#   ok   ru: popup why.pair == STRINGS.errUnavailable
+#   ok   ru: popup why.packDownload == STRINGS.errGesture
+#   ok   ru: popup why.device == STRINGS.errNoModel
+#   ok   uk: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   uk: popup why.noAi == STRINGS.errNoPrompt
+#   ok   uk: popup why.pair == STRINGS.errUnavailable
+#   ok   uk: popup why.packDownload == STRINGS.errGesture
+#   ok   uk: popup why.device == STRINGS.errNoModel
+#   ok   es: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   es: popup why.noAi == STRINGS.errNoPrompt
+#   ok   es: popup why.pair == STRINGS.errUnavailable
+#   ok   es: popup why.packDownload == STRINGS.errGesture
+#   ok   es: popup why.device == STRINGS.errNoModel
+#   ok   de: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   de: popup why.noAi == STRINGS.errNoPrompt
+#   ok   de: popup why.pair == STRINGS.errUnavailable
+#   ok   de: popup why.packDownload == STRINGS.errGesture
+#   ok   de: popup why.device == STRINGS.errNoModel
+#   ok   pt: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   pt: popup why.noAi == STRINGS.errNoPrompt
+#   ok   pt: popup why.pair == STRINGS.errUnavailable
+#   ok   pt: popup why.packDownload == STRINGS.errGesture
+#   ok   pt: popup why.device == STRINGS.errNoModel
+#   ok   pl: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   pl: popup why.noAi == STRINGS.errNoPrompt
+#   ok   pl: popup why.pair == STRINGS.errUnavailable
+#   ok   pl: popup why.packDownload == STRINGS.errGesture
+#   ok   pl: popup why.device == STRINGS.errNoModel
+#   ok   cs: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   cs: popup why.noAi == STRINGS.errNoPrompt
+#   ok   cs: popup why.pair == STRINGS.errUnavailable
+#   ok   cs: popup why.packDownload == STRINGS.errGesture
+#   ok   cs: popup why.device == STRINGS.errNoModel
+#   ok   fr: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   fr: popup why.noAi == STRINGS.errNoPrompt
+#   ok   fr: popup why.pair == STRINGS.errUnavailable
+#   ok   fr: popup why.packDownload == STRINGS.errGesture
+#   ok   fr: popup why.device == STRINGS.errNoModel
+#   ok   it: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   it: popup why.noAi == STRINGS.errNoPrompt
+#   ok   it: popup why.pair == STRINGS.errUnavailable
+#   ok   it: popup why.packDownload == STRINGS.errGesture
+#   ok   it: popup why.device == STRINGS.errNoModel
+#   ok   tr: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   tr: popup why.noAi == STRINGS.errNoPrompt
+#   ok   tr: popup why.pair == STRINGS.errUnavailable
+#   ok   tr: popup why.packDownload == STRINGS.errGesture
+#   ok   tr: popup why.device == STRINGS.errNoModel
+#   ok   ja: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   ja: popup why.noAi == STRINGS.errNoPrompt
+#   ok   ja: popup why.pair == STRINGS.errUnavailable
+#   ok   ja: popup why.packDownload == STRINGS.errGesture
+#   ok   ja: popup why.device == STRINGS.errNoModel
+#   ok   ko: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   ko: popup why.noAi == STRINGS.errNoPrompt
+#   ok   ko: popup why.pair == STRINGS.errUnavailable
+#   ok   ko: popup why.packDownload == STRINGS.errGesture
+#   ok   ko: popup why.device == STRINGS.errNoModel
+#   ok   id: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   id: popup why.noAi == STRINGS.errNoPrompt
+#   ok   id: popup why.pair == STRINGS.errUnavailable
+#   ok   id: popup why.packDownload == STRINGS.errGesture
+#   ok   id: popup why.device == STRINGS.errNoModel
+#   ok   zh-CN: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   zh-CN: popup why.noAi == STRINGS.errNoPrompt
+#   ok   zh-CN: popup why.pair == STRINGS.errUnavailable
+#   ok   zh-CN: popup why.packDownload == STRINGS.errGesture
+#   ok   zh-CN: popup why.device == STRINGS.errNoModel
+#   ok   zh-TW: popup why.noTranslator == STRINGS.errUnsupported
+#   ok   zh-TW: popup why.noAi == STRINGS.errNoPrompt
+#   ok   zh-TW: popup why.pair == STRINGS.errUnavailable
+#   ok   zh-TW: popup why.packDownload == STRINGS.errGesture
+#   ok   zh-TW: popup why.device == STRINGS.errNoModel
+# reasons_short
+#   ok   en: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   en, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   en: S.whyMore only for reasons from S.why
+#   ok   ru: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ru, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ru: S.whyMore only for reasons from S.why
+#   ok   uk: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   uk, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   uk: S.whyMore only for reasons from S.why
+#   ok   es: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   es, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   es: S.whyMore only for reasons from S.why
+#   ok   de: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   de, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   de: S.whyMore only for reasons from S.why
+#   ok   pt: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   pt, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   pt: S.whyMore only for reasons from S.why
+#   ok   pl: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   pl, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   pl: S.whyMore only for reasons from S.why
+#   ok   cs: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   cs, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   cs: S.whyMore only for reasons from S.why
+#   ok   fr: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   fr, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   fr: S.whyMore only for reasons from S.why
+#   ok   it: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   it, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   it: S.whyMore only for reasons from S.why
+#   ok   tr: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   tr, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   tr: S.whyMore only for reasons from S.why
+#   ok   ja: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ja, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ja: S.whyMore only for reasons from S.why
+#   ok   ko: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ko, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   ko: S.whyMore only for reasons from S.why
+#   ok   id: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   id, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   id: S.whyMore only for reasons from S.why
+#   ok   zh-CN: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   zh-CN, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   zh-CN: S.whyMore only for reasons from S.why
+#   ok   zh-TW: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   zh-TW, Brave: 24 status combinations - the reason line up to 80 characters, classes v off / v bad
+#   ok   zh-TW: S.whyMore only for reasons from S.why
+# reasons_bg
+#   ok   en: model-unavailable -> errNoModel
+#   ok   en: no-prompt-api -> errNoPrompt
+#   ok   ru: model-unavailable -> errNoModel
+#   ok   ru: no-prompt-api -> errNoPrompt
+#   ok   uk: model-unavailable -> errNoModel
+#   ok   uk: no-prompt-api -> errNoPrompt
+#   ok   es: model-unavailable -> errNoModel
+#   ok   es: no-prompt-api -> errNoPrompt
+#   ok   de: model-unavailable -> errNoModel
+#   ok   de: no-prompt-api -> errNoPrompt
+#   ok   pt: model-unavailable -> errNoModel
+#   ok   pt: no-prompt-api -> errNoPrompt
+#   ok   pl: model-unavailable -> errNoModel
+#   ok   pl: no-prompt-api -> errNoPrompt
+#   ok   cs: model-unavailable -> errNoModel
+#   ok   cs: no-prompt-api -> errNoPrompt
+#   ok   fr: model-unavailable -> errNoModel
+#   ok   fr: no-prompt-api -> errNoPrompt
+#   ok   it: model-unavailable -> errNoModel
+#   ok   it: no-prompt-api -> errNoPrompt
+#   ok   tr: model-unavailable -> errNoModel
+#   ok   tr: no-prompt-api -> errNoPrompt
+#   ok   ja: model-unavailable -> errNoModel
+#   ok   ja: no-prompt-api -> errNoPrompt
+#   ok   ko: model-unavailable -> errNoModel
+#   ok   ko: no-prompt-api -> errNoPrompt
+#   ok   id: model-unavailable -> errNoModel
+#   ok   id: no-prompt-api -> errNoPrompt
+#   ok   zh-CN: model-unavailable -> errNoModel
+#   ok   zh-CN: no-prompt-api -> errNoPrompt
+#   ok   zh-TW: model-unavailable -> errNoModel
+#   ok   zh-TW: no-prompt-api -> errNoPrompt
+# csv_roundtrip
+#   ok   CSV en (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV en (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ru (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ru (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV uk (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV uk (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV es (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV es (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV de (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV de (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV pt (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV pt (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV pl (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV pl (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV cs (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV cs (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV fr (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV fr (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV it (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV it (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV tr (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV tr (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ja (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ja (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ko (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV ko (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV id (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV id (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV zh-CN (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV zh-CN (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV zh-TW (comma): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   CSV zh-TW (Excel, «;»): header recognized, one entry by its columns: [{"word":"cut corners","type":"phrase","translation":"халтурить","sentence":"Do not cut corners.","sentenceTranslation":"Не халтурь.","source":"example.com","date":"2026-10-01"}]
+#   ok   no unhandled promise rejections: 0
+# checks: 347, failed: 0
+# Subtest: test/unit_i18n.js
+ok 9 - test/unit_i18n.js
+  ---
+  duration_ms: 1277.111648
+  type: 'test'
+  ...
+# letters
+#   ok   letters: "Dobrý den, / děkujeme za zprávu, odpovíme vám pravděpodobně už následující pracovní den.» -> cs (got cs)
+#   ok   letters: "příští» -> cs (got cs)
+#   ok   letters: "Děkuji, už jsem to dostal.» -> cs (got cs)
+#   ok   letters: "Ďakujem, ľudia sú tu veľmi milí.» -> sk (got sk)
+#   ok   letters: "ľúbim» -> sk (got sk)
+#   ok   letters: "Dzień dobry, jak się masz?» -> pl (got pl)
+#   ok   letters: "Łódź jest dużym miastem w Polsce.» -> pl (got pl)
+#   ok   letters: "źródło» -> pl (got pl)
+#   ok   letters: "Die Straße ist heute für Fußgänger geschlossen.» -> de (got de)
+#   ok   letters: "Grüße» -> de (got de)
+#   ok   letters: "Köszönöm szépen, ez nagyon jó idő.» -> hu (got hu)
+#   ok   letters: "erőművű» -> hu (got hu)
+#   ok   letters: "Bună ziua, ce mai faceți?» -> ro (got ro)
+#   ok   letters: "Mulțumesc pentru ajutor, ești foarte amabil.» -> ro (got ro)
+#   ok   letters: "Günaydın, nasılsın? Bugün hava çok güzel.» -> tr (got tr)
+#   ok   letters: "teşekkürler» -> tr (got tr)
+#   ok   letters: "¿Dónde está la estación de tren?» -> es (got es)
+#   ok   letters: "La niña juega en el jardín.» -> es (got es)
+#   ok   letters: "mañana» -> es (got es)
+#   ok   letters: "Não sei onde ficam as informações.» -> pt (got pt)
+#   ok   letters: "não» -> pt (got pt)
+#   ok   letters: "Xin chào, bạn khỏe không?» -> vi (got vi)
+#   ok   letters: "Cảm ơn bạn rất nhiều.» -> vi (got vi)
+#   ok   letters: "Ačiū, viskas gerai, ėjau namo.» -> lt (got lt)
+#   ok   upper case - the same answer
+#   ok   NFD (letter and mark separately) - the same answer
+#   ok   no guess: plain ASCII (got null)
+#   ok   no guess: ASCII Czech without special letters (got null)
+#   ok   no guess: café in English (got null)
+#   ok   no guess: naïve in English (got null)
+#   ok   no guess: Müller in English (got null)
+#   ok   no guess: a single Müller (got null)
+#   ok   no guess: a single café (got null)
+#   ok   no guess: Dvořák + café in English (got null)
+#   ok   no guess: Łódź in English (got null)
+#   ok   no guess: Straße in English (got null)
+#   ok   no guess: one ß in five words (threshold 1/4) (got null)
+#   ok   no guess: German without ß (ä ö ü exist in other languages too) (got null)
+#   ok   no guess: Spanish without ñ ¿ ¡ (á é are in many) (got null)
+#   ok   no guess: Czech with a German surname (the letters disagree) (got null)
+#   ok   no guess: Danish/Norwegian (ø æ in both) (got null)
+#   ok   no guess: Finnish (ä ö are not special) (got null)
+#   ok   no guess: Latvian - not a translator language (got null)
+#   ok   one loanword in 3-5 words - no guess: "See you, Łukasz" (got null)
+#   ok   C2: «See you, Łukasz" on lang="en" - English (the old path)
+#   ok   one loanword in 3-5 words - no guess: "I love Dvořák" (got null)
+#   ok   C2: «I love Dvořák" on lang="en" - English (the old path)
+#   ok   one loanword in 3-5 words - no guess: "I said mañana" (got null)
+#   ok   C2: «I said mañana" on lang="en" - English (the old path)
+#   ok   one loanword in 3-5 words - no guess: "We love São Paulo" (got null)
+#   ok   C2: «We love São Paulo" on lang="en" - English (the old path)
+#   ok   one loanword in 3-5 words - no guess: "Thanks Gdańsk team" (got null)
+#   ok   C2: «Thanks Gdańsk team" on lang="en" - English (the old path)
+#   ok   the guess stays: "Děkuji, mám se dobře» -> cs (got cs)
+#   ok   the guess stays: "Dzień dobry, jak się masz» -> pl (got pl)
+#   ok   the guess stays: "Já não sei nada» -> pt (got pt)
+#   ok   the guess stays: "¿Dónde está el baño?» -> es (got es)
+#   ok   the guess stays: "Thanks, Dvořák» -> cs (got cs)
+#   ok   Czech sample on lang="ru" - Czech by its letters
+#   ok   letters beat a lang="en" page (a mail UI in English)
+#   ok   ASCII on lang="cs" - the page language, as in 1.16
+#   ok   ASCII on lang="ru" - English, as in 1.17
+#   ok   ASCII: the site subtitle language in Latin script
+#   ok   one word without special letters on lang="ru" - English (the detector refines it by the sentence)
+#   ok   lang="uk": a shared word - Ukrainian
+#   ok   lang="uk": a shared word - Ukrainian
+#   ok   reverse: a shared word on lang="ru" - Russian
+#   ok   reverse: a shared word without lang - Russian, as before
+#   ok   lang="uk", but a Russian-only letter - Russian
+#   ok   lang="uk", but a Russian-only letter - Russian
+#   ok   lang="uk", but the hard sign - not Ukrainian (hard sign without Russian-only letters is Bulgarian, as before)
+#   ok   lang="uk", but a Russian-only letter - Russian
+#   ok   Ukrainian-only letters - Ukrainian on any page
+#   ok   lang="ja": ideographs only - Japanese
+#   ok   reverse: ideographs on lang="zh" - Chinese
+#   ok   reverse: ideographs on lang="en" - Chinese, as before
+#   ok   kana - Japanese on any page
+#   ok   no unhandled promise rejections: 0
+# checks: 78, failed: 0
+# Subtest: test/unit_letters.js
+ok 10 - test/unit_letters.js
+  ---
+  duration_ms: 400.179632
+  type: 'test'
+  ...
+# shadow
+#   ok   span[breakafter] - a line break, the words did not stick together: "Nobody expected the committee\\nto reach a verdict so quickly."
+#   ok   <br> - a line break
+#   ok   blocks (regions, p) - separate lines
+#   ok   deeply nested text in a shadow tree is read
+#   ok   in the normal DOM the old depth limit (6) did not change
+#   ok   empty container - empty cue
+#   ok   container of spaces - empty cue
+#   ok   from <video> in a shadow: div[aria-live] from the open smp-subtitles root
+#   ok   shadowHostOf and composedContains across shadow boundaries
+#   ok   a closed smp-subtitles root is not touched
+#   ok   our overlay host is not entered
+#   ok   node cap: the walk on another site stops
+#   ok   another site with video in a shadow: the old walk, no new queries {}
+#   ok   no shadow and no smp-toucan-player - one querySelector, no walk (0, 1, {})
+#   ok   10 polls in 1 s without a BBC player - queries to the document: 1
+#   ok   a late BBC player (after 3 s) noticed after 1000 ms
+#   ok   a URL change resets the cached "player exists"
+#   ok   the player is detached from the document - cache reset
+#   ok   3000 controls before smp-subtitles - container found
+#   ok   smp-subtitles one level deeper, behind 3000 controls - found
+#   ok   smp-subtitles one level deeper (without a big bar) - found
+#   ok   an smp-* host above without smp-toucan-player in the document - found
+#   ok   no unhandled promise rejections: 0
+# checks: 23, failed: 0
+# Subtest: test/unit_shadow.js
+ok 11 - test/unit_shadow.js
+  ---
+  duration_ms: 870.184721
+  type: 'test'
+  ...
+# translate
+# translate_target
+# translate_progress
+# translate_progress_bg
+#   - iframe: the pair is "unavailable" in the frame, the worker translates - the word is translated by the worker
+#   ok   translated: local:half
+#   ok   model created for en->de: de
+#   ok   settings.targetLanguage untouched
+#   ok   cache of the en|de pair
+#   ok   not in the cache of the settings pair (en|ru)
+#   ok   phenom translated through the worker: "bg:phenom"
+#   ok   went to sub-translate
+#   ok   without a language - the settings pair again: de,ru
+#   ok   the next word is translated too
+#   ok   and right away by the worker - the frame is not asked a second time
+#   - a temporary availability() failure in the frame is not "pair not supported"
+#   ok   sub-phrase with tgt=fr: [{"kind":"sub-phrase","text":"a long phrase","src":"en","tgt":"fr","deep":false}]
+#   ok   cachedPhrase of the en|fr pair
+#   ok   not in the settings pair
+#   ok   without a language - tgt from the settings: ru
+#   ok   word translated by the fallback path: bg:phenom
+#   - dead instance in the frame: translate() refused once - a fresh instance translates
+#   ok   the frame translated en->de: de
+#   ok   de->de - same-language
+#   ok   warmUp downloads the en->it pair: it
+#   ok   half translated: local:half
+#   ok   instance re-created once: create=2
+#   ok   the worker was not needed
+#   ok   en->kn unavailable: unavailable
+#   ok   the subtitle path is not marked broken: unknown
+#   ok   the fresh instance keeps working
+#   - the frame instance is dead for good - the worker translates the word
+#   ok   and after warmUp of the card pair: unknown
+#   ok   the own subtitle pair still sets the state: unavailable
+#   ok   half translated by the worker: bg:half
+#   ok   first a fresh instance in the frame was honestly tried
+#   ok   a card pair success does not "repair" the subtitles: unavailable
+#   - both paths refused - "Translation failed: …", not "pair not supported"
+#   ok   error text: Перевод не удался: Other generic failures occurred.
+#   ok   not "pair not supported"
+#   - a cue of this pair has just been translated - the word cannot get "pair not supported"
+#   ok   cue translated
+#   ok   after the cue translation there is no "pair not supported": Перевод не удался
+#   ok   but a general translation error: Перевод не удался
+#   - the pair really is not supported (both paths, the pair was never translated) - say so
+#   ok   a real pair refusal is shown as is: Переводчик Chrome не поддерживает эту пару языков
+#   - cooldown per path and pair: an en|ru failure does not mute de|ru
+#   ok   en|ru failed (create and the worker refused)
+#   ok   de|ru is translated - a shared cooldown does not hold it: local:eins
+#   - Translator is not visible in the frame (isolated world) - everything goes through the worker, as in 1.13
+#   ok   one path - the worker
+#   ok   translated: bg:half
+#   - translate() hung in the frame - straight to the worker without a second wait
+#   ok   worker: null before events, then the last percentage of the pair: [null,42,87]
+#   ok   worker: another pair has its own progress (no events - null): {"ok":true,"value":null}
+#   ok   create of one pair succeeded, of the other - not
+#   ok   create finished - the pair progress reset: [{"ok":true,"value":null},{"ok":true,"value":null}]
+#   ok   after the timeout - the worker: bg:slow
+#   ok   the hung instance was not awaited a second time: create=1
+#   - the same language - an error at once, no fallback paths
+#   ok   same-language without calls to the engines
+#   - the normal case is unchanged: the frame translates itself, the worker is not touched
+#   ok   one create, not a single message to the worker
+#   ok   no progress events in the worker - no percentages, "…" stays: []
+#   ok   progress from the worker reaches state.downloadPercent, a repeat is not duplicated: [70,35,80,95]
+#   ok   the pack is ready - progress reset
+#   ok   after sub-create progress is no longer asked: 6 -> 6
+#   ok   no unhandled promise rejections: 0
+# checks: 52, failed: 0
+# Subtest: test/unit_translate.js
+ok 12 - test/unit_translate.js
+  ---
+  duration_ms: 7012.696663
+  type: 'test'
+  ...
+# typing
+#   ok   self.SubtitleTyping.core exports fieldKind
+#   ok   module.exports and self.SubtitleTyping.core - the same set of names
+#   ok   typing-core.js has no chrome.*
+#   ok   typing-core.js has no importScripts
+#   ok   textarea allowed
+#   ok   input type=text allowed, single-line
+#   ok   input without type allowed
+#   ok   contenteditable allowed
+#   ok   div without contenteditable - not a field
+#   ok   role=textbox (Telegram, Slate) allowed
+#   ok   hint names do not apply to textarea (only to a single-line input)
+#   ok   input type=text with a neutral name allowed
+#   ok   autocomplete=off and inputmode=text do not forbid
+#   ok   aria-autocomplete=none does not forbid
+#   ok   input type=password forbidden
+#   ok   input type=email forbidden
+#   ok   input type=number forbidden
+#   ok   input type=url forbidden
+#   ok   input type=tel forbidden
+#   ok   input type=search forbidden
+#   ok   input type=date forbidden
+#   ok   input type=datetime-local forbidden
+#   ok   input type=month forbidden
+#   ok   input type=week forbidden
+#   ok   input type=time forbidden
+#   ok   input type=color forbidden
+#   ok   input type=file forbidden
+#   ok   input type=hidden forbidden
+#   ok   input type=checkbox forbidden
+#   ok   input type=range forbidden
+#   ok   role=searchbox forbidden
+#   ok   role=combobox forbidden
+#   ok   input aria-autocomplete=list forbidden
+#   ok   input aria-autocomplete=inline forbidden
+#   ok   input aria-autocomplete=both forbidden
+#   ok   contenteditable role=textbox aria-autocomplete=list (Discord) allowed
+#   ok   contenteditable aria-autocomplete=list (Slack, X) allowed
+#   ok   textarea aria-autocomplete=both allowed
+#   ok   search: contenteditable role=combobox aria-autocomplete=list forbidden
+#   ok   search: textarea role=combobox (Google) forbidden
+#   ok   inputmode=numeric forbidden
+#   ok   inputmode=decimal forbidden
+#   ok   inputmode=tel forbidden
+#   ok   inputmode=email forbidden
+#   ok   inputmode=url forbidden
+#   ok   inputmode=search forbidden
+#   ok   autocomplete="cc-number" forbidden
+#   ok   autocomplete="cc-name" forbidden
+#   ok   autocomplete="cc-exp" forbidden
+#   ok   autocomplete="cc-csc" forbidden
+#   ok   autocomplete="street-address" forbidden
+#   ok   autocomplete="address-line1" forbidden
+#   ok   autocomplete="billing address-level2" forbidden
+#   ok   autocomplete="postal-code" forbidden
+#   ok   autocomplete="country" forbidden
+#   ok   autocomplete="country-name" forbidden
+#   ok   autocomplete="name" forbidden
+#   ok   autocomplete="given-name" forbidden
+#   ok   autocomplete="family-name" forbidden
+#   ok   autocomplete="tel" forbidden
+#   ok   autocomplete="tel-national" forbidden
+#   ok   autocomplete="email" forbidden
+#   ok   autocomplete="username" forbidden
+#   ok   autocomplete="new-password" forbidden
+#   ok   autocomplete="current-password" forbidden
+#   ok   autocomplete="one-time-code" forbidden
+#   ok   autocomplete="organization" forbidden
+#   ok   autocomplete="bday" forbidden
+#   ok   autocomplete="bday-day" forbidden
+#   ok   autocomplete="section-blue shipping street-address" forbidden
+#   ok   readOnly forbidden
+#   ok   aria-readonly=true forbidden
+#   ok   disabled forbidden
+#   ok   aria-disabled=true forbidden
+#   ok   aria-disabled=false does not forbid
+#   ok   designMode=on forbidden
+#   ok   ancestor .CodeMirror forbidden
+#   ok   ancestor .cm-editor forbidden
+#   ok   ancestor .monaco-editor forbidden
+#   ok   ancestor .ace_editor forbidden
+#   ok   a namesake class CodeMirror-code (not an editor ancestor) is not confused
+#   ok   a code editor behind a shadow DOM boundary (host) is recognized
+#   ok   docs.google.com forbidden
+#   ok   mail.google.com (Gmail) allowed
+#   ok   host can be passed explicitly (iframe)
+#   ok   about:blank in a Docs frame: host from ancestorOrigins[0] - forbidden
+#   ok   about:blank in a Docs frame without ancestorOrigins: host from document.domain - forbidden
+#   ok   empty hostname and the host cannot be found - not translated (may be Docs)
+#   ok   sandbox (origin "null") without domain - not translated
+#   ok   about:blank Gmail message editor (parent host mail.google.com) allowed
+#   ok   about:blank with an inherited domain of an ordinary site allowed
+#   ok   own SUBTITLE-TRANSLATOR* elements forbidden
+#   ok   own element behind a shadow boundary forbidden
+#   ok   field name with "search" (input) forbidden
+#   ok   field name with "Поиск" (input) forbidden
+#   ok   field name with "find" (input) forbidden
+#   ok   field name with "query" (input) forbidden
+#   ok   field name with "login" (input) forbidden
+#   ok   field name with "username" (input) forbidden
+#   ok   field name with "pass" (input) forbidden
+#   ok   field name with "card" (input) forbidden
+#   ok   field name with "cvv" (input) forbidden
+#   ok   field name with "cvc" (input) forbidden
+#   ok   field name with "iban" (input) forbidden
+#   ok   field name with "e-mail" (input) forbidden
+#   ok   field name with "email" (input) forbidden
+#   ok   field name with "phone" (input) forbidden
+#   ok   field name with "zip" (input) forbidden
+#   ok   field name with "postal" (input) forbidden
+#   ok   field name with "otp" (input) forbidden
+#   ok   field name with "coupon" (input) forbidden
+#   ok   field name with "promo" (input) forbidden
+#   ok   placeholder with the Russian word for "search" forbidden
+#   ok   aria-label "Card number" forbidden
+#   ok   id "user-name" forbidden
+#   ok   fieldKind(null) - not a field, no exception
+#   ok   textarea 60 px - a message field: line and Enter
+#   ok   tall editor (e-mail): the line is shown, Enter is not intercepted
+#   ok   a single-line input does not take part in auto mode
+#   ok   a forbidden field is not a message field
+#   ok   invisible (height 0) - not a message field
+#   ok   exactly 200 px is still a message field
+#   ok   the height can be passed explicitly: 201 px - tall
+#   ok   mask/unmask returns it byte for byte: "смотри https://a.b/c?d=1 и @user 😀"
+#   ok   mask/unmask returns it byte for byte: "ок)))"
+#   ok   mask/unmask returns it byte for byte: "пиши на a.b@example.com до 10:30 или 3,5 часа"
+#   ok   mask/unmask returns it byte for byte: "\#тег `код()` и ```\\nа = 1\\n```"
+#   ok   mask/unmask returns it byte for byte: "привет :) как дела ;) xD"
+#   ok   mask/unmask returns it byte for byte: "👨‍👩‍👧 🇷🇺 👍🏽 1️⃣"
+#   ok   mask/unmask returns it byte for byte: "в 5 кг и 10pm"
+#   ok   mask/unmask returns it byte for byte: "(привет) (мир"
+#   ok   mask/unmask returns it byte for byte: "сайт www.example.com/путь, ещё t.me/chan."
+#   ok   url, mention, emoji found in order
+#   ok   a dot after a link is not part of it
+#   ok   a closing bracket after a link is not part of it
+#   ok   a paired bracket inside a link stays
+#   ok   e-mail found
+#   ok   numbers: time and decimal comma as one
+#   ok   numbers: a range with a dash as one
+#   ok   a number glued to letters is not masked
+#   ok   hashtags
+#   ok   code in backticks
+#   ok   a code block with line breaks - one placeholder (lines are split after the mask)
+#   ok   ZWJ family, flag and skin tone - one emoji each
+#   ok   smileys :) ;) xD
+#   ok   bracket smileys of three and more
+#   ok   an address without a scheme with a known domain - a link
+#   ok   non-links are not touched
+#   ok   word:letter - not a smiley (see:p and a Cyrillic word:d)
+#   ok   "Maybe.Be" - not a link (domain all lower or all upper case)
+#   ok   smileys :p (standalone), :P and :D stay
+#   ok   scheme, www. and an upper-case domain - links
+#   ok   without protected parts the text does not change
+#   ok   empty string
+#   ok   ph(n) - the very placeholders in the mask
+#   ok   the order of placeholders may change
+#   ok   an eaten placeholder is noticed
+#   ok   a doubled placeholder is noticed
+#   ok   no placeholders - nothing to check
+#   ok   styleOf: no capitals, no commas
+#   ok   styleOf: a capital and a comma
+#   ok   styleOf: a script without case - noCaps off
+#   ok   styleOf: there are capitals
+#   ok   mirror directly
+#   ok   chatKey: Telegram K, group
+#   ok   chatKey: Telegram A, @name
+#   ok   chatKey: Telegram A, id
+#   ok   chatKey: forum topic - the same chat
+#   ok   chatKey: Telegram without a chat - the site
+#   ok   chatKey: Discord channel
+#   ok   chatKey: Discord, link to a message - the same channel
+#   ok   chatKey: Discord, direct messages
+#   ok   chatKey: Discord without a channel - the site
+#   ok   chatKey: Messenger
+#   ok   chatKey: facebook.com/messages - the same chat as in Messenger
+#   ok   chatKey: Messenger e2ee
+#   ok   chatKey: Instagram
+#   ok   chatKey: Instagram outside direct messages - the site
+#   ok   chatKey: Slack
+#   ok   chatKey: Slack, thread - the same channel
+#   ok   chatKey: Slack without a channel - the site
+#   ok   chatKey: WhatsApp - the host
+#   ok   chatKey: others - the host without www
+#   ok   chatKey: accepts a Location-like object
+#   ok   chatKey: Location-like, hash as a separate field
+#   ok   chatKey: garbage - empty string, no exception
+#   ok   chatKey: case does not matter
+#   ok   hash: FNV-1a empty vector
+#   ok   hash: FNV-1a «a»
+#   ok   hash: FNV-1a «foobar»
+#   ok   hash: Cyrillic as UTF-8 (checked against a Python FNV-1a)
+#   ok   chatHash: same chat - same hash, another chat - another hash
+#   ok   chatHash - a hash of the key, no id or site in plain text: c81f2618
+#   ok   hostOf: without www, lower case, without port
+#   ok   hostOf: Location-like
+#   ok   docHost exported
+#   ok   docHost: own host without www, as hostOf
+#   ok   docHost: about:blank frame of a host page - the parent host
+#   ok   docHost: srcdoc frame - the parent host without port
+#   ok   docHost: top frame without a host - empty
+#   ok   docHost: no document - empty
+#   ok   language: Cyrillic with target en - not the target
+#   ok   language: Latin with target en, from 20 characters - detector needed
+#   ok   language: short Latin - no detector needed
+#   ok   language: no letters
+#   ok   language: Cyrillic with a Cyrillic target
+#   ok   language: Latin with target ru
+#   ok   language: Han characters with target ja - maybe
+#   ok   language: kana with target zh - Japanese, not the target
+#   ok   language: Han characters
+#   ok   language: Hangul
+#   ok   language: a mix - by the dominant script
+#   ok   language: target code with a region
+#   ok   language: unknown target - the engine decides
+#   ok   normText: spaces, nbsp, CRLF, empty lines, zero width
+#   ok   normText: tabs
+#   ok   normText: NFC
+#   ok   normText: ZWJ inside an emoji stays
+#   ok   normText: not a string - empty
+#   ok   sameText: only whitespace differs
+#   ok   sameText: an extra empty editor line does not matter
+#   ok   sameText: case differs
+#   ok   sameText: different text
+#   ok   language: short text - detector not called, the engine decides
+#   ok   language: Cyrillic with target en - detector not called
+#   ok   language: only emoji - nothing to translate
+#   ok   language: no detector - translate
+#   ok   no letters "😀😀": translator not called, text unchanged
+#   ok   no letters "123": translator not called, text unchanged
+#   ok   no letters "https://a.b/c": translator not called, text unchanged
+#   ok   no letters "  \\n ": translator not called, text unchanged
+#   ok   no letters "@user \#x": translator not called, text unchanged
+#   ok   no letters ":)": translator not called, text unchanged
+#   ok   no letters "": translator not called, text unchanged
+#   ok   language: detector "en" 0.93 - not translated
+#   ok   language: confidence 0.59 - translated
+#   ok   language: detector "es" - translated
+#   ok   language: "en-US" = en
+#   ok   language: the detector failed - do not get in the way, translate
+#   ok   language: the detector returned nothing - translate
+#   ok   a synchronous translator exception - a rejected promise
+#   ok   no opts.translate - a rejected promise
+#   ok   a translator refusal arrives as is
+#   ok   xml: the translator gets <x>…</x> and escaped text: "смотри <x>https://a.b/?x=1&amp;y=2</x> &lt; <x>3</x>"
+#   ok   xml: after translation the link and "<" are in place: "look at https://a.b/?x=1&y=2 < 3"
+#   ok   xml: the whole path
+#   ok   style: no capitals, no commas, no final dot - mirrored: "привет как дела" -> "hello how are you"
+#   ok   style: the question mark of the translator stays: "привет как дела" -> "hello how are you?"
+#   ok   style: capital, comma and question mark of the original: "Привет, как дела?" -> "Hello, how are you?"
+#   ok   style: commas of the original - as the translator gave them: "привет, как дела" -> "hello, how are you"
+#   ok   style: a ))) smiley - brackets in place: "ок)))" -> "okay)))"
+#   ok   style: the ellipsis of the original is copied: "потом..." -> "later..."
+#   ok   style: ??? of the original is copied as is: "ты серьёзно???" -> "are you serious???"
+#   ok   style: original with ?, translation without the mark: "ты где?" -> "where are you?"
+#   ok   style: original with a dot - the translator dot stays: "Привет." -> "Hello."
+#   ok   style: link, mention and emoji in place: "смотри https://a.b/c?d=1 и @user 😀" -> "look at https://a.b/c?d=1 and @user 😀"
+#   ok   style, link case: placeholders do not stick out in the text
+#   ok   style, link case: the whole path
+#   ok   style: two lines - two lines: "привет\\nпотом" -> "hello\\nlater"
+#   ok   style: an empty line and spaces at the line edges are kept: "  привет  \\n\\n потом " -> "  hello  \\n\\n later "
+#   ok   style, empty line case: the empty line is not sent to the translator (2 calls)
+#   ok   style: emoji at the start and at the end: "😀 привет 👍" -> "😀 hello 👍"
+#   ok   style: a line break inside a code block stays: "```\\nx = 1\\n```\\nпривет" -> "```\\nx = 1\\n```\\nhello"
+#   ok   style: a capital in the original - a capital in the translation: "Привет" -> "Hello"
+#   ok   style: no capitals - sentence starts go lower case too: "привет. потом" -> "hello. later"
+#   ok   style: a capital in the original - sentence starts are not touched: "Привет. потом" -> "Hello. Later"
+#   ok   style: a name in the middle stays: "привет, Вася" -> "hello, Vasya"
+#   ok   style: no capitals - a name in the middle stays (correctness over mimicry): "привет вася" -> "hello Vasya"
+#   ok   style: all capitals - as the translator gave it: "ПРИВЕТ" -> "Hello"
+#   ok   style de: "Hund" is not lowered: "собака там" -> "Hund da"
+#   ok   style de: a pronoun is lowered: "я здесь" -> "ich bin hier"
+#   ok   style de: "Hund" mid-sentence - not touched even with no capitals: "я здесь собака там" -> "ich habe Hund da"
+#   ok   style I: "I" at the start is not lowered: "я думаю да" -> "I think so"
+#   ok   style I'm: "I'm" is not lowered: "я здесь" -> "I'm here"
+#   ok   style I after a dot: not lowered: "привет. я здесь" -> "hello. I'm here"
+#   ok   style I not English: "I" (Polish "and") is lowered: "привет" -> "i tak"
+#   ok   style abbreviation: "OK" stays: "ок" -> "OK"
+#   ok   style CJK: original without case - the translator case stays: "你好" -> "Hello there"
+#   ok   swapped placeholders: "смотри @a и @b" -> "look at @b and @a"
+#   ok   swapped placeholders: the whole path, not an error
+#   ok   an empty translator answer - refusal "empty"
+#   ok   xml: a change inside <x> is noticed -> pieces, address intact: "look at https://a.b/c"
+#   ok   ate placeholders: "смотри https://a.b/c?d=1 и @user" -> "look at https://a.b/c?d=1 and @user"
+#   ok   ate placeholders: the piece-by-piece path ran (pieces)
+#   ok   ate placeholders: link and mention once each
+#   ok   ate placeholders: no placeholders stick out
+#   ok   doubled placeholders: "смотри https://a.b/c?d=1 и @user" -> "look at https://a.b/c?d=1 and @user"
+#   ok   doubled placeholders: the piece-by-piece path ran (pieces)
+#   ok   doubled placeholders: link once
+#   ok   pieces: inner pieces without a dot and in lower case: "смотри @a и @b" -> "look at @a and @b"
+#   ok   pieces: empty whole answer -> pieces
+#   ok   line order with different answer speeds: "hello\\nlater\\ntest"
+#   ok   two lines, both failing: the refusal reaches the caller (line2-sync)
+#   ok   two lines, both failing: no unhandled refusal of line 1 ()
+#   ok   no unhandled promise rejections: 0
+# checks: 295, failed: 0
+# Subtest: test/unit_typing.js
+ok 13 - test/unit_typing.js
+  ---
+  duration_ms: 597.506311
+  type: 'test'
+  ...
+# words_mark
+#   ok   latin: word in brackets: We sat on the [bank]
+#   ok   cyrillic: word in brackets: Я потерял ключ от [замка]
+#   ok   hebrew: word in brackets: קראתי את [הספר]
+#   ok   arabic: word in brackets: جلسنا على [ضفة] النهر
+#   ok   cjk: word in brackets: 昨日 [銀行] に行った
+#   ok   thai: word in brackets: เรา นั่ง [ริมตลิ่ง]
+#   ok   korean: word in brackets: 어제 [은행에] 갔어
+#   ok   CJK: the cue already has brackets - null
+#   ok   CJK: the cue has full-width brackets 【】［］ - null (in the answer they would become ours)
+#   ok   a line break is a space
+# words_pick
+#   ok   en->ru: bracket contents
+#   ok   ru->en: bracket contents
+#   ok   en->ru: Latin left in the brackets - null
+#   ok   ru->en: Cyrillic left in the brackets - null
+#   ok   en->de: one script, translation from the brackets
+#   ok   en->de: the same word in the original script is not dropped here (wordTranslation decides)
+#   ok   ru->uk: one script
+#   ok   two pairs of brackets - null
+#   ok   brackets lost - null
+#   ok   empty brackets - null
+#   ok   more than 5 words - no longer a word translation
+#   ok   reversed brackets outside RTL - null
+#   ok   Spanish ¿ ? at the edges do not get in the way
+#   ok   spaces and a dot inside the brackets are trimmed
+#   ok   the separate word translation differs, but it is not outside the brackets - the brackets are right
+#   ok   the brackets moved to the next word (the word translation is outside the brackets) - null
+#   ok   without a word translation, moved brackets are not visible - take the brackets
+#   ok   he->ru: bracket contents
+#   ok   he->ru: Hebrew left in the brackets - null
+#   ok   a call without languages - as in 1.15 (Hebrew)
+#   ok   en->ar: bracket contents
+#   ok   en->ar: mirrored RTL brackets are accepted
+#   ok   ar->en: bracket contents
+#   ok   ar->en: Arabic left in the brackets - null
+#   ok   en->ja: 【】 - our brackets
+#   ok   en->ja: ［］ - our brackets
+#   ok   en->ja: 「」 instead of brackets, no quotes in the cue - take it
+#   ok   en->ja: 「」 with quotes in the cue itself - not ours, null
+#   ok   two pairs of 「」 - null
+#   ok   en->zh: spaces around and inside the brackets
+#   ok   en->zh: Latin left in the brackets - null
+#   ok   ja->en: bracket contents
+#   ok   ja->en: ideographs left in the brackets - null
+#   ok   CJK: two pairs of full-width brackets - null
+#   ok   zh: the brackets moved (word translation outside the brackets, no spaces) - null
+#   ok   en->ko: bracket contents
+#   ok   ko->en: Hangul left in the brackets - null
+#   ok   zh->ja: one CJK script - wordTranslation decides
+#   ok   en->th: bracket contents without spaces
+#   ok   en->th: Latin left in the brackets - null
+# words_flow
+#   ok   Thai - the old path; Japanese, Chinese, Hebrew - through the cue
+#   ok   script of a language
+#   ok   early word translation - about 400 ms: 400
+# words_race
+# script_fit
+#   ok   Latin
+#   ok   Cyrillic, Hebrew, Arabic, CJK, Hangul, Thai, Greek, Devanagari
+#   ok   no letters - no script
+#   ok   Latin: not ru, uk, bg, ja
+#   ok   Latin: cs, en, de fit
+#   ok   Cyrillic: not en, cs, pl; ru and sr fit
+#   ok   Hebrew, CJK, Hangul, Thai - only their own languages
+#   ok   a language of an unknown script does not fit Latin
+#   ok   text without letters conflicts with nothing
+# words_save_guess
+#   ok   en: meaning from the cue: берегу
+#   ok   en: fast cue - one request, the word was not asked for separately: en:We sat on the [bank] and watched the boats
+#   ok   fast cue - no early translation
+#   ok   hover again - from the cache, no new requests: 1
+#   ok   Thai: old path, one request: th:ริมตลิ่ง
+#   ok   proper noun: old path, one request: en:Mark
+#   ok   cue longer than 200 characters: old path, one request: en:bank
+#   ok   the word is the whole cue: old path, one request: ja:銀行に行った
+#   ok   unknown script of the language: old path, one request: xx:line
+#   ok   zh: a 【】 label in the cue - old path, translation of the word, not of the label: банк / zh:银行
+#   ok   ja: a ［］ label in the cue - old path, translation of the word, not of the label: bank / ja:銀行
+#   ok   same language - word translation error, as before: same-language
+#   ok   the word alone would not translate, the cue would: take the cue
+#   ok   ru->en: meaning from the cue, one request: key / ru:Я потерял [ключ] от двери
+#   ok   uk->ru: meaning from the cue, one request: скамейку / uk:Ми сіли на [лаву] в парку
+#   ok   he->ru: meaning from the cue, one request: книгу / he:קראתי את [הספר] הזה
+#   ok   ar->en: meaning from the cue, one request: bank / ar:جلسنا على [ضفة] النهر
+#   ok   ja->en: meaning from the cue, one request: bank / ja:昨日 [銀行] に行った
+#   ok   zh->ru: meaning from the cue, one request: банк / zh:我 去 [银行] 取钱
+#   ok   ko->en: meaning from the cue, one request: bank / ko:어제 [은행에] 갔어
+#   ok   en->ja: meaning from the cue, one request: 銀行 / en:I went to the [bank]
+#   ok   en->th: meaning from the cue, one request: ตลิ่ง / en:We sat on the [bank]
+#   ok   cue in flight - not requested a second time: en:We sat on the [bank] and watched the boats
+#   ok   brackets lost - word translation, two requests: en:We sat on the [bank] and watched the boats | en:bank
+#   ok   en->de: the same word in the brackets, and the word translation does not change it - trust it: Hamburger
+#   ok   en->de: an untranslated word in the brackets, the word translation differs - word translation: Geschenk
+#   ok   a translator refusal reaches the tooltip as before: needs-gesture
+#   ok   the cue did not translate - word translation: банк
+#   ok   third word: word translation
+#   ok   after two losses on the cue the next word - one request, without the cue: en:boats
+#   ok   a pair with no bracket success at all - word translation right away: en:fresh
+#   ok   fast cue: the tooltip shows the meaning from the cue: берегу
+#   ok   fast cue: the word translation was not requested separately: en:We sat on the [bank] and watched
+#   ok   same early and final translation - one write, no flicker: ["берег"]
+#   ok   slow cue: the word translation first: ["банк"]
+#   ok   then the meaning from the cue: берегу
+#   ok   slow cue - two requests (the old one plus one): en:We sat on the [bank] and watched the boats | en:bank
+#   ok   click while the guessing tooltip is still running - the entry does not take its result: скамейка
+#   ok   the tooltip translated with a guess (en) - the saved word gets the translation from the sure language, not the guess: скамейка
+#   ok   race: after ~400 ms word A showed the word translation: банк
+#   ok   race: the late meaning of word A did not overwrite the tooltip of word B: лодки
+#   ok   race: the tooltip and the saved word know word B
+#   ok   no unhandled promise rejections: 0
+# checks: 105, failed: 0
+# Subtest: test/unit_words.js
+ok 14 - test/unit_words.js
+  ---
+  duration_ms: 3415.603662
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10400.389199
