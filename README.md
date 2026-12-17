@@ -12,14 +12,14 @@ The extension draws the subtitles of an HTML5 video as its own overlay: hover a 
 translation, switch on a second line with the translation of the whole cue, save words and phrases,
 then train them as cards in the extension's trainer page with stats and CSV/XLSX export.
 Translation runs on Chrome's built-in on-device translator; a DeepL key of your own is optional.
-The UI is translated into 17 locales [R3].
+The UI is translated into the languages listed in `extension/ui-lang.js`; the store listing has 17 Chrome locale folders [R3].
 
 ## Architecture
 ```mermaid
 flowchart LR
-  V[video + text tracks] --> C[content.js: cue reader, word splitter]
+  V[video + text tracks] --> C[content.js: cue reader, word splitter, translation cache]
   C --> U[overlay UI, shadow DOM]
-  C <--> B[background.js: translate providers, cache]
+  C <--> B[background.js: translate providers, translator instances]
   B --> T[translation backends, user-supplied key]
   U --> S[study.js: cards, stats in storage]
   P[popup.js: settings] --> C
@@ -44,19 +44,20 @@ No server of the developer is involved in translation. More in [docs/ARCHITECTUR
 
 ## How quality is checked
 - Tests: `npm test` (= `node --test`) runs the unit files and the new tests; 19 tests passed [R1]. The unit files run their own check harness: 944 checks [R2] in `node test/unit.js` (every unit suite in one process).
-- Bad sample: a cue whose text is an `<img src=x onerror=...>` tag must end up as text, never as HTML: [test/overlay_xss.test.js](test/overlay_xss.test.js) runs the real `Overlay.prototype.paint` and the DUAL translation line from `extension/content.js` on a fake DOM whose `innerHTML`, `outerHTML` and `insertAdjacentHTML` are traps; the escaped form (`&lt;img ...&gt;`) stays literal text, a raw tag is dropped by the cue cleaner. Each new test was shown red on a deliberately broken copy (`innerHTML` instead of `textContent`, cleaner keeping tags, manifest drift).
-- Store build pinned: [test/store_build.test.js](test/store_build.test.js) checks the manifest version, permissions, host permissions, referenced files and the locale folders.
+- Bad sample: a cue whose text is an `<img src=x onerror=...>` tag must end up as text, never as HTML: [test/overlay_xss.test.js](test/overlay_xss.test.js) runs the real `Overlay.prototype.paint` and the DUAL translation line (fresh and cached translation) from `extension/content.js` on a fake DOM whose `innerHTML`, `outerHTML` and `insertAdjacentHTML` are traps; the escaped form (`&lt;img ...&gt;`) stays literal text, a raw tag is dropped by the cue cleaner. Each new test was shown red on a deliberately broken copy (`innerHTML` instead of `textContent`, cleaner keeping tags, manifest drift).
+- Store build pinned: [test/store_build.test.js](test/store_build.test.js) checks the manifest version, permissions, host permissions, referenced files and the locale folders, and that typed text to DeepL stays switched off in this build (`deepl-user-text` in `extension/features.js`).
 - Eval: no eval: the extension has no model output of its own to grade.
 - Cost and latency: no live run; nothing here calls a paid API.
-- CI: GitHub Actions in the official Node 22 image, unit tests + results check, offline, no secrets.
+- CI: GitHub Actions in the official Node 22 image, unit tests, store zip build and `--verify`, results check, offline, no secrets.
 
 ## Failure modes and limits
 - Nothing in CI runs a browser. The unit tests run code slices in `node:vm` with stubs: Chrome's Translator, Language Detector and Prompt APIs, DeepL, SponsorBlock and the player DOM are mocked, never called live. Behaviour on real sites was checked by hand during development and is not reproduced here.
-- Browser (Selenium) tests, local test pages and the two unit files for typing translation and in-cue word translation are not in this repo; their code paths (`typing*.js`, most of the word-in-cue logic) are covered only by the private development repo.
+- Browser (Selenium) tests and local test pages are not in this repo. The pure functions of typing translation (`typing-core.js`) and the in-cue word translation are covered by `test/unit_typing.js` and `test/unit_words.js`; field writing, the controller and the early key hook (`typing-write.js`, `typing.js`, `typing-early.js`) need a browser and have no test here.
 - The public tree equals the store build 1.21.0 token for token; only comments were reworded into English. That comparison was made against the private build when this repo was created and is not reproducible from this repo alone.
 - Code strings are unchanged, so some developer console messages (debug report, a few warnings) are still in Russian, and `ru` / `uk` UI strings sit next to the other locales in the code.
 - The overlay XSS test proves the text path of `paint` and the DUAL line; the tooltip, the card on sites and page translation also use `textContent`, but they are not under the same test.
 - The CI image tag `node:22-bookworm` is not pinned by digest.
+- Pronunciation uses the browser's `speechSynthesis` with the default voice for the language. In desktop Chrome that can be a network voice (the "Google ..." voices), which sends the spoken word to Google. `extension/PRIVACY.md` does not mention this yet; a fix is planned for the next store release. This was not run in a browser here.
 - Store figures (installs, rating) come from the store, not from a command in this repo.
 
 ## Run it
@@ -67,10 +68,14 @@ No server of the developer is involved in translation. More in [docs/ARCHITECTUR
 ## Privacy
 Summary of [extension/PRIVACY.md](extension/PRIVACY.md) (English and Russian): settings and the
 saved word list stay in `chrome.storage` on the device; key bindings sync through
+`chrome.storage.sync`, and an optional backup, started by the user, copies the saved word list to
 `chrome.storage.sync`. Translation runs on Chrome's on-device models; text goes to DeepL only if the
 user enters their own key. With ad skipping on, only the first four characters of a hash of the
 YouTube video id go to SponsorBlock. On uninstall Chrome opens the developer's feedback page with the
 extension version in the link and nothing else. No analytics, no tracking.
+Not in the policy yet: pronunciation uses the browser's `speechSynthesis` with the default voice
+for the language, and in desktop Chrome that can be a network ("Google ...") voice that sends the
+spoken word to Google; a fix is planned for the next store release.
 
 ## Stack
 - Plain JavaScript (Manifest V3), no runtime dependencies; Chrome built-in Translator, Language Detector and Prompt APIs

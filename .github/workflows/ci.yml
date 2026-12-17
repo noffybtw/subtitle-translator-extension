@@ -19,4 +19,5 @@ jobs:
       - run: node --version
       - run: node --test
       - run: node test/unit.js
+      - run: python3 build/pack.py && python3 build/pack.py --verify
       - run: python3 scripts/check_results.py --approved docs/approved-figures.txt

@@ -71,8 +71,8 @@ function overlay(opts) {
     seenWords: { note: function () {} },
     noteProperNoun: function () {},
     translator: {
-      cachedPhrase: function () { return null; },
-      translatePhrase: function () { return Promise.resolve(opts.translation); }
+      cachedPhrase: function () { return opts.cached || null; },
+      translatePhrase: function () { opts.asked = true; return Promise.resolve(opts.translation); }
     },
     describeError: function (e) { return String(e); },
     CONFIG: { errorRepeatMs: 30000 }
@@ -139,6 +139,17 @@ test('bad sample in the DUAL translation line: a translation holding markup is s
   assert.equal(h.o.translation.textContent, BAD);
   assert.equal(h.o.translation.childNodes.length, 1);
   assert.equal(h.o.translation.childNodes[0].nodeType, 3, 'the translation is one text node');
+});
+
+test('bad sample in the DUAL translation line from the phrase cache: a cached translation holding markup is set as text', function () {
+  var opts = { mode: 'dual', cached: BAD, translation: 'not used' };
+  var h = overlay(opts);
+  h.o.paint('Hello there');
+  assert.equal(opts.asked, undefined, 'the cached branch answers without a new request');
+  assert.deepEqual(h.dom.log.html, []);
+  assert.equal(h.o.translation.textContent, BAD);
+  assert.equal(h.o.translation.childNodes.length, 1);
+  assert.equal(h.o.translation.childNodes[0].nodeType, 3, 'the cached translation is one text node');
 });
 
 test('tokenizer keeps every character of a hostile cue (nothing is lost or reinterpreted)', function () {

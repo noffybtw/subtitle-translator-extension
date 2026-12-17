@@ -340,6 +340,7 @@ u.suites.translate_target = function () {
 // itself (sub-progress) while waiting for sub-create, and hands it to the same monitor
 // as the frame translator: the card and the plate see state.downloadPercent.
 u.suites.translate_progress = function () {
+  // sub-create answers after 5 s: the four polls (every 700 ms) fit in with room for a loaded host.
   var steps = [70, 70, 35, 80];
   var created = false;
   var api = harness({
@@ -347,7 +348,7 @@ u.suites.translate_progress = function () {
     bg: function (msg) {
       if (msg.kind === 'sub-availability') return 'downloadable';
       if (msg.kind === 'sub-create') {
-        return new Promise(function (r) { setTimeout(function () { created = true; r('ok'); }, 3000); });
+        return new Promise(function (r) { setTimeout(function () { created = true; r('ok'); }, 5000); });
       }
       if (msg.kind === 'sub-progress') return created ? null : (steps.length ? steps.shift() : 95);
       if (msg.kind === 'sub-translate') return 'bg:' + msg.text;

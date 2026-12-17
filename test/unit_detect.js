@@ -365,7 +365,8 @@ u.suites.detect = function () {
   // the guess forever (fill writes only into an empty field), bypassing the deferred translation of
   // saveWord (found in review).
   step('a saved-word caption does not write a guessed translation into the word list', function () {
-    var h = harness({ detector: { delay: 120 }, gloss: true, waitMs: 20 });
+    // The detector answers after 600 ms: the first check (~70 ms) stays before it on a loaded host.
+    var h = harness({ detector: { delay: 600 }, gloss: true, waitMs: 20 });
     var o = h.overlay();
     h.records.enfants = { word: 'enfants', translation: '' };
     var span = { parentNode: { insertBefore: function () {} }, nextSibling: null };
@@ -375,7 +376,7 @@ u.suites.detect = function () {
       return tick(60);
     }).then(function () {
       check(!h.records.enfants.translation, 'while the language is unclear - the entry is empty: ' + h.records.enfants.translation);
-      return tick(120);
+      return tick(700);
     }).then(function () {
       check(o.sourceInfo().lang === 'fr' && o.renders >= 1, 'the language is known - the cue re-rendered: ' + o.renders);
       o.syncGloss(span, 'enfants');

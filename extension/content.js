@@ -7376,7 +7376,7 @@
     }
 
     // Language of the selection without a detector - webGuessLang (the order is described there).
-    // The guess never contradicts the text script: in 1.16 a Czech letter in Gmail
+    // The guess never contradicts the text script: in 1.16 a Czech e-mail in a web mail client
     // with a Russian UI and "deadline" in an article on ru.wikipedia.org took the page's lang="ru",
     // and the card said "The text is already in Russian". Since 1.18 Latin text with
     // special letters (ř ů ě, ł ś, ß...) takes the language by its letters, not English.

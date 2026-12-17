@@ -6,6 +6,7 @@ var test = require('node:test');
 var assert = require('node:assert/strict');
 var fs = require('fs');
 var path = require('path');
+var vm = require('vm');
 var u = require('./unit.js');
 
 var manifest = JSON.parse(u.read('manifest.json'));
@@ -40,4 +41,13 @@ test('locales: each _locales folder has messages.json with extName and extDesc, 
     assert.ok(m.extName && m.extName.message, n + ': extName');
     assert.ok(m.extDesc && m.extDesc.message, n + ': extDesc');
   });
+});
+
+test('features: typed text to DeepL stays off in this build (deepl-user-text)', function () {
+  // extension/PRIVACY.md says typed text does not go over the network; features.js keeps
+  // this switch off until the policy covers it.
+  var ctx = vm.createContext({});
+  vm.runInContext(u.read('features.js'), ctx);
+  assert.equal(typeof ctx.isProFeatureEnabled, 'function');
+  assert.equal(ctx.isProFeatureEnabled('deepl-user-text'), false);
 });
