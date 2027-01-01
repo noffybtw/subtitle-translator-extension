@@ -81,7 +81,45 @@
     } catch (e) { return false; }
   }
 
+  // The same archive is installed in Microsoft Edge: the translator is there since Edge 148, but
+  // stable Edge has no Prompt API (AI explanations). Edge is recognised by "Edg/" or by the brand.
+  function detectEdge(nav) {
+    if (!nav) return false;
+    try {
+      if (/\bEdg\//.test(String(nav.userAgent || ''))) return true;
+      var brands = (nav.userAgentData && nav.userAgentData.brands) || [];
+      for (var i = 0; i < brands.length; i++) if (brands[i].brand === 'Microsoft Edge') return true;
+    } catch (e) { /* noop */ }
+    return false;
+  }
+
+  // "Edge" starts with a vowel and ends differently from "Chrome": the article, the preposition and the
+  // ending next to it change. Rules per language: "de Edge" is right in es but not in fr.
+  var EDGE_GRAMMAR = {
+    en: [[/\ba (?=Edge)/g, 'an ']],
+    fr: [[/\bde (?=Edge)/g, 'd’']],
+    tr: [[/Edge’un/g, 'Edge’in']],
+    ko: [[/Edge이/g, 'Edge가'], [/Edge은/g, 'Edge는']]
+  };
+
+  // The texts are written for Chrome 138+; in Edge they name Edge and its version.
+  function edgeText(s, lang) {
+    var out = String(s).replace(/(?:Google )?Chrom[eu](?! Web Store)/g, 'Edge').replace(/Edge 138/g, 'Edge 148');
+    (EDGE_GRAMMAR[lang] || []).forEach(function (r) { out = out.replace(r[0], r[1]); });
+    return out;
+  }
+
+  // The whole dictionary of a page (popup, welcome page, trainer) in place, string by string.
+  function edgeDict(dict, lang) {
+    Object.keys(dict).forEach(function (k) {
+      if (typeof dict[k] === 'string') dict[k] = edgeText(dict[k], lang);
+      else if (dict[k] && typeof dict[k] === 'object') edgeDict(dict[k], lang);
+    });
+    return dict;
+  }
+
   var IS_MAC = detectMac(root.navigator);
+  var IS_EDGE = detectEdge(root.navigator);
   var MAC_NAMES = { Ctrl: '⌃ Ctrl', Alt: '⌥ Option', Shift: '⇧ Shift', Meta: '⌘ Cmd' };
 
   function codeFromKey(key) {
@@ -124,10 +162,18 @@
     return out.join('+');
   }
 
+  // The Latin letter printed on the key ('' - not one). On QWERTZ and AZERTY the letters are not
+  // in their usual places, and people press the one they see. On a Mac with ⌥ the event has another letter
+  // ("ß", "å", a dead key) - there, as in other alphabets, the position decides.
+  function printedLetter(e) {
+    var k = String((e && e.key) || '').toLowerCase();
+    return /^[a-z]$/.test(k) && !(IS_MAC && e.altKey) ? 'Key' + k.toUpperCase() : '';
+  }
+
   // Combo from an event: '' - only a modifier is pressed (recording not finished yet),
   // null - a key that cannot be assigned.
   function fromEvent(e) {
-    var code = eventCode(e);
+    var code = printedLetter(e) || eventCode(e);
     if (!code || isModifierCode(code)) return '';
     if (RESERVED[code]) return null;
     var out = [];
@@ -146,9 +192,10 @@
     if (!!p.mods.Ctrl !== !!e.ctrlKey || !!p.mods.Alt !== !!e.altKey ||
         !!p.mods.Shift !== !!e.shiftKey || !!p.mods.Meta !== !!e.metaKey) return false;
     if (e.code && e.code !== 'Unidentified') {
+      var letter = /^Key[A-Z]$/.test(p.code) ? printedLetter(e) : '';
+      if (letter) return letter === p.code;
       if (e.code === p.code) return true;
-      // Different physical key but the same letter: on Dvorak and AZERTY the S sits elsewhere,
-      // and someone pressing Alt and the letter S expects exactly Alt+S.
+      // The position differs but the letter is the same - by the Russian layout table or on a Mac with ⌥.
       return codeFromKey(e.key) === p.code && /^Key[A-Z]$/.test(p.code);
     }
     return codeFromKey(e.key) === p.code;
@@ -278,6 +325,9 @@
     matches: matches,
     label: label,
     isMac: IS_MAC,
+    isEdge: IS_EDGE,
+    edgeText: edgeText,
+    edgeDict: edgeDict,
     conflict: conflict,
     conflicts: conflicts,
     find: find,

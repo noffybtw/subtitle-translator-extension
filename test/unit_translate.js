@@ -44,6 +44,8 @@ function harness(opts) {
     }
   };
   ctx.self = ctx;
+  // describeError sits below the translator in the file; a stub is enough here.
+  ctx.describeError = function (e) { return String((e && e.message) || e); };
   if (opts.settings) ctx.settings = opts.settings;
   if (opts.local !== false) {
     var L = opts.local || {};
@@ -85,7 +87,7 @@ function describer() {
   var src = u.read('content.js');
   var code = u.slice(src, '  function describeError(err) {', '  /* ======================= 2. cue-extractor');
   return function (T) {
-    return u.run(code, { T: T }, 'describeError');
+    return u.run(code, { T: T, LOG: '[test]', console: { warn: function () {} } }, 'describeError');
   };
 }
 
@@ -93,7 +95,7 @@ function settle(p) {
   return p.then(function (v) { return { ok: true, value: v }; }, function (e) { return { ok: false, err: e }; });
 }
 
-var ERR_UNAVAILABLE_RU = 'Переводчик Chrome не поддерживает эту пару языков';
+var ERR_UNAVAILABLE_RU = 'Переводчик Chrome не поддерживает эту пару языков - выбери другой язык';
 
 u.suites.translate = function () {
   // The suites are asynchronous: chain them and wait at the end of the process.
@@ -143,7 +145,7 @@ u.suites.translate = function () {
     });
   });
 
-  step('both paths refused - "Translation failed: …", not "pair not supported"', function () {
+  step('both paths refused - "Translation failed" without the raw Chrome text, not "pair not supported"', function () {
     var h = harness({
       local: { translate: function () { return Promise.reject(genericError()); } },
       bg: function (msg) { if (msg.kind === 'sub-translate') throw genericError(); return defaultBg(msg); }
@@ -151,7 +153,7 @@ u.suites.translate = function () {
     var describeError = describe(h.T);
     return settle(h.translator.translate('half', 'en', false)).then(function (r) {
       var text = r.ok ? '' : describeError(r.err);
-      check(!r.ok && text === 'Перевод не удался: Other generic failures occurred.', 'error text: ' + text);
+      check(!r.ok && text === 'Перевод не удался - обнови страницу или перезапусти браузер', 'error text: ' + text);
       check(text.indexOf(ERR_UNAVAILABLE_RU) === -1, 'not "pair not supported"');
     });
   });
@@ -340,7 +342,6 @@ u.suites.translate_target = function () {
 // itself (sub-progress) while waiting for sub-create, and hands it to the same monitor
 // as the frame translator: the card and the plate see state.downloadPercent.
 u.suites.translate_progress = function () {
-  // sub-create answers after 5 s: the four polls (every 700 ms) fit in with room for a loaded host.
   var steps = [70, 70, 35, 80];
   var created = false;
   var api = harness({
@@ -348,7 +349,8 @@ u.suites.translate_progress = function () {
     bg: function (msg) {
       if (msg.kind === 'sub-availability') return 'downloadable';
       if (msg.kind === 'sub-create') {
-        return new Promise(function (r) { setTimeout(function () { created = true; r('ok'); }, 5000); });
+        // ready once all progress has been handed over: by the clock a loaded host fitted in fewer polls
+        return new Promise(function (r) { (function wait() { if (steps.length) { setTimeout(wait, 50); return; } setTimeout(function () { created = true; r('ok'); }, 100); })(); });
       }
       if (msg.kind === 'sub-progress') return created ? null : (steps.length ? steps.shift() : 95);
       if (msg.kind === 'sub-translate') return 'bg:' + msg.text;
@@ -443,7 +445,7 @@ u.suites.translate_progress_bg = function () {
     log.push(r.value);
     return progress('en', 'pl');
   }).then(function (r) {
-    check(JSON.stringify(log) === JSON.stringify([null, 42, 87]),
+    check(JSON.stringify(log) === JSON.stringify([null, 42, 87.1]),
       'worker: null before events, then the last percentage of the pair: ' + JSON.stringify(log));
     check(r.ok && r.value === null, 'worker: another pair has its own progress (no events - null): ' + JSON.stringify(r));
     monitors[1](0.5);
@@ -458,5 +460,56 @@ u.suites.translate_progress_bg = function () {
   }));
 };
 
+// 1.22: the download limit counts from the last progress; the pack arrived after the refusal - the worker
+// keeps the instance, and sub-create answers even late (the content script takes its refusal back).
+u.suites.translate_late_bg = function () {
+  var listener = null, creates = 0, fire = null, finish = null;
+  var ctx = {
+    console: console, clearTimeout: clearTimeout, setInterval: setInterval, clearInterval: clearInterval,
+    setTimeout: function (fn, ms) { return setTimeout(fn, ms >= 100000 ? ms / 250 : ms); },   // 300 s -> 1.2 s
+    chrome: {
+      runtime: {
+        onInstalled: { addListener: function () {} },
+        onMessage: { addListener: function (fn) { listener = fn; } },
+        getPlatformInfo: function (cb) { cb({}); },
+        getURL: function (p) { return p; }
+      },
+      storage: { local: { get: function (k, cb) { cb({}); } }, sync: { get: function (k, cb) { cb({}); } } }
+    },
+    Translator: {
+      availability: function () { return Promise.resolve('downloadable'); },
+      create: function (o) {
+        creates++;
+        o.monitor({ addEventListener: function (t, fn) { fire = fn; } });
+        return new Promise(function (ok) { finish = ok; });
+      }
+    }
+  };
+  ctx.self = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(u.read('background.js'), ctx);
+  function send(msg) { return new Promise(function (r) { listener(msg, {}, r); }); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  var made = { translate: function (t) { return Promise.resolve('late:' + t); } };
+  var answer = null, text = null;
+  send({ kind: 'sub-create', src: 'en', tgt: 'it' }).then(function (r) { answer = r; });
+  send({ kind: 'sub-translate', src: 'en', tgt: 'it', text: 'a' }).then(function (r) { text = r; });
+  var chain = wait(5);
+  for (var i = 1; i <= 4; i++) (function (n) { chain = chain.then(function () { fire({ loaded: n / 10 }); return wait(450); }); })(i);
+  u.pending.push(chain.then(function () {
+    check(answer === null && text === null, 'worker: progress runs longer than the limit - no refusal: ' + JSON.stringify([answer, text]));
+    return (function idle() { return text ? null : wait(30).then(idle); })();
+  }).then(function () {
+    check(answer === null && text && !text.ok, 'worker: no progress - the translation is refused, sub-create still waits for the pack: ' + JSON.stringify([answer, text]));
+    finish(made);
+    return wait(5);
+  }).then(function () {
+    check(answer && answer.ok, 'worker: the pack arrived - sub-create answered: ' + JSON.stringify(answer));
+    return send({ kind: 'sub-translate', src: 'en', tgt: 'it', text: 'b' });
+  }).then(function (r) {
+    check(r.value === 'late:b' && creates === 1, 'worker: the late instance is in use, no second create(): ' + JSON.stringify([r, creates]));
+  }));
+};
+
 // Running the file directly - only its own suites (see main in unit.js).
-if (require.main === module) u.main(['translate', 'translate_target', 'translate_progress', 'translate_progress_bg']);
+if (require.main === module) u.main(['translate', 'translate_target', 'translate_progress', 'translate_progress_bg', 'translate_late_bg']);

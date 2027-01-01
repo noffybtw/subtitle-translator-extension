@@ -66,7 +66,11 @@ function harness(opts) {
     setTimeout: setTimeout, clearTimeout: clearTimeout, URL: URL,
     CONFIG: config(src),
     settings: { sourceLanguage: 'auto', targetLanguage: opts.target || 'ru' },
-    translator: { normLang: function (l) { return l ? String(l).trim().toLowerCase().split(/[-_]/)[0] || null : null; } },
+    translator: {
+      normLang: function (l) { return l ? String(l).trim().toLowerCase().split(/[-_]/)[0] || null : null; },
+      // The "Traditional" mark from the tag of the track or the site; the function itself is tested in unit_i18n.js.
+      sourceTag: function (l) { return /^zh[-_](hant|tw|hk|mo)/i.test(l || '') ? 'zh-Hant' : this.normLang(l); }
+    },
     location: { hostname: opts.host || 'example.com', href: opts.href || 'https://example.com/watch' },
     T: function (k) { return k; }
   };
@@ -205,6 +209,29 @@ u.suites.detect = function () {
     return tick(10).then(function () {
       check(h.calls.detect.length === 0 && h.calls.create === 0, 'the detector was never called: ' + h.calls.detect.length);
       return all;
+    });
+  });
+
+  // Chrome's translator has no (or almost no) Serbian, Persian and Marathi: the detector would
+  // name them, and instead of a translation from a close language there would be a dead end. The script decides.
+  var SHARED = [['sr', 'ru', 'Не знам шта хоћеш да кажеш, али слушам те.'], ['fa', 'ar', 'من نمی‌دانم چه می‌خواهی بگویی دوست من'],
+    ['mr', 'hi', 'मला माहित नाही तुला काय म्हणायचे आहे']];
+  SHARED.forEach(function (c) {
+    step(c[0] + ': language by script - ' + c[1] + ', the detector is not asked', function () {
+      var h = harness({ detector: { answer: function () { return [{ detectedLanguage: c[0], confidence: 0.97 }]; } } });
+      var o = h.overlay();
+      o.noteSource(c[2]);
+      return tick(10).then(function () {
+        var info = o.sourceInfo();
+        check(info.lang === c[1] && info.sure && info.by === 'script', info.lang + '/' + info.by);
+        check(h.calls.detect.length === 0 && o.renders === 0, 'no question, no redraw: ' + h.calls.detect.length + ', ' + o.renders);
+      });
+    });
+    step(c[0] + ': the site tag does not give way to a guess by the same script', function () {
+      var o = harness({ detector: false }).overlay();
+      o.domEl = { querySelectorAll: function () { return [{ getAttribute: function () { return c[0]; } }]; } };
+      o.noteSource(c[2]);
+      check(o.sourceInfo().lang === c[0] && o.sourceInfo().by === 'site', o.sourceInfo().lang + '/' + o.sourceInfo().by);
     });
   });
 

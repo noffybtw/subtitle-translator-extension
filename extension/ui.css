@@ -216,7 +216,7 @@ option:checked {
   background-color: light-dark(#e3e3e8, #3a3d44);
 }
 /* A disabled item is quieter but readable: at least 4.5:1 against the list background in both themes. */
-option:disabled { color: light-dark(#5f6268, #a2a7ae); }
+option:disabled { color: light-dark(#5f6268, #a8adb4); }
 
 /* accent-color paints only the checked state, the empty square stayed
    native - white and the brightest object on a dark page. The fill matches the input

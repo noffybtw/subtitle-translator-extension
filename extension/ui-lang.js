@@ -15,13 +15,17 @@
   var KEY = 'subtitle-translator:uiLang';
   var LANGS = ['en', 'uk', 'ru', 'es', 'de', 'pt', 'pl', 'cs', 'fr', 'it', 'tr', 'ja', 'ko', 'id', 'zh-CN', 'zh-TW'];
 
-  function fromBrowser() {
+  function browserRaw() {
     var raw = '';
     try {
       raw = (root.chrome && chrome.i18n && chrome.i18n.getUILanguage && chrome.i18n.getUILanguage()) ||
         (root.navigator && navigator.language) || '';
     } catch (e) { raw = ''; }
-    raw = String(raw).toLowerCase();
+    return String(raw).toLowerCase();
+  }
+
+  function fromBrowser() {
+    var raw = browserRaw();
     // es-419, de-AT, pt-PT and the like map to their base language (the Portuguese text
     // is Brazilian, but it is still clearer to a European reader than English).
     // Chinese: Hant, TW, HK, MO - traditional, everything else - simplified.
@@ -34,6 +38,36 @@
     var m = /^(uk|ru|es|de|pt|pl|cs|fr|it|tr|ja|ko|id|in)(?:[-_]|$)/.exec(raw);
     if (!m) return 'en';
     return m[1] === 'in' ? 'id' : m[1];
+  }
+
+  // Target language while none is chosen (popup, welcome page): the browser UI language - the
+  // same rule as defaultTargetLanguage() in content.js. TARGETS - the languages of the ⚙ panel on the video, named in themselves.
+  var TARGETS = [
+    ['en', 'English'], ['ru', 'Русский'], ['uk', 'Українська'], ['pl', 'Polski'], ['cs', 'Čeština'],
+    ['sk', 'Slovenčina'], ['sl', 'Slovenščina'], ['hr', 'Hrvatski'], ['bg', 'Български'], ['ro', 'Română'],
+    ['hu', 'Magyar'], ['el', 'Ελληνικά'], ['de', 'Deutsch'], ['nl', 'Nederlands'], ['da', 'Dansk'],
+    ['no', 'Norsk'], ['sv', 'Svenska'], ['fi', 'Suomi'], ['lt', 'Lietuvių'], ['es', 'Español'],
+    ['pt', 'Português'], ['fr', 'Français'], ['it', 'Italiano'], ['tr', 'Türkçe'], ['ar', 'العربية'],
+    ['he', 'עברית'], ['hi', 'हिन्दी'], ['bn', 'বাংলা'], ['mr', 'मराठी'], ['ta', 'தமிழ்'], ['te', 'తెలుగు'],
+    ['kn', 'ಕನ್ನಡ'], ['th', 'ไทย'], ['vi', 'Tiếng Việt'], ['id', 'Bahasa Indonesia'], ['ja', '日本語'],
+    ['ko', '한국어'], ['zh', '简体中文'], ['zh-Hant', '繁體中文']
+  ];
+
+  // Old and Norwegian tags - the same table as in content.js and background.js.
+  var TAG_ALIAS = { iw: 'he', 'in': 'id', nb: 'no', nn: 'no' };
+
+  // A browser language we do not translate into ('fil', 'sr-Latn'): the welcome page names it; '' - we do.
+  function missing() {
+    var raw = browserRaw();
+    return defaultTarget() === 'en' && !/^en(?:[-_]|$)/.test(raw) ? raw : '';
+  }
+
+  function defaultTarget() {
+    var raw = browserRaw();
+    if (/^zh[-_]/.test(raw)) return fromBrowser() === 'zh-TW' ? 'zh-Hant' : 'zh';
+    raw = raw.split(/[-_]/)[0];
+    raw = TAG_ALIAS[raw] || raw;
+    return TARGETS.some(function (t) { return t[0] === raw; }) ? raw : 'en';
   }
 
   function resolve(choice) {
@@ -58,6 +92,9 @@
     KEY: KEY,
     LANGS: LANGS,
     fromBrowser: fromBrowser,
+    TARGETS: TARGETS,
+    defaultTarget: defaultTarget,
+    missing: missing,
     resolve: resolve,
     remember: remember,
     current: resolve(readMirror()),

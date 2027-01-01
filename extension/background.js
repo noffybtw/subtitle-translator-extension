@@ -42,19 +42,29 @@ function langName(code) {
    promise, keepalive stops the browser from killing the worker, and the screen shows "…". */
 
 const TIMEOUT = {
-  create: 300000,     // the first model download takes minutes
+  create: 300000,     // this long without download progress, not the whole download: a slow network is not a refusal
   translate: 20000,
   explain: 60000,
   deep: 30000,         // phrase translation by the model: shorter than an explanation, but not instant
   net: 15000
 };
 
-function withTimeout(promise, ms, label) {
+// beats - a pack download: every progress event calls everything in the set, and the limit starts over.
+function withTimeout(promise, ms, label, beats) {
   let timer = null;
+  let arm = null;
   const guard = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error('timeout: ' + label)), ms);
+    arm = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => reject(new Error('timeout: ' + label)), ms);
+    };
+    arm();
   });
-  return Promise.race([promise, guard]).finally(() => { if (timer) clearTimeout(timer); });
+  if (beats) beats.add(arm);
+  return Promise.race([promise, guard]).finally(() => {
+    clearTimeout(timer);
+    if (beats) beats.delete(arm);
+  });
 }
 
 /* ---------------- translator ---------------- */
@@ -65,27 +75,40 @@ const translators = new Map(); // "en|ru" -> Promise<Translator>
 // The event arrives here, not in the frame: the translation card on a site showed "…"
 // for the whole download. The frame asks for progress itself (sub-progress) while waiting for sub-create:
 // that reuses the existing message exchange, without chrome.tabs.
-const progress = new Map();    // "en|ru" -> 0..100
+const progress = new Map();    // "en|ru" -> 0..100, not rounded: half a percent is progress too
 
 function getTranslator(src, tgt) {
   const key = src + '|' + tgt;
   if (!translators.has(key)) {
-    const p = withTimeout(
-      Translator.create({
-        sourceLanguage: src,
-        targetLanguage: tgt,
-        monitor(m) {
-          m.addEventListener('downloadprogress', (e) => {
-            progress.set(key, Math.round((e.loaded || 0) * 100));
-          });
-        }
-      }),
-      TIMEOUT.create, 'translator create'
-    ).then((t) => { progress.delete(key); return t; },
-      (err) => { translators.delete(key); progress.delete(key); throw err; });
+    const beats = new Set();
+    const made = Translator.create({
+      sourceLanguage: src,
+      targetLanguage: tgt,
+      monitor(m) {
+        m.addEventListener('downloadprogress', (e) => {
+          progress.set(key, (e.loaded || 0) * 100);
+          beats.forEach((arm) => arm());
+        });
+      }
+    });
+    const p = withTimeout(made, TIMEOUT.create, 'translator create', beats)
+      .catch((err) => { translators.delete(key); progress.delete(key); throw err; });
+    p.catch(() => {});         // sub-create waits for p.late, and the rejection of p would be left unhandled
+    // The pack arrived after the limit - the instance is not thrown away, the next translation uses it.
+    made.then((t) => {
+      progress.delete(key);
+      if (!translators.has(key)) translators.set(key, Promise.resolve(t));
+    }, () => progress.delete(key));
+    // For the content script (sub-create): it shows the time-out itself, but it needs the answer even when it is late.
+    p.late = () => withTimeout(made, 2 * TIMEOUT.create, 'translator create', beats);
     translators.set(key, p);
   }
   return translators.get(key);
+}
+
+function createLate(src, tgt) {
+  const p = getTranslator(src, tgt);
+  return p.late ? p.late() : p;
 }
 
 // A Translator instance dies together with the model service (restart, low
@@ -226,6 +249,7 @@ function deeplSupports(code) {
   return DEEPL_TARGETS.indexOf(low) !== -1 || DEEPL_TARGETS.indexOf(low.split('-')[0]) !== -1;
 }
 
+// ":fx" at the end marks the keys of the free plans: both the old Free and the current Developer.
 function deeplHost(key) {
   return key.endsWith(':fx') ? 'https://api-free.deepl.com' : 'https://api.deepl.com';
 }
@@ -238,9 +262,9 @@ function deeplError(status) {
   return err;
 }
 
-// Refusals that will not go away by themselves: 451 - DeepL does not serve the country, 456 - the monthly
-// quota is used up, 401/403 - the key is revoked or wrong. Everything else (429, 5xx, network
-// drop) is temporary.
+// Refusals that will not go away by themselves: 451 - DeepL does not serve the country, 456 - the
+// character quota is used up (on Developer it is one-time), 401/403 - the key is revoked or wrong. Everything else (429, 5xx,
+// network drop) is temporary.
 function deeplPermanent(status) {
   return status === 451 || status === 456 || status === 401 || status === 403;
 }
@@ -686,11 +710,33 @@ async function sense(msg) {
   throw new Error('no-engine');
 }
 
+/* ---------------- default target language ---------------- */
+
+// A copy of DEFAULT_TARGETS and targetOf() from content.js: the worker shares no file with it.
+// test/unit_i18n.js checks that the lists and the rule are the same.
+const TARGETS = ['en', 'ru', 'uk', 'pl', 'cs', 'sk', 'sl', 'hr', 'bg', 'ro', 'hu', 'el', 'de', 'nl', 'da', 'no', 'sv', 'fi', 'lt', 'es', 'pt', 'fr', 'it', 'tr', 'ar', 'he', 'hi', 'bn', 'mr', 'ta', 'te', 'kn', 'th', 'vi', 'id', 'ja', 'ko', 'zh', 'zh-Hant'];
+
+// Browser language tag -> target language; null - not in the list. Chinese: Hant, TW,
+// HK, MO mean Traditional unless the tag says Hans; the rest is Simplified.
+const TAG_ALIAS = { iw: 'he', in: 'id', nb: 'no', nn: 'no' };
+
+function targetOf(tag) {
+  const raw = String(tag || '').trim().toLowerCase();
+  if (/^zh[-_]/.test(raw) && !/[-_]hans(?:[-_]|$)/.test(raw) && /[-_](hant|tw|hk|mo)(?:[-_]|$)/.test(raw)) return 'zh-Hant';
+  const low = raw.split(/[-_]/)[0];
+  const base = TAG_ALIAS[low] || low;
+  return TARGETS.includes(base) ? base : null;
+}
+
+function uiLanguage() {
+  try { return chrome.i18n.getUILanguage() || ''; } catch (e) { return ''; }
+}
+
 /* ---------------- status for the popup ---------------- */
 
 async function status(target) {
   const out = { translator: 'unsupported', model: 'unsupported' };
-  const tgt = target || 'ru';
+  const tgt = target || targetOf(uiLanguage()) || 'en';
   // Chrome always calls the en->en pair 'unavailable': with English as the target language
   // the popup showed "Translator: unavailable" on a fully working Chrome.
   const src = String(tgt).toLowerCase().split('-')[0] === 'en' ? 'es' : 'en';
@@ -806,7 +852,7 @@ async function handle(msg, sender) {
       if (typeof Translator === 'undefined') return 'unsupported';
       return Translator.availability({ sourceLanguage: msg.src, targetLanguage: msg.tgt });
     case 'sub-create':
-      await getTranslator(msg.src, msg.tgt);
+      await createLate(msg.src, msg.tgt);
       return 'ok';
     // null - no download, or Chrome sent no progress event.
     case 'sub-progress': {
@@ -913,12 +959,32 @@ function fillMissing(saved, defaults) {
   return changed ? out : null;
 }
 
-function installDefaults() {
+// Target language of a new install. An English Chrome is common among people who also read another
+// language, and nobody needs English subtitles translated into English: take the first
+// non-English browser language. None, or the UI is not English - null: nothing
+// is written, the language follows the UI. Updates never get here.
+function installTarget(cb) {
+  if (baseLang(uiLanguage()) !== 'en') { cb(null); return; }
   try {
+    chrome.i18n.getAcceptLanguages((langs) => {
+      const known = chrome.runtime.lastError ? [] : (langs || []).map(targetOf);
+      cb(known.find((t) => t && t !== 'en') || null);
+    });
+  } catch (e) { cb(null); }
+}
+
+function installDefaults() {
+  installTarget(writeDefaults);
+}
+
+function writeDefaults(target) {
+  try {
+    // Storage is read after the languages: a choice made on the welcome page is already there.
     chrome.storage.local.get([SETTINGS_KEY, TYPING_KEY], (items) => {
       if (chrome.runtime.lastError) return;
       const patch = {};
-      const settings = fillMissing(items && items[SETTINGS_KEY], INSTALL_SETTINGS);
+      const settings = fillMissing(items && items[SETTINGS_KEY],
+        target ? Object.assign({ targetLanguage: target }, INSTALL_SETTINGS) : INSTALL_SETTINGS);
       const typing = fillMissing(items && items[TYPING_KEY], typingDefaults());
       if (settings) patch[SETTINGS_KEY] = settings;
       if (typing) patch[TYPING_KEY] = typing;

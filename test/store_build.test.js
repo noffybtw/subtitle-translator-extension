@@ -1,4 +1,4 @@
-// The public tree is the 1.21.0 store build: these tests pin the parts a reader of the
+// The public tree is the 1.22.0 store build: these tests pin the parts a reader of the
 // repo relies on (manifest surface and locales), so a drift from the store build shows up.
 'use strict';
 
@@ -11,12 +11,19 @@ var u = require('./unit.js');
 
 var manifest = JSON.parse(u.read('manifest.json'));
 
-test('manifest: version 1.21.0, MV3, permissions and hosts of the store build', function () {
+test('manifest: version 1.22.0, MV3, permissions and hosts of the store build', function () {
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, '1.21.0');
+  assert.equal(manifest.version, '1.22.0');
   assert.deepEqual(manifest.permissions, ['storage', 'activeTab', 'contextMenus']);
   assert.deepEqual(manifest.host_permissions, ['https://api-free.deepl.com/*', 'https://api.deepl.com/*']);
   assert.equal(manifest.background.service_worker, 'background.js');
+});
+
+test('one version everywhere: manifest, package.json, newest entry of CHANGELOG.md, README', function () {
+  var read = function (f) { return fs.readFileSync(path.join(u.BASE, f), 'utf8'); };
+  assert.equal(JSON.parse(read('package.json')).version, manifest.version);
+  assert.equal(/^## (\d+\.\d+\.\d+) - \d{4}-\d{2}-\d{2}$/m.exec(read('CHANGELOG.md'))[1], manifest.version);
+  assert.ok(read('README.md').indexOf('version ' + manifest.version + ', as published') !== -1, 'README names another version');
 });
 
 test('manifest: every referenced file exists in extension/', function () {

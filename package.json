@@ -1,8 +1,8 @@
 {
   "name": "subtitle-translator-extension",
-  "version": "1.21.0",
+  "version": "1.22.0",
   "private": true,
-  "description": "Chrome extension: hover a word in video subtitles to see its translation (source of the Chrome Web Store build 1.21.0).",
+  "description": "Chrome extension: hover a word in video subtitles to see its translation (source of the Chrome Web Store build 1.22.0).",
   "license": "MIT",
   "author": "Yaroslav Kostyk",
   "homepage": "https://chromewebstore.google.com/detail/floomboamhlmkalghefpabefhciknllf",

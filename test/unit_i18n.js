@@ -245,6 +245,88 @@ u.suites.ui_lang = function () {
     'content.js UI_LANGS - all ' + LANGS.length + ' languages');
 };
 
+// 1.21.1. Default target language: one rule in three places - content.js, ui-lang.js
+// (popup and welcome page) and background.js; they share no file.
+u.suites.target_lang = function () {
+  var content = u.read('content.js');
+  var background = u.read('background.js');
+  var contentCode = u.slice(content, '  var DEFAULT_TARGETS = [', '  var CONFIG = {');
+  var bgCode = u.slice(background, 'const TARGETS = [', '/* ---------------- status for the popup') +
+    u.slice(background, 'function baseLang(code) {', '// Entities') +
+    u.slice(background, 'function installTarget(cb) {', 'function installDefaults() {');
+  function chromeOf(ui, langs) {
+    var i18n = { getUILanguage: function () { return ui; } };
+    if (langs) i18n.getAcceptLanguages = function (cb) { cb(langs.slice()); };
+    return { i18n: i18n, runtime: { lastError: null } };
+  }
+  function ofContent(ui, langs) { return u.run(contentCode, { chrome: chromeOf(ui, langs) }, 'defaultTargetLanguage()'); }
+  function ofPage(ui) {
+    var ctx = { chrome: chromeOf(ui), localStorage: null };
+    ctx.self = ctx;
+    return u.run(u.read('ui-lang.js'), ctx, 'self.SubtitleUiLang.defaultTarget()');
+  }
+  function ofWorker(ui) { return u.run(bgCode, { chrome: chromeOf(ui) }, "targetOf(uiLanguage()) || 'en'"); }
+  var CASES = [['zh-TW', 'zh-Hant'], ['zh-HK', 'zh-Hant'], ['zh-MO', 'zh-Hant'], ['zh-Hant', 'zh-Hant'],
+    ['zh-Hant-TW', 'zh-Hant'], ['zh-Hant-HK', 'zh-Hant'], ['zh_TW', 'zh-Hant'], ['zh_HK', 'zh-Hant'],
+    ['zh_Hant', 'zh-Hant'], ['zh_Hant_TW', 'zh-Hant'], ['zh', 'zh'], ['zh-CN', 'zh'], ['zh_CN', 'zh'], ['zh-SG', 'zh'],
+    ['zh-Hans', 'zh'], ['zh-Hans-HK', 'zh'], ['zh_Hans_HK', 'zh'], ['ru-RU', 'ru'], ['de-AT', 'de'], ['pt-BR', 'pt'],
+    ['es-419', 'es'], ['ja', 'ja'], ['en-US', 'en'], ['en', 'en'], ['sk', 'sk'], ['fil', 'en'], ['', 'en'],
+    ['nb', 'no'], ['nb-NO', 'no'], ['nn_NO', 'no'], ['no', 'no'], ['iw', 'he'], ['iw-IL', 'he'], ['in', 'id'], ['in_ID', 'id'], ['inh', 'en']];
+  [['content.js', ofContent], ['ui-lang.js', ofPage], ['background.js', ofWorker]].forEach(function (f) {
+    var bad = CASES.filter(function (c) { return f[1](c[0]) !== c[1]; })
+      .map(function (c) { return c[0] + '->' + f[1](c[0]) + ' (expected ' + c[1] + ')'; });
+    check(bad.length === 0, 'browser language -> target language, ' + CASES.length + ' tags, ' + f[0] + ': ' + (bad.length ? bad.join(', ') : 'ok'));
+  });
+
+  // 1.22: the welcome page names a browser language we do not translate into.
+  [['sr-Latn', 'sr-latn'], ['fil', 'fil'], ['fa', 'fa'], ['en-GB', ''], ['nb', ''], ['iw', ''], ['zh-TW', ''], ['ru', ''], ['', '']].forEach(function (c) {
+    var ctx = { chrome: chromeOf(c[0]), localStorage: null };
+    ctx.self = ctx;
+    var got = u.run(u.read('ui-lang.js'), ctx, 'self.SubtitleUiLang.missing()');
+    check(got === c[1], 'browser ' + (c[0] || 'without a language') + ': not in the list - ' + JSON.stringify(got));
+  });
+
+  // The list is the same everywhere; the welcome page has the names from ⚙ on the video.
+  var codes = u.run(contentCode, { chrome: chromeOf('en') }, 'DEFAULT_TARGETS');
+  var panel = u.run('var x = ' + u.slice(content, '  var TARGET_LANGUAGES = [', '];').split(' = ')[1] + ']', {}, 'x');
+  var ctx = { chrome: chromeOf('en'), localStorage: null };
+  ctx.self = ctx;
+  var pairs = u.run(u.read('ui-lang.js'), ctx, 'self.SubtitleUiLang.TARGETS');
+  var worker = u.run(bgCode, { chrome: chromeOf('en') }, 'TARGETS');
+  function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  var pageCodes = pairs.map(function (p) { return p[0]; });
+  check(codes.length === 39 && same(codes, worker) && same(codes, pageCodes) &&
+    same(codes.slice().sort(), panel.map(function (o) { return o.code; }).sort()), 'the list of 39 languages is the same in content.js, ⚙, ui-lang.js and background.js');
+  var names = {};
+  pairs.forEach(function (p) { names[p[0]] = p[1]; });
+  var odd = panel.filter(function (o) { return !/^zh/.test(o.code) && names[o.code] !== o.label; }).map(function (o) { return o.code; });
+  check(odd.length === 0 && names.zh === '简体中文' && names['zh-Hant'] === '繁體中文', 'language names are the same as in ⚙, the Chinese ones are native' + (odd.length ? ': ' + odd : ''));
+
+  // A new install (background.js) and "Reset settings" (content.js) give the same result.
+  // null - the install writes nothing: the language follows the UI.
+  [[['en-US', 'ru'], 'en-US', 'ru', 'ru'], [['en-US', 'en'], 'en-US', null, 'en'], [['en-US', 'zh-TW', 'fr'], 'en-US', 'zh-Hant', 'zh-Hant'],
+    [['en-GB', 'fil', 'zh-HK'], 'en-GB', 'zh-Hant', 'zh-Hant'], [['en-US', 'zh-CN'], 'en-US', 'zh', 'zh'], [['ru', 'en-US', 'de'], 'en-US', 'ru', 'ru'],
+    [['de', 'en', 'fr'], 'de', null, 'de'], [['zh-TW', 'en', 'ja'], 'zh-TW', null, 'zh-Hant'], [['fil', 'ru'], 'fil', null, 'en'], [['en-US', 'nb', 'fr'], 'en-US', 'no', 'no'], [null, 'en-US', null, 'en']
+  ].forEach(function (c) {
+    var ctx = { chrome: chromeOf(c[1], c[0]) };
+    var install = u.run(bgCode, ctx, '(function () { var got = "no answer"; installTarget(function (t) { got = t; }); return got; })()');
+    var reset = u.run(contentCode, { chrome: chromeOf(c[1], c[0]) }, '(function () { var got = "no answer"; freshTargetLanguage(function (t) { got = t; }); return got; })()');
+    check(install === c[2] && reset === c[3], 'UI ' + c[1] + ', languages ' + JSON.stringify(c[0]) + ': install writes ' + install + ', reset gives ' + reset);
+    var keep = ofContent(c[1], c[0]);
+    check(keep === (c[1] === 'en-US' || c[1] === 'en-GB' ? 'en' : c[3]), '  no saved language (update) - still ' + keep);
+  });
+
+  // Translation: "already in the target language" tells the two Chinese scripts apart.
+  var api = u.run(u.slice(content, '  function isHant(lang) {', '  // Browser language tag') + u.slice(content, '    function normLang(lang) {', '    function remember(key, value) {'),
+    {}, '{ same: sameLang, tag: sourceTag }');
+  [['zh-TW', 'zh-Hant', true], ['zh-HK', 'zh-Hant', true], ['zh_Hant', 'zh-Hant', true], ['zh-Hant', 'zh-Hant', true],
+    ['zh-CN', 'zh-Hant', false], ['zh-Hans-HK', 'zh-Hant', false], ['zh', 'zh-Hant', false], ['en', 'zh-Hant', false],
+    ['zh-TW', 'zh', true], ['zh', 'zh', true], ['zh-CN', 'zh', true], ['en-US', 'en', true], ['en', 'ru', false], ['nb-NO', 'no', true], ['nn', 'no', true], ['iw', 'he', true]].forEach(function (c) {
+    check(api.same(c[0], c[1]) === c[2] && api.same(api.tag(c[0]), c[1]) === c[2],
+      'subtitles ' + c[0] + ', target ' + c[1] + ': ' + (c[2] ? 'already in the target language' : 'translated'));
+  });
+};
+
 // Long dashes (U+2014, U+2013) are forbidden in the extension texts: hyphen only.
 u.suites.dashes = function () {
   var found = [];
@@ -267,7 +349,7 @@ u.suites.reasons = function () {
   var strings = evalLiteral(literalAfter(u.read('content.js'), 'var STRINGS = {'));
   var popup = u.read('popup.js');
   var pairs = { noTranslator: 'errUnsupported', noAi: 'errNoPrompt', pair: 'errUnavailable',
-    packDownload: 'errGesture', device: 'errNoModel' };
+    packDownload: 'errGesture', device: 'errNoModel', edgeAi: 'errNoPromptEdge' };
   LANGS.forEach(function (lang) {
     var why = evalLiteral(literalAfter(popup, dictVar(lang))).why;
     Object.keys(pairs).forEach(function (k) {
@@ -276,6 +358,62 @@ u.suites.reasons = function () {
       check(!!a && a === b, lang + ': popup why.' + k + ' == STRINGS.' + pairs[k] + (a === b ? '' : ' - «' + a + '» / «' + b + '»'));
     });
   });
+};
+
+var EDGE_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36 Edg/159.0';
+function keymapFor(nav) {
+  var box = { navigator: nav };
+  new Function('self', u.read('keymap.js'))(box);
+  return box.SubtitleKeymap;
+}
+function edgeKeymap() { return keymapFor({ userAgent: EDGE_UA }); }
+
+// 1.21.1: Edge is recognised by the UA or the brand; Chrome, Brave and Opera are not Edge.
+u.suites.edge_detect = function () {
+  var chromeUa = EDGE_UA.replace(' Edg/159.0', '');
+  check(edgeKeymap().isEdge === true, 'Edge: by "Edg/" in the UA');
+  check(keymapFor({ userAgent: chromeUa, userAgentData: { brands: [{ brand: 'Chromium' }, { brand: 'Microsoft Edge' }] } }).isEdge === true,
+    'Edge: by the brand when the UA pretends to be Chrome');
+  check(keymapFor({ userAgent: chromeUa, userAgentData: { brands: [{ brand: 'Google Chrome' }] } }).isEdge === false, 'Chrome is not Edge');
+  check(keymapFor({ userAgent: chromeUa + ' OPR/120.0' }).isEdge === false, 'Opera is not Edge');
+  check(keymapFor(undefined).isEdge === false, 'no navigator - not Edge');
+};
+
+// 1.21.1: no string that goes through edgeText keeps Chrome in any form
+// ("Chromu", "Chromes"), while the store name Chrome Web Store stays whole.
+u.suites.edge_text = function () {
+  var km = edgeKeymap();
+  var left = [];
+  var grammar = [];
+  // Wrong next to "Edge": preposition, particle, vowel harmony, article.
+  var WRONG = { en: /\ba Edge/, fr: /\b[Dd]e Edge/, tr: /Edge’[uıa]/, ko: /Edge(이|은|을|과|으로)(?!다)/ };
+  function one(text, lang, where) {
+    var out = km.edgeText(text, lang);
+    if (/Chrom|138/.test(out.replace(/Chrome Web Store/g, ''))) left.push(where + ': ' + out.slice(0, 90));
+    if (WRONG[lang] && WRONG[lang].test(out)) grammar.push(where + ': ' + out.slice(0, 90));
+  }
+  function walk(o, lang, where) {
+    Object.keys(o).forEach(function (k) {
+      if (k === 'askStore') return;    // store names do not go through edgeText (S_STORE in popup.js)
+      if (typeof o[k] === 'string') one(o[k], lang, where + '.' + k);
+      else if (o[k] && typeof o[k] === 'object') walk(o[k], lang, where + '.' + k);
+    });
+  }
+  ['content.js', 'typing.js'].forEach(function (f) {
+    var strings = evalLiteral(literalAfter(u.read(f), 'var STRINGS = {'));
+    Object.keys(strings).forEach(function (k) {
+      LANGS.forEach(function (lang) { if (strings[k][lang]) one(strings[k][lang], lang, f + ':' + lang + '.' + k); });
+    });
+  });
+  LANGS.forEach(function (lang) {
+    ['popup.js', 'welcome.js', 'study.js'].forEach(function (f) { walk(evalLiteral(literalAfter(u.read(f), dictVar(lang))), lang, f + ':' + lang); });
+  });
+  check(left.length === 0, 'edgeText: neither "Chrome" nor "138" in the texts for Edge' + (left.length ? ' - ' + left.length + ': ' + left.slice(0, 12).join(' | ') : ''));
+  check(grammar.length === 0, 'edgeText: prepositions, particles and articles next to Edge follow the language rules' + (grammar.length ? ' - ' + grammar.length + ': ' + grammar.slice(0, 12).join(' | ') : ''));
+  check(km.edgeText('la IA de Chrome', 'es') === 'la IA de Edge', 'edgeText: leaves the Spanish "de Edge" alone');
+  check(km.edgeText('l’IA de Chrome', 'fr') === 'l’IA d’Edge', 'edgeText: the French "d’Edge"');
+  check(km.edgeText('Chrome Web Store') === 'Chrome Web Store', 'edgeText: leaves the store name alone');
+  check(km.edgeText('нужен Google Chrome 138+ на компьютере') === 'нужен Edge 148+ на компьютере', 'edgeText: the version is Edge 148+');
 };
 
 // 1.15: the reason line in the status card is at most two lines in a 300px
@@ -289,8 +427,10 @@ u.suites.reasons_short = function () {
   var VALUES = ['available', 'downloadable', 'unsupported', 'unavailable', 'error: Could not establish connection'];
   LANGS.forEach(function (lang) {
     var S = evalLiteral(literalAfter(popup, dictVar(lang)));
-    [false, true].forEach(function (brave) {
-      var api = u.run(code, { S: S, isBrave: function () { return brave; } }, '{ statusReason: statusReason, hintText: hintText }');
+    // The third run is Edge: the dictionary is rewritten by the real edgeDict from keymap.js.
+    ['', 'Brave', 'Edge'].forEach(function (browser) {
+      if (browser === 'Edge') S = edgeKeymap().edgeDict(S, lang);
+      var api = u.run(code, { S: S, isBrave: function () { return browser === 'Brave'; }, isEdge: function () { return browser === 'Edge'; } }, '{ statusReason: statusReason, hintText: hintText }');
       var long = [];
       var seen = 0;
       VALUES.forEach(function (t) {
@@ -303,13 +443,14 @@ u.suites.reasons_short = function () {
             if (!text || /undefined/.test(text)) long.push(t + '/' + m + ': empty "' + text + '»');
             else if (text.length + 1 > HINT_MAX) long.push(t + '/' + m + ' (' + (text.length + 1) + '): ' + text);
           } else if (text) long.push(t + '/' + m + ': extra line "' + text + '»');
+          if (browser === 'Edge' && /Chrom/.test(text)) long.push(t + '/' + m + ': Chrome named in Edge - ' + text);
           // Failure - red, "cannot do it" - grey.
           if (/^error/.test(t) && rt.cls !== 'v bad') long.push(t + ': class ' + rt.cls);
           if ((t === 'unsupported' || t === 'unavailable') && rt.cls !== 'v off') long.push(t + ': class ' + rt.cls);
           if ((m === 'unsupported' || m === 'unavailable') && rm.cls !== 'v off') long.push(m + ' (AI): class ' + rm.cls);
         });
       });
-      check(long.length === 0, lang + (brave ? ', Brave' : '') + ': ' + seen + ' status combinations - the reason line up to ' +
+      check(long.length === 0, lang + (browser ? ', ' + browser : '') + ': ' + seen + ' status combinations - the reason line up to ' +
         HINT_MAX + ' characters, classes v off / v bad' + (long.length ? ' - ' + long.join(' | ') : ''));
     });
     // Details only for existing reasons: a typo in a key would silently lose the text.
@@ -325,7 +466,9 @@ u.suites.reasons_bg = function () {
   var code = u.slice(content, '  function friendlyBgError(message) {', '  // If the service worker is killed');
   LANGS.forEach(function (lang) {
     var T = function (k) { return strings[k][lang]; };
-    var fn = u.run(code, { T: T }, 'friendlyBgError');
+    var fn = u.run(code, { T: T, KEYMAP: null }, 'friendlyBgError');
+    var edgeFn = u.run(code, { T: T, KEYMAP: edgeKeymap() }, 'friendlyBgError');
+    check(edgeFn('no-prompt-api').message === strings.errNoPromptEdge[lang], lang + ': Edge, no-prompt-api -> errNoPromptEdge');
     check(fn('model-unavailable').message === strings.errNoModel[lang], lang + ': model-unavailable -> errNoModel');
     check(fn('no-prompt-api').message === strings.errNoPrompt[lang], lang + ': no-prompt-api -> errNoPrompt');
   });
@@ -364,5 +507,29 @@ u.suites.csv_roundtrip = function () {
   });
 };
 
+// DeepL API Free (500k a month) can no longer be ordered: new users get the Developer plan,
+// 1M characters once. The old promise must not come back in any language.
+u.suites.deepl_plan = function () {
+  var popup = u.read('popup.js');
+  var welcome = u.read('welcome.js');
+  LANGS.forEach(function (lang) {
+    var p = evalLiteral(literalAfter(popup, dictVar(lang)));
+    var w = evalLiteral(literalAfter(welcome, dictVar(lang)));
+    [['deeplNone', p.deeplNone], ['deeplNoneEdge', p.deeplNoneEdge], ['s4', w.s4]].forEach(function (x) {
+      check(/deepl\.com → API → Developer/.test(x[1]) && !/→ Free|500|50 ?[万萬만]/.test(x[1]) && /1|100/.test(x[1]),
+        'DeepL ' + lang + ' ' + x[0] + ': Developer plan and a one-time million: ' + x[1]);
+    });
+  });
+};
+
+// The word for "extension" and the comma are the same as in the neighbouring popup strings.
+u.suites.no_script_words = function () {
+  var popup = u.read('popup.js');
+  var tr = evalLiteral(literalAfter(popup, dictVar('tr'))).noScript;
+  var zh = evalLiteral(literalAfter(popup, dictVar('zh-CN'))).noScript;
+  check(/^Eklenti /.test(tr), 'tr noScript: Eklenti: ' + tr);
+  check(/，/.test(zh) && !/,/.test(zh), 'zh-CN noScript: full-width comma: ' + zh);
+};
+
 // Running the file directly - only its own suites (see main in unit.js).
-if (require.main === module) u.main(['i18n', 'ui_lang', 'dashes', 'reasons', 'reasons_short', 'reasons_bg', 'csv_roundtrip']);
+if (require.main === module) u.main(['i18n', 'ui_lang', 'target_lang', 'dashes', 'reasons', 'edge_detect', 'edge_text', 'reasons_short', 'reasons_bg', 'csv_roundtrip', 'deepl_plan', 'no_script_words']);

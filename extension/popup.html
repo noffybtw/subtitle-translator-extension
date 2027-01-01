@@ -41,7 +41,7 @@
   /* The hint sits right under the engine rows, like the notes under "Rare words":
      no line between a row and its explanation, the line comes before the next row. The color is one
      step brighter than those notes: this is not a feature description but the reason it is missing. */
-  #status-hint {
+  #status-hint, #player-hint {
     margin: 0; padding: 0 0 8px;
     color: var(--text-2); font-size: 11px; line-height: 1.4; text-wrap: pretty;
   }
@@ -284,6 +284,7 @@
       <div class="row"><span class="k" id="l-model">AI explain</span><span class="v" id="v-model">…</span></div>
       <p id="status-hint" hidden></p>
       <div class="row"><span class="k" id="l-words">Saved words</span><span class="v" id="v-words">…</span></div>
+      <p id="player-hint" hidden></p>
     </div>
   </div>
 

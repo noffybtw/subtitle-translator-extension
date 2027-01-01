@@ -366,8 +366,10 @@ u.suites.words_race = function () {
       hk: function () { return ''; },
       joinDot: function (parts) { return parts.filter(Boolean).join(' · '); },
       TK: function (k) { return k; },
+      aiOffered: function () { return true; },
       T: function (k) { return k; }, TN: function (k) { return k; },
-      describeError: function (e) { return 'ERR ' + (e && e.message); }
+      describeError: function (e) { return 'ERR ' + (e && e.message); },
+      waitNote: function () {}
     }, '{ Overlay: Overlay }');
     var ov = new api.Overlay();
     ov.tip = fakeEl('div');
@@ -520,8 +522,10 @@ u.suites.words_save_guess = function () {
       hk: function () { return ''; },
       joinDot: function (parts) { return parts.filter(Boolean).join(' · '); },
       TK: function (k) { return k; },
+      aiOffered: function () { return true; },
       T: function (k) { return k; }, TN: function (k) { return k; },
-      describeError: function (e) { return 'ERR ' + (e && e.message); }
+      describeError: function (e) { return 'ERR ' + (e && e.message); },
+      waitNote: function () {}
     }, '{ Overlay: Overlay }');
     var ov = new api.Overlay();
     ov.tip = fakeEl('div');

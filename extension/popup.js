@@ -17,14 +17,15 @@ var S_RU = {
   // The reason in plain words: as the #status-hint line inside the status card and in
   // the row's title. The line is at most two lines in a 300px popup (~80 characters;
   // a browser test measures the lines themselves): long details (memory, disk,
-  // internet, error text) go to the row's title, into whyMore. The why texts for unsupported, unavailable and pack download are the same as
+  // internet) go to the row's title, into whyMore. The why texts for unsupported, unavailable and pack download are the same as
   // in the video toasts (STRINGS in content.js; test/unit_i18n.js keeps them equal).
   why: {
     brave: 'Brave отключает переводчик и ИИ Chrome - нужен Google Chrome 138+',
     noTranslator: 'Нет встроенного переводчика - нужен Google Chrome 138+ на компьютере',
     noAi: 'Нет встроенного ИИ - нужен Google Chrome 138+ на компьютере',
+    edgeAi: 'В Edge пока нет ИИ-объяснений - перевод слов работает',
     noBoth: 'Нет переводчика и ИИ Chrome - нужен Google Chrome 138+ на компьютере',
-    pair: 'Переводчик Chrome не поддерживает эту пару языков',
+    pair: 'Переводчик Chrome не поддерживает эту пару языков - выбери другой язык',
     packDownload: 'Языковой пакет ещё не скачан - открой ⚙ на видео, загрузка начнётся сама',
     modelDownload: 'Модель ИИ скачается при первом объяснении реплики',
     device: 'ИИ Chrome не работает на этом устройстве - мало памяти или места',
@@ -41,6 +42,7 @@ var S_RU = {
     },
     model: {
       noAi: 'Нет ИИ Chrome',
+      edgeAi: 'ИИ-объяснений в Edge пока нет',
       modelDownload: 'ИИ скачается при первом объяснении',
       device: 'ИИ Chrome не идёт на этом устройстве',
       error: 'Проверка ИИ не удалась'
@@ -48,20 +50,20 @@ var S_RU = {
   },
   whyMore: {
     modelDownload: 'Ей нужно 22 ГБ свободного места на диске и безлимитный интернет',
-    device: 'Нужна видеокарта с памятью больше 4 ГБ (с Chrome 140 - или 16 ГБ ОЗУ и 4 ядра) и 22 ГБ свободного места на диске',
-    error: function (msg) { return 'Ответ браузера: ' + msg; }
+    device: 'Нужна видеокарта с памятью больше 4 ГБ (с Chrome 140 - или 16 ГБ ОЗУ и 4 ядра) и 22 ГБ свободного места на диске'
   },
   deeplLabel: 'DeepL API key (перевод фраз с идиомами)',
   deeplSave: 'Сохранить',
   // The key is an accelerator, not a requirement: without it saved phrases are translated by
   // the built-in model, and it knows about idioms. Promising "literal" here would no longer be true.
-  deeplNone: 'Без ключа сохранённые фразы переводит встроенная модель Chrome - она понимает идиомы, но отвечает медленнее. Ключ DeepL быстрее: deepl.com → API → Free (500 тыс. символов/мес).',
+  deeplNone: 'Без ключа сохранённые фразы переводит встроенная модель Chrome - она понимает идиомы, но отвечает медленнее. Ключ DeepL быстрее: deepl.com → API → Developer (бесплатно, 1 млн символов разово).',
+  deeplNoneEdge: 'Без ключа сохранённые фразы переводит встроенный переводчик Edge, идиомы - дословно. Ключ DeepL их понимает: deepl.com → API → Developer (бесплатно, 1 млн символов разово).',
   deeplOk: function (used, limit) { return 'DeepL активен · ' + used.toLocaleString('ru') + ' / ' + limit.toLocaleString('ru') + ' символов'; },
   deeplBad: 'Ключ не работает: ',
   deeplRemove: 'Удалить',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'ключ неверный или отозван';
-    if (code === 456) return 'месячная квота исчерпана';
+    if (code === 456) return 'лимит символов исчерпан';
     if (code === 429) return 'слишком много запросов, попробуй позже';
     return 'ошибка ' + code;
   },
@@ -74,6 +76,8 @@ var S_RU = {
   siteLabel: 'На этом сайте',
   siteOn: 'Включено',
   siteOff: 'Выключено',
+  closedPlayer: 'Плеер на этой странице закрыт для расширений - субтитры не прочитать',
+  noScript: 'Расширение ещё не работает в этой вкладке - перезагрузи страницу',
   siteNoteOn: 'Клик выключит расширение на этом сайте: страница перезагрузится, и скрипт на ней больше не запустится.',
   siteNoteOff: 'Здесь расширение спит. Клик включит обратно.',
   siteNoteNone: 'Открой вкладку с сайтом, чтобы включить или выключить его.',
@@ -128,7 +132,8 @@ var S_RU = {
   shareDone: 'Скопировано - вставь в чат',
   shareMsg: 'Пользуюсь бесплатным расширением для Chrome: наводишь на слово в субтитрах - видишь перевод, клик сохраняет слово вместе с предложением. Работает в Chrome на компьютере, аккаунт не нужен.',
   askTitle: 'Оцени Subtitle Translator',
-  askText: 'В копилке уже немало слов. Честная оценка в Chrome Web Store помогает другим найти расширение и займёт минуту.',
+  askText: 'В копилке уже немало слов. Честная оценка {store} помогает другим найти расширение и займёт минуту.',
+  askStore: { chrome: 'в Chrome Web Store', edge: 'в Microsoft Edge Add-ons' },
   askRate: 'Оценить',
   askLater: 'Позже',
   askNever: 'Не показывать',
@@ -188,8 +193,9 @@ var S_EN = {
     brave: 'Brave turns off Chrome’s translator and AI - you need Google Chrome 138+',
     noTranslator: 'No built-in translator - you need Google Chrome 138+ on a computer',
     noAi: 'No built-in AI - you need Google Chrome 138+ on a computer',
+    edgeAi: 'Edge has no AI explanations yet - word translation works',
     noBoth: 'No Chrome translator or AI - you need Google Chrome 138+ on a computer',
-    pair: 'Chrome’s translator does not support this language pair',
+    pair: 'Chrome’s translator does not support this language pair - pick another language',
     packDownload: 'The language pack is not downloaded yet - open ⚙ on the video to start',
     modelDownload: 'The AI model downloads with your first line explanation',
     device: 'Chrome does not run its AI on this device - not enough memory or disk space',
@@ -204,6 +210,7 @@ var S_EN = {
     },
     model: {
       noAi: 'No Chrome AI',
+      edgeAi: 'No AI explanations in Edge yet',
       modelDownload: 'The AI model downloads on first use',
       device: 'Chrome’s AI won’t run on this device',
       error: 'AI check failed'
@@ -211,18 +218,18 @@ var S_EN = {
   },
   whyMore: {
     modelDownload: 'It needs 22 GB of free disk space and an unmetered connection',
-    device: 'It needs a GPU with more than 4 GB of memory (from Chrome 140, or 16 GB of RAM and 4 cores) and 22 GB of free disk space',
-    error: function (msg) { return 'Browser said: ' + msg; }
+    device: 'It needs a GPU with more than 4 GB of memory (from Chrome 140, or 16 GB of RAM and 4 cores) and 22 GB of free disk space'
   },
   deeplLabel: 'DeepL API key (idiom-aware phrase translation)',
   deeplSave: 'Save',
-  deeplNone: 'Without a key, saved phrases are translated by Chrome’s built-in model - it understands idioms but is slower. A DeepL key is faster: deepl.com → API → Free (500k chars/month).',
+  deeplNone: 'Without a key, saved phrases are translated by Chrome’s built-in model - it understands idioms but is slower. A DeepL key is faster: deepl.com → API → Developer (free, 1M characters in total).',
+  deeplNoneEdge: 'Without a key, saved phrases are translated by Edge’s built-in translator, idioms word for word. A DeepL key handles idioms: deepl.com → API → Developer (free, 1M characters in total).',
   deeplOk: function (used, limit) { return 'DeepL active · ' + used.toLocaleString('en') + ' / ' + limit.toLocaleString('en') + ' chars'; },
   deeplBad: 'Key does not work: ',
   deeplRemove: 'Remove',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'key is invalid or revoked';
-    if (code === 456) return 'monthly quota used up';
+    if (code === 456) return 'character limit used up';
     if (code === 429) return 'too many requests, try later';
     return 'error ' + code;
   },
@@ -232,6 +239,8 @@ var S_EN = {
   siteLabel: 'On this site',
   siteOn: 'On',
   siteOff: 'Off',
+  closedPlayer: 'The player on this page is closed to extensions - its subtitles cannot be read',
+  noScript: 'The extension is not running in this tab yet - reload the page',
   siteNoteOn: 'Click to switch the extension off here: the page reloads and the script no longer runs on it.',
   siteNoteOff: 'The extension sleeps here. Click to switch it back on.',
   siteNoteNone: 'Open a tab with a site to switch it on or off.',
@@ -285,7 +294,8 @@ var S_EN = {
   shareDone: 'Copied - paste it into a chat',
   shareMsg: 'I use this free Chrome extension for subtitles: hover a word and it shows the translation, a click saves the word with its sentence. Desktop Chrome, no account.',
   askTitle: 'Rate Subtitle Translator',
-  askText: 'Your word list is growing. An honest rating in the Chrome Web Store helps others find the extension and takes a minute.',
+  askText: 'Your word list is growing. An honest rating {store} helps others find the extension and takes a minute.',
+  askStore: { chrome: 'in the Chrome Web Store', edge: 'on Microsoft Edge Add-ons' },
   askRate: 'Rate',
   askLater: 'Later',
   askNever: 'Don\'t show again',
@@ -340,8 +350,9 @@ var S_UK = {
     brave: 'Brave вимикає перекладач і ШІ Chrome - потрібен Google Chrome 138+',
     noTranslator: 'Немає вбудованого перекладача - потрібен Google Chrome 138+ на ПК',
     noAi: 'Немає вбудованого ШІ - потрібен Google Chrome 138+ на ПК',
+    edgeAi: 'В Edge поки немає пояснень ШІ - переклад слів працює',
     noBoth: 'Немає перекладача й ШІ Chrome - потрібен Google Chrome 138+ на ПК',
-    pair: 'Перекладач Chrome не підтримує цю пару мов',
+    pair: 'Перекладач Chrome не підтримує цю пару мов - обери іншу мову',
     packDownload: 'Мовний пакет ще не завантажено - відкрий ⚙ на відео, і він завантажиться',
     modelDownload: 'Модель ШІ завантажиться під час першого пояснення репліки',
     device: 'Chrome не запускає ШІ на цьому пристрої - бракує пам’яті чи місця',
@@ -356,6 +367,7 @@ var S_UK = {
     },
     model: {
       noAi: 'Немає ШІ Chrome',
+      edgeAi: 'Пояснень ШІ в Edge поки немає',
       modelDownload: 'ШІ завантажиться з першим поясненням',
       device: 'ШІ Chrome не працює на цьому пристрої',
       error: 'Перевірка ШІ не вдалася'
@@ -363,18 +375,18 @@ var S_UK = {
   },
   whyMore: {
     modelDownload: 'Їй потрібно 22 ГБ вільного місця на диску й безлімітний інтернет',
-    device: 'Потрібна відеокарта з пам’яттю понад 4 ГБ (з Chrome 140 - або 16 ГБ ОЗП і 4 ядра) і 22 ГБ вільного місця на диску',
-    error: function (msg) { return 'Відповідь браузера: ' + msg; }
+    device: 'Потрібна відеокарта з пам’яттю понад 4 ГБ (з Chrome 140 - або 16 ГБ ОЗП і 4 ядра) і 22 ГБ вільного місця на диску'
   },
   deeplLabel: 'DeepL API key (переклад фраз з ідіомами)',
   deeplSave: 'Зберегти',
-  deeplNone: 'Без ключа збережені фрази перекладає вбудована модель Chrome - вона розуміє ідіоми, але відповідає повільніше. Ключ DeepL швидший: deepl.com → API → Free (500 тис. символів/міс).',
+  deeplNone: 'Без ключа збережені фрази перекладає вбудована модель Chrome - вона розуміє ідіоми, але відповідає повільніше. Ключ DeepL швидший: deepl.com → API → Developer (безкоштовно, 1 млн символів разово).',
+  deeplNoneEdge: 'Без ключа збережені фрази перекладає вбудований перекладач Edge, ідіоми - дослівно. Ключ DeepL їх розуміє: deepl.com → API → Developer (безкоштовно, 1 млн символів разово).',
   deeplOk: function (used, limit) { return 'DeepL активний · ' + used.toLocaleString('uk') + ' / ' + limit.toLocaleString('uk') + ' символів'; },
   deeplBad: 'Ключ не працює: ',
   deeplRemove: 'Видалити',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'ключ неправильний або відкликаний';
-    if (code === 456) return 'місячну квоту вичерпано';
+    if (code === 456) return 'ліміт символів вичерпано';
     if (code === 429) return 'забагато запитів, спробуй пізніше';
     return 'помилка ' + code;
   },
@@ -384,6 +396,8 @@ var S_UK = {
   siteLabel: 'На цьому сайті',
   siteOn: 'Увімкнено',
   siteOff: 'Вимкнено',
+  closedPlayer: 'Плеєр на цій сторінці закритий для розширень - субтитри не прочитати',
+  noScript: 'Розширення ще не працює в цій вкладці - перезавантаж сторінку',
   siteNoteOn: 'Клік вимкне розширення на цьому сайті: сторінка перезавантажиться, і скрипт на ній більше не запуститься.',
   siteNoteOff: 'Тут розширення спить. Клік увімкне його знову.',
   siteNoteNone: 'Відкрий вкладку із сайтом, щоб увімкнути чи вимкнути його.',
@@ -437,7 +451,8 @@ var S_UK = {
   shareDone: 'Скопійовано - встав у чат',
   shareMsg: 'Користуюся безкоштовним розширенням для Chrome: наводиш на слово в субтитрах - бачиш переклад, клік зберігає слово разом із реченням. Працює в Chrome на комп’ютері, акаунт не потрібен.',
   askTitle: 'Оціни Subtitle Translator',
-  askText: 'У скарбничці вже чимало слів. Чесна оцінка в Chrome Web Store допомагає іншим знайти розширення й займе хвилину.',
+  askText: 'У скарбничці вже чимало слів. Чесна оцінка {store} допомагає іншим знайти розширення й займе хвилину.',
+  askStore: { chrome: 'в Chrome Web Store', edge: 'в Microsoft Edge Add-ons' },
   askRate: 'Оцінити',
   askLater: 'Пізніше',
   askNever: 'Не показувати',
@@ -497,8 +512,9 @@ var S_ES = {
     brave: 'Brave desactiva el traductor y la IA de Chrome - usa Google Chrome 138+',
     noTranslator: 'Sin traductor integrado - necesitas Google Chrome 138+ en un ordenador',
     noAi: 'Sin IA integrada - necesitas Google Chrome 138+ en un ordenador',
+    edgeAi: 'Edge aún no tiene explicaciones con IA - la traducción de palabras funciona',
     noBoth: 'Sin traductor ni IA de Chrome - necesitas Google Chrome 138+ en un ordenador',
-    pair: 'El traductor de Chrome no admite este par de idiomas',
+    pair: 'El traductor de Chrome no admite este par de idiomas - elige otro idioma',
     packDownload: 'Falta el paquete de idioma - abre ⚙ en el vídeo y se descargará solo',
     modelDownload: 'El modelo de IA se descarga con tu primera explicación de una línea',
     device: 'Chrome no puede usar su IA en este equipo - falta memoria o espacio en disco',
@@ -513,6 +529,7 @@ var S_ES = {
     },
     model: {
       noAi: 'Sin IA de Chrome',
+      edgeAi: 'Edge aún no explica con IA',
       modelDownload: 'La IA se descarga al primer uso',
       device: 'La IA de Chrome no va en este equipo',
       error: 'Falló la comprobación de la IA'
@@ -520,18 +537,18 @@ var S_ES = {
   },
   whyMore: {
     modelDownload: 'Necesita 22 GB libres en disco y una conexión sin límite de datos',
-    device: 'Necesita una GPU con más de 4 GB de memoria (desde Chrome 140, o 16 GB de RAM y 4 núcleos) y 22 GB libres en disco',
-    error: function (msg) { return 'Respuesta del navegador: ' + msg; }
+    device: 'Necesita una GPU con más de 4 GB de memoria (desde Chrome 140, o 16 GB de RAM y 4 núcleos) y 22 GB libres en disco'
   },
   deeplLabel: 'Clave API de DeepL (frases con modismos)',
   deeplSave: 'Guardar',
-  deeplNone: 'Sin clave, las frases guardadas las traduce el modelo integrado de Chrome: entiende los modismos, pero es más lento. Con una clave de DeepL va más rápido: deepl.com → API → Free (500 000 caracteres/mes).',
+  deeplNone: 'Sin clave, las frases guardadas las traduce el modelo integrado de Chrome: entiende los modismos, pero es más lento. Con una clave de DeepL va más rápido: deepl.com → API → Developer (gratis, 1 millón de caracteres en total).',
+  deeplNoneEdge: 'Sin clave, las frases guardadas las traduce el traductor integrado de Edge, los modismos palabra por palabra. DeepL sí los entiende: deepl.com → API → Developer (gratis, 1 millón de caracteres en total).',
   deeplOk: function (used, limit) { return 'DeepL activo · ' + used.toLocaleString('es') + ' / ' + limit.toLocaleString('es') + ' caracteres'; },
   deeplBad: 'La clave no funciona: ',
   deeplRemove: 'Quitar',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'la clave no es válida o fue revocada';
-    if (code === 456) return 'cuota mensual agotada';
+    if (code === 456) return 'límite de caracteres agotado';
     if (code === 429) return 'demasiadas solicitudes, prueba más tarde';
     return 'error ' + code;
   },
@@ -541,6 +558,8 @@ var S_ES = {
   siteLabel: 'En este sitio',
   siteOn: 'Activada',
   siteOff: 'Desactivada',
+  closedPlayer: 'El reproductor de esta página no deja a las extensiones leer los subtítulos',
+  noScript: 'La extensión aún no funciona en esta pestaña: recarga la página',
   siteNoteOn: 'Haz clic para desactivar la extensión aquí: la página se recarga y el script deja de ejecutarse en ella.',
   siteNoteOff: 'Aquí la extensión está dormida. Haz clic para volver a activarla.',
   siteNoteNone: 'Abre una pestaña con un sitio para activarla o desactivarla en él.',
@@ -594,7 +613,8 @@ var S_ES = {
   shareDone: 'Copiado - pégalo en un chat',
   shareMsg: 'Uso esta extensión gratuita de Chrome para subtítulos: pasas el cursor por una palabra y ves la traducción, un clic guarda la palabra con su frase. Chrome de escritorio, sin cuenta.',
   askTitle: 'Valora Subtitle Translator',
-  askText: 'Tu lista de palabras está creciendo. Una valoración sincera en Chrome Web Store ayuda a otros a encontrar la extensión y lleva un minuto.',
+  askText: 'Tu lista de palabras está creciendo. Una valoración sincera {store} ayuda a otros a encontrar la extensión y lleva un minuto.',
+  askStore: { chrome: 'en Chrome Web Store', edge: 'en Microsoft Edge Add-ons' },
   askRate: 'Valorar',
   askLater: 'Más tarde',
   askNever: 'No mostrar más',
@@ -649,8 +669,9 @@ var S_DE = {
     brave: 'Brave schaltet Übersetzer und KI von Chrome ab - nimm Google Chrome 138+',
     noTranslator: 'Kein integrierter Übersetzer - du brauchst Google Chrome 138+ am Computer',
     noAi: 'Keine integrierte KI - du brauchst Google Chrome 138+ am Computer',
+    edgeAi: 'Edge hat noch keine KI-Erklärungen - die Wortübersetzung funktioniert',
     noBoth: 'Kein Übersetzer, keine KI von Chrome - du brauchst Google Chrome 138+ am PC',
-    pair: 'Der Übersetzer von Chrome unterstützt dieses Sprachpaar nicht',
+    pair: 'Chrome übersetzt dieses Sprachpaar nicht - wähle eine andere Sprache',
     packDownload: 'Sprachpaket fehlt noch - öffne ⚙ im Video, dann lädt es von selbst',
     modelDownload: 'Das KI-Modell wird bei deiner ersten Zeilenerklärung geladen',
     device: 'Chromes KI läuft auf diesem Gerät nicht - zu wenig Speicher oder Platz',
@@ -665,6 +686,7 @@ var S_DE = {
     },
     model: {
       noAi: 'Keine Chrome-KI',
+      edgeAi: 'Noch keine KI-Erklärungen in Edge',
       modelDownload: 'KI-Modell lädt beim ersten Einsatz',
       device: 'Chromes KI läuft hier nicht',
       error: 'KI-Prüfung fehlgeschlagen'
@@ -672,18 +694,18 @@ var S_DE = {
   },
   whyMore: {
     modelDownload: 'Es braucht 22 GB freien Speicherplatz und eine Verbindung ohne Datenlimit',
-    device: 'Es braucht eine GPU mit mehr als 4 GB Speicher (ab Chrome 140 alternativ 16 GB RAM und 4 Kerne) und 22 GB freien Speicherplatz',
-    error: function (msg) { return 'Antwort des Browsers: ' + msg; }
+    device: 'Es braucht eine GPU mit mehr als 4 GB Speicher (ab Chrome 140 alternativ 16 GB RAM und 4 Kerne) und 22 GB freien Speicherplatz'
   },
   deeplLabel: 'DeepL-API-Schlüssel (versteht Redewendungen)',
   deeplSave: 'Speichern',
-  deeplNone: 'Ohne Schlüssel übersetzt das integrierte Modell von Chrome gespeicherte Phrasen - es versteht Redewendungen, ist aber langsamer. Mit einem DeepL-Schlüssel geht es schneller: deepl.com → API → Free (500.000 Zeichen/Monat).',
+  deeplNone: 'Ohne Schlüssel übersetzt das integrierte Modell von Chrome gespeicherte Phrasen - es versteht Redewendungen, ist aber langsamer. Mit einem DeepL-Schlüssel geht es schneller: deepl.com → API → Developer (kostenlos, insgesamt 1 Mio. Zeichen).',
+  deeplNoneEdge: 'Ohne Schlüssel übersetzt der integrierte Übersetzer von Edge gespeicherte Phrasen, Redewendungen Wort für Wort. DeepL versteht sie: deepl.com → API → Developer (kostenlos, insgesamt 1 Mio. Zeichen).',
   deeplOk: function (used, limit) { return 'DeepL aktiv · ' + used.toLocaleString('de') + ' / ' + limit.toLocaleString('de') + ' Zeichen'; },
   deeplBad: 'Schlüssel funktioniert nicht: ',
   deeplRemove: 'Entfernen',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'Schlüssel ungültig oder widerrufen';
-    if (code === 456) return 'Monatskontingent aufgebraucht';
+    if (code === 456) return 'Zeichenlimit aufgebraucht';
     if (code === 429) return 'zu viele Anfragen, versuch es später';
     return 'Fehler ' + code;
   },
@@ -693,6 +715,8 @@ var S_DE = {
   siteLabel: 'Auf dieser Seite',
   siteOn: 'An',
   siteOff: 'Aus',
+  closedPlayer: 'Der Player auf dieser Seite lässt Erweiterungen die Untertitel nicht lesen',
+  noScript: 'Die Erweiterung läuft in diesem Tab noch nicht - lade die Seite neu',
   siteNoteOn: 'Ein Klick schaltet die Erweiterung hier ab: Die Seite lädt neu, und das Skript läuft dort nicht mehr.',
   siteNoteOff: 'Hier schläft die Erweiterung. Ein Klick schaltet sie wieder ein.',
   siteNoteNone: 'Öffne einen Tab mit einer Website, um sie dort ein- oder auszuschalten.',
@@ -746,7 +770,8 @@ var S_DE = {
   shareDone: 'Kopiert - in einen Chat einfügen',
   shareMsg: 'Ich nutze diese kostenlose Chrome-Erweiterung für Untertitel: Maus auf ein Wort, und die Übersetzung erscheint; ein Klick speichert das Wort mit seinem Satz. Chrome am Computer, ohne Konto.',
   askTitle: 'Bewerte Subtitle Translator',
-  askText: 'Deine Wortliste wächst. Eine ehrliche Bewertung im Chrome Web Store hilft anderen, die Erweiterung zu finden, und dauert eine Minute.',
+  askText: 'Deine Wortliste wächst. Eine ehrliche Bewertung {store} hilft anderen, die Erweiterung zu finden, und dauert eine Minute.',
+  askStore: { chrome: 'im Chrome Web Store', edge: 'bei Microsoft Edge Add-ons' },
   askRate: 'Bewerten',
   askLater: 'Später',
   askNever: 'Nicht mehr zeigen',
@@ -801,8 +826,9 @@ var S_PT = {
     brave: 'O Brave desativa o tradutor e a IA do Chrome - use o Google Chrome 138+',
     noTranslator: 'Sem tradutor integrado - você precisa do Google Chrome 138+ no computador',
     noAi: 'Sem IA integrada - você precisa do Google Chrome 138+ no computador',
+    edgeAi: 'O Edge ainda não tem explicações por IA - a tradução de palavras funciona',
     noBoth: 'Sem tradutor nem IA do Chrome - use o Google Chrome 138+ no computador',
-    pair: 'O tradutor do Chrome não suporta este par de idiomas',
+    pair: 'O tradutor do Chrome não suporta este par de idiomas - escolha outro idioma',
     packDownload: 'O pacote de idioma ainda não foi baixado - abra ⚙ no vídeo para começar',
     modelDownload: 'O modelo de IA é baixado na sua primeira explicação de uma linha',
     device: 'O Chrome não roda a IA neste aparelho - falta memória ou espaço em disco',
@@ -817,6 +843,7 @@ var S_PT = {
     },
     model: {
       noAi: 'Sem IA do Chrome',
+      edgeAi: 'Sem explicações por IA no Edge',
       modelDownload: 'A IA é baixada no primeiro uso',
       device: 'A IA do Chrome não roda neste aparelho',
       error: 'Falha ao verificar a IA'
@@ -824,18 +851,18 @@ var S_PT = {
   },
   whyMore: {
     modelDownload: 'Ele precisa de 22 GB livres em disco e de uma conexão sem limite de dados',
-    device: 'Ele precisa de uma GPU com mais de 4 GB de memória (a partir do Chrome 140, ou 16 GB de RAM e 4 núcleos) e de 22 GB livres em disco',
-    error: function (msg) { return 'Resposta do navegador: ' + msg; }
+    device: 'Ele precisa de uma GPU com mais de 4 GB de memória (a partir do Chrome 140, ou 16 GB de RAM e 4 núcleos) e de 22 GB livres em disco'
   },
   deeplLabel: 'Chave da API DeepL (entende expressões idiomáticas)',
   deeplSave: 'Salvar',
-  deeplNone: 'Sem chave, as expressões salvas são traduzidas pelo modelo integrado do Chrome - ele entende expressões idiomáticas, mas é mais lento. Com uma chave DeepL fica mais rápido: deepl.com → API → Free (500 mil caracteres/mês).',
+  deeplNone: 'Sem chave, as expressões salvas são traduzidas pelo modelo integrado do Chrome - ele entende expressões idiomáticas, mas é mais lento. Com uma chave DeepL fica mais rápido: deepl.com → API → Developer (grátis, 1 milhão de caracteres no total).',
+  deeplNoneEdge: 'Sem chave, as expressões salvas são traduzidas pelo tradutor integrado do Edge, as idiomáticas ao pé da letra. O DeepL as entende: deepl.com → API → Developer (grátis, 1 milhão de caracteres no total).',
   deeplOk: function (used, limit) { return 'DeepL ativo · ' + used.toLocaleString('pt-BR') + ' / ' + limit.toLocaleString('pt-BR') + ' caracteres'; },
   deeplBad: 'A chave não funciona: ',
   deeplRemove: 'Remover',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'chave inválida ou revogada';
-    if (code === 456) return 'cota mensal esgotada';
+    if (code === 456) return 'limite de caracteres esgotado';
     if (code === 429) return 'muitas solicitações, tente mais tarde';
     return 'erro ' + code;
   },
@@ -845,6 +872,8 @@ var S_PT = {
   siteLabel: 'Neste site',
   siteOn: 'Ativado',
   siteOff: 'Desativado',
+  closedPlayer: 'O player desta página não deixa extensões lerem as legendas',
+  noScript: 'A extensão ainda não funciona nesta aba - recarregue a página',
   siteNoteOn: 'Clique para desativar a extensão aqui: a página recarrega e o script deixa de rodar nela.',
   siteNoteOff: 'Aqui a extensão está dormindo. Clique para reativá-la.',
   siteNoteNone: 'Abra uma aba com um site para ativar ou desativar a extensão nele.',
@@ -898,7 +927,8 @@ var S_PT = {
   shareDone: 'Copiado - cole num chat',
   shareMsg: 'Uso esta extensão gratuita do Chrome para legendas: passe o mouse sobre uma palavra e veja a tradução, um clique salva a palavra com a frase. Chrome no computador, sem conta.',
   askTitle: 'Avalie o Subtitle Translator',
-  askText: 'Sua lista de palavras está crescendo. Uma avaliação sincera na Chrome Web Store ajuda outras pessoas a encontrar a extensão e leva um minuto.',
+  askText: 'Sua lista de palavras está crescendo. Uma avaliação sincera {store} ajuda outras pessoas a encontrar a extensão e leva um minuto.',
+  askStore: { chrome: 'na Chrome Web Store', edge: 'na loja Microsoft Edge Add-ons' },
   askRate: 'Avaliar',
   askLater: 'Mais tarde',
   askNever: 'Não mostrar mais',
@@ -953,8 +983,9 @@ var S_PL = {
     brave: 'Brave wyłącza tłumacza i AI Chrome - potrzebujesz Google Chrome 138+',
     noTranslator: 'Brak wbudowanego tłumacza - potrzebujesz Google Chrome 138+ na komputerze',
     noAi: 'Brak wbudowanej AI - potrzebujesz Google Chrome 138+ na komputerze',
+    edgeAi: 'Edge nie ma jeszcze objaśnień AI - tłumaczenie słów działa',
     noBoth: 'Brak tłumacza i AI Chrome - potrzebujesz Google Chrome 138+ na komputerze',
-    pair: 'Tłumacz Chrome nie obsługuje tej pary języków',
+    pair: 'Tłumacz Chrome nie obsługuje tej pary języków - wybierz inny język',
     packDownload: 'Brak pakietu językowego - otwórz ⚙ na filmie, a pobierze się sam',
     modelDownload: 'Model AI pobierze się przy pierwszym objaśnieniu kwestii',
     device: 'AI Chrome nie działa na tym urządzeniu - za mało pamięci lub miejsca',
@@ -969,6 +1000,7 @@ var S_PL = {
     },
     model: {
       noAi: 'Brak AI Chrome',
+      edgeAi: 'Brak objaśnień AI w Edge',
       modelDownload: 'AI pobierze się przy pierwszym użyciu',
       device: 'AI Chrome nie działa na tym urządzeniu',
       error: 'Błąd sprawdzania AI'
@@ -976,18 +1008,18 @@ var S_PL = {
   },
   whyMore: {
     modelDownload: 'Potrzebuje 22 GB wolnego miejsca na dysku i połączenia bez limitu danych',
-    device: 'Potrzebuje karty graficznej z ponad 4 GB pamięci (od Chrome 140 - albo 16 GB RAM i 4 rdzeni) oraz 22 GB wolnego miejsca na dysku',
-    error: function (msg) { return 'Odpowiedź przeglądarki: ' + msg; }
+    device: 'Potrzebuje karty graficznej z ponad 4 GB pamięci (od Chrome 140 - albo 16 GB RAM i 4 rdzeni) oraz 22 GB wolnego miejsca na dysku'
   },
   deeplLabel: 'Klucz API DeepL (tłumaczy idiomy)',
   deeplSave: 'Zapisz',
-  deeplNone: 'Bez klucza zapisane frazy tłumaczy wbudowany model Chrome - rozumie idiomy, ale działa wolniej. Klucz DeepL jest szybszy: deepl.com → API → Free (500 tys. znaków/mies.).',
+  deeplNone: 'Bez klucza zapisane frazy tłumaczy wbudowany model Chrome - rozumie idiomy, ale działa wolniej. Klucz DeepL jest szybszy: deepl.com → API → Developer (za darmo, łącznie 1 mln znaków).',
+  deeplNoneEdge: 'Bez klucza zapisane frazy tłumaczy wbudowany tłumacz Edge, idiomy dosłownie. DeepL je rozumie: deepl.com → API → Developer (za darmo, łącznie 1 mln znaków).',
   deeplOk: function (used, limit) { return 'DeepL aktywny · ' + used.toLocaleString('pl') + ' / ' + limit.toLocaleString('pl') + ' znaków'; },
   deeplBad: 'Klucz nie działa: ',
   deeplRemove: 'Usuń',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'klucz jest nieprawidłowy lub unieważniony';
-    if (code === 456) return 'miesięczny limit wyczerpany';
+    if (code === 456) return 'limit znaków wyczerpany';
     if (code === 429) return 'za dużo zapytań, spróbuj później';
     return 'błąd ' + code;
   },
@@ -997,6 +1029,8 @@ var S_PL = {
   siteLabel: 'Na tej stronie',
   siteOn: 'Włączone',
   siteOff: 'Wyłączone',
+  closedPlayer: 'Odtwarzacz na tej stronie nie pozwala rozszerzeniom czytać napisów',
+  noScript: 'Rozszerzenie jeszcze nie działa w tej karcie - odśwież stronę',
   siteNoteOn: 'Kliknij, aby wyłączyć tu rozszerzenie: strona się przeładuje, a skrypt przestanie na niej działać.',
   siteNoteOff: 'Tutaj rozszerzenie śpi. Kliknij, aby je z powrotem włączyć.',
   siteNoteNone: 'Otwórz kartę ze stroną, aby włączyć lub wyłączyć na niej rozszerzenie.',
@@ -1050,7 +1084,8 @@ var S_PL = {
   shareDone: 'Skopiowano - wklej na czacie',
   shareMsg: 'Używam darmowego rozszerzenia Chrome do napisów: najeżdżasz na słowo i widzisz tłumaczenie, kliknięcie zapisuje słowo razem ze zdaniem. Chrome na komputerze, bez konta.',
   askTitle: 'Oceń Subtitle Translator',
-  askText: 'Twoja lista słów rośnie. Szczera ocena w Chrome Web Store pomaga innym znaleźć rozszerzenie i zajmie minutę.',
+  askText: 'Twoja lista słów rośnie. Szczera ocena {store} pomaga innym znaleźć rozszerzenie i zajmie minutę.',
+  askStore: { chrome: 'w Chrome Web Store', edge: 'w Microsoft Edge Add-ons' },
   askRate: 'Oceń',
   askLater: 'Później',
   askNever: 'Nie pokazuj',
@@ -1105,8 +1140,9 @@ var S_CS = {
     brave: 'Brave vypíná překladač a AI Chromu - potřebuješ Google Chrome 138+',
     noTranslator: 'Chybí vestavěný překladač - potřebuješ Google Chrome 138+ na počítači',
     noAi: 'Chybí vestavěná AI - potřebuješ Google Chrome 138+ na počítači',
+    edgeAi: 'Edge zatím nemá vysvětlení od AI - překlad slov funguje',
     noBoth: 'Chybí překladač i AI Chromu - potřebuješ Google Chrome 138+ na počítači',
-    pair: 'Překladač Chromu tento jazykový pár nepodporuje',
+    pair: 'Překladač Chromu tento jazykový pár nepodporuje - vyber jiný jazyk',
     packDownload: 'Jazykový balíček ještě není stažený - otevři ⚙ u videa a stáhne se sám',
     modelDownload: 'Model AI se stáhne při prvním vysvětlení repliky',
     device: 'AI Chromu na tomto zařízení neběží - málo paměti nebo místa na disku',
@@ -1121,6 +1157,7 @@ var S_CS = {
     },
     model: {
       noAi: 'Chybí AI Chromu',
+      edgeAi: 'Edge zatím nemá vysvětlení AI',
       modelDownload: 'AI se stáhne při prvním použití',
       device: 'AI Chromu na tomto zařízení neběží',
       error: 'Kontrola AI selhala'
@@ -1128,18 +1165,18 @@ var S_CS = {
   },
   whyMore: {
     modelDownload: 'Potřebuje 22 GB volného místa na disku a připojení bez limitu dat',
-    device: 'Potřebuje grafickou kartu s více než 4 GB paměti (od Chrome 140 případně 16 GB RAM a 4 jádra) a 22 GB volného místa na disku',
-    error: function (msg) { return 'Odpověď prohlížeče: ' + msg; }
+    device: 'Potřebuje grafickou kartu s více než 4 GB paměti (od Chrome 140 případně 16 GB RAM a 4 jádra) a 22 GB volného místa na disku'
   },
   deeplLabel: 'Klíč DeepL API (rozumí idiomům)',
   deeplSave: 'Uložit',
-  deeplNone: 'Bez klíče překládá uložené fráze vestavěný model Chromu - rozumí idiomům, ale je pomalejší. S klíčem DeepL je to rychlejší: deepl.com → API → Free (500 tis. znaků/měsíc).',
+  deeplNone: 'Bez klíče překládá uložené fráze vestavěný model Chromu - rozumí idiomům, ale je pomalejší. S klíčem DeepL je to rychlejší: deepl.com → API → Developer (zdarma, celkem 1 mil. znaků).',
+  deeplNoneEdge: 'Bez klíče překládá uložené fráze vestavěný překladač Edge, idiomy doslova. DeepL jim rozumí: deepl.com → API → Developer (zdarma, celkem 1 mil. znaků).',
   deeplOk: function (used, limit) { return 'DeepL aktivní · ' + used.toLocaleString('cs') + ' / ' + limit.toLocaleString('cs') + ' znaků'; },
   deeplBad: 'Klíč nefunguje: ',
   deeplRemove: 'Odebrat',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'klíč je neplatný nebo zrušený';
-    if (code === 456) return 'měsíční limit je vyčerpaný';
+    if (code === 456) return 'limit znaků je vyčerpaný';
     if (code === 429) return 'příliš mnoho požadavků, zkus to později';
     return 'chyba ' + code;
   },
@@ -1149,6 +1186,8 @@ var S_CS = {
   siteLabel: 'Na tomto webu',
   siteOn: 'Zapnuto',
   siteOff: 'Vypnuto',
+  closedPlayer: 'Přehrávač na této stránce nedovolí rozšířením číst titulky',
+  noScript: 'Rozšíření na této kartě ještě neběží - obnov stránku',
   siteNoteOn: 'Kliknutím rozšíření tady vypneš: stránka se znovu načte a skript na ní už nepoběží.',
   siteNoteOff: 'Tady rozšíření spí. Kliknutím ho zase zapneš.',
   siteNoteNone: 'Otevři kartu s webem - pak na něm půjde rozšíření zapnout nebo vypnout.',
@@ -1202,7 +1241,8 @@ var S_CS = {
   shareDone: 'Zkopírováno - vlož do chatu',
   shareMsg: 'Používám bezplatné rozšíření Chrome na titulky: najedeš na slovo a uvidíš překlad, kliknutím slovo uložíš i s větou. Chrome na počítači, bez účtu.',
   askTitle: 'Ohodnoť Subtitle Translator',
-  askText: 'Tvůj seznam slov roste. Upřímné hodnocení v Chrome Web Store pomůže ostatním rozšíření najít a zabere minutu.',
+  askText: 'Tvůj seznam slov roste. Upřímné hodnocení {store} pomůže ostatním rozšíření najít a zabere minutu.',
+  askStore: { chrome: 'v Chrome Web Store', edge: 'v obchodě Microsoft Edge Add-ons' },
   askRate: 'Ohodnotit',
   askLater: 'Později',
   askNever: 'Nezobrazovat',
@@ -1257,8 +1297,9 @@ var S_FR = {
     brave: 'Brave désactive le traducteur et l’IA de Chrome - il faut Google Chrome 138+',
     noTranslator: 'Pas de traducteur intégré - il faut Google Chrome 138+ sur ordinateur',
     noAi: 'Pas d’IA intégrée - il faut Google Chrome 138+ sur ordinateur',
+    edgeAi: 'Edge n’a pas encore d’explications par IA - la traduction des mots fonctionne',
     noBoth: 'Ni traducteur ni IA Chrome - il faut Google Chrome 138+ sur ordinateur',
-    pair: 'Le traducteur de Chrome ne prend pas en charge cette paire de langues',
+    pair: 'Chrome ne traduit pas cette paire de langues - choisissez une autre langue',
     packDownload: 'Pack de langue pas encore téléchargé - ouvrez ⚙ sur la vidéo',
     modelDownload: 'Le modèle d’IA se télécharge lors de votre première explication de ligne',
     device: 'Pas d’IA Chrome sur cet appareil - mémoire ou disque insuffisant',
@@ -1273,6 +1314,7 @@ var S_FR = {
     },
     model: {
       noAi: 'Pas d’IA Chrome',
+      edgeAi: 'Pas encore d’explications IA dans Edge',
       modelDownload: 'Modèle d’IA téléchargé au premier usage',
       device: 'L’IA de Chrome ne fonctionnera pas ici',
       error: 'Échec de la vérification de l’IA'
@@ -1280,18 +1322,18 @@ var S_FR = {
   },
   whyMore: {
     modelDownload: 'Il faut 22 Go d’espace disque libre et une connexion non limitée',
-    device: 'Il faut un GPU de plus de 4 Go de mémoire (à partir de Chrome 140, ou 16 Go de RAM et 4 cœurs) et 22 Go d’espace disque libre',
-    error: function (msg) { return 'Message du navigateur : ' + msg; }
+    device: 'Il faut un GPU de plus de 4 Go de mémoire (à partir de Chrome 140, ou 16 Go de RAM et 4 cœurs) et 22 Go d’espace disque libre'
   },
   deeplLabel: 'Clé API DeepL (traduction d’expressions idiomatiques)',
   deeplSave: 'Enregistrer',
-  deeplNone: 'Sans clé, les expressions enregistrées sont traduites par le modèle intégré à Chrome - il comprend les idiomes mais est plus lent. Une clé DeepL est plus rapide : deepl.com → API → Free (500 k caractères/mois).',
+  deeplNone: 'Sans clé, les expressions enregistrées sont traduites par le modèle intégré à Chrome - il comprend les idiomes mais est plus lent. Une clé DeepL est plus rapide : deepl.com → API → Developer (gratuit, 1 million de caractères au total).',
+  deeplNoneEdge: 'Sans clé, les expressions enregistrées sont traduites par le traducteur intégré à Edge, les idiomes mot à mot. DeepL les comprend : deepl.com → API → Developer (gratuit, 1 million de caractères au total).',
   deeplOk: function (used, limit) { return 'DeepL actif · ' + used.toLocaleString('fr') + ' / ' + limit.toLocaleString('fr') + ' car.'; },
   deeplBad: 'La clé ne fonctionne pas : ',
   deeplRemove: 'Supprimer',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'clé invalide ou révoquée';
-    if (code === 456) return 'quota mensuel épuisé';
+    if (code === 456) return 'limite de caractères atteinte';
     if (code === 429) return 'trop de requêtes, réessayez plus tard';
     return 'erreur ' + code;
   },
@@ -1301,6 +1343,8 @@ var S_FR = {
   siteLabel: 'Sur ce site',
   siteOn: 'Activé',
   siteOff: 'Désactivé',
+  closedPlayer: 'Le lecteur de cette page empêche les extensions de lire les sous-titres',
+  noScript: 'L’extension ne fonctionne pas encore dans cet onglet : rechargez la page',
   siteNoteOn: 'Cliquez pour désactiver l’extension ici : la page se recharge et le script ne s’y exécute plus.',
   siteNoteOff: 'L’extension est en veille ici. Cliquez pour la réactiver.',
   siteNoteNone: 'Ouvrez un onglet avec un site pour l’activer ou le désactiver.',
@@ -1354,7 +1398,8 @@ var S_FR = {
   shareDone: 'Copié - collez-le dans une discussion',
   shareMsg: 'J’utilise cette extension Chrome gratuite pour les sous-titres : survolez un mot pour voir la traduction, un clic l’enregistre avec sa phrase. Chrome sur ordinateur, sans compte.',
   askTitle: 'Notez Subtitle Translator',
-  askText: 'Votre liste de mots s’allonge. Un avis honnête sur le Chrome Web Store aide d’autres personnes à trouver l’extension et prend une minute.',
+  askText: 'Votre liste de mots s’allonge. Un avis honnête {store} aide d’autres personnes à trouver l’extension et prend une minute.',
+  askStore: { chrome: 'sur le Chrome Web Store', edge: 'sur Microsoft Edge Add-ons' },
   askRate: 'Noter',
   askLater: 'Plus tard',
   askNever: 'Ne plus afficher',
@@ -1409,8 +1454,9 @@ var S_IT = {
     brave: 'Brave disattiva il traduttore e l’IA di Chrome - serve Google Chrome 138+',
     noTranslator: 'Nessun traduttore integrato - serve Google Chrome 138+ su computer',
     noAi: 'Nessuna IA integrata - serve Google Chrome 138+ su computer',
+    edgeAi: 'Edge non ha ancora le spiegazioni IA - la traduzione delle parole funziona',
     noBoth: 'Nessun traduttore o IA di Chrome - serve Google Chrome 138+ su computer',
-    pair: 'Il traduttore di Chrome non supporta questa coppia di lingue',
+    pair: 'Chrome non traduce questa coppia di lingue - scegli un’altra lingua',
     packDownload: 'Il pacchetto lingua non è ancora scaricato - apri ⚙ sul video per avviarlo',
     modelDownload: 'Il modello IA si scarica con la prima spiegazione di una riga',
     device: 'IA di Chrome non disponibile qui - memoria o disco insufficienti',
@@ -1425,6 +1471,7 @@ var S_IT = {
     },
     model: {
       noAi: 'Nessuna IA di Chrome',
+      edgeAi: 'Nessuna spiegazione IA in Edge',
       modelDownload: 'Il modello IA si scarica al primo uso',
       device: 'IA di Chrome non disponibile qui',
       error: 'Verifica dell’IA non riuscita'
@@ -1432,18 +1479,18 @@ var S_IT = {
   },
   whyMore: {
     modelDownload: 'Servono 22 GB di spazio libero su disco e una connessione non a consumo',
-    device: 'Serve una GPU con più di 4 GB di memoria (da Chrome 140, oppure 16 GB di RAM e 4 core) e 22 GB di spazio libero su disco',
-    error: function (msg) { return 'Il browser ha risposto: ' + msg; }
+    device: 'Serve una GPU con più di 4 GB di memoria (da Chrome 140, oppure 16 GB di RAM e 4 core) e 22 GB di spazio libero su disco'
   },
   deeplLabel: 'Chiave API DeepL (traduzione di frasi con modi di dire)',
   deeplSave: 'Salva',
-  deeplNone: 'Senza chiave, le frasi salvate vengono tradotte dal modello integrato di Chrome - capisce i modi di dire ma è più lento. Con una chiave DeepL è più veloce: deepl.com → API → Free (500k caratteri/mese).',
+  deeplNone: 'Senza chiave, le frasi salvate vengono tradotte dal modello integrato di Chrome - capisce i modi di dire ma è più lento. Con una chiave DeepL è più veloce: deepl.com → API → Developer (gratis, 1 milione di caratteri in totale).',
+  deeplNoneEdge: 'Senza chiave, le frasi salvate le traduce il traduttore integrato di Edge, i modi di dire alla lettera. DeepL li capisce: deepl.com → API → Developer (gratis, 1 milione di caratteri in totale).',
   deeplOk: function (used, limit) { return 'DeepL attivo · ' + used.toLocaleString('it') + ' / ' + limit.toLocaleString('it') + ' caratteri'; },
   deeplBad: 'La chiave non funziona: ',
   deeplRemove: 'Rimuovi',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'chiave non valida o revocata';
-    if (code === 456) return 'quota mensile esaurita';
+    if (code === 456) return 'limite di caratteri esaurito';
     if (code === 429) return 'troppe richieste, riprova più tardi';
     return 'errore ' + code;
   },
@@ -1453,6 +1500,8 @@ var S_IT = {
   siteLabel: 'Su questo sito',
   siteOn: 'Sì',
   siteOff: 'No',
+  closedPlayer: 'Il lettore di questa pagina non lascia leggere i sottotitoli alle estensioni',
+  noScript: 'L’estensione non è ancora attiva in questa scheda: ricarica la pagina',
   siteNoteOn: 'Clicca per disattivare l’estensione qui: la pagina si ricarica e lo script non viene più eseguito.',
   siteNoteOff: 'L’estensione qui è inattiva. Clicca per riattivarla.',
   siteNoteNone: 'Apri una scheda con un sito per attivarla o disattivarla.',
@@ -1506,7 +1555,8 @@ var S_IT = {
   shareDone: 'Copiato - incollalo in una chat',
   shareMsg: 'Uso questa estensione gratuita di Chrome per i sottotitoli: passi su una parola e vedi la traduzione, un clic salva la parola con la sua frase. Chrome per desktop, senza account.',
   askTitle: 'Valuta Subtitle Translator',
-  askText: 'La tua lista sta crescendo. Una valutazione sincera nel Chrome Web Store aiuta altri a trovare l’estensione e richiede un minuto.',
+  askText: 'La tua lista sta crescendo. Una valutazione sincera {store} aiuta altri a trovare l’estensione e richiede un minuto.',
+  askStore: { chrome: 'nel Chrome Web Store', edge: 'su Microsoft Edge Add-ons' },
   askRate: 'Valuta',
   askLater: 'Più tardi',
   askNever: 'Non mostrare più',
@@ -1561,8 +1611,9 @@ var S_TR = {
     brave: 'Brave çeviriyi ve yapay zekâyı kapatır - Google Chrome 138+ gerekir',
     noTranslator: 'Yerleşik çevirmen yok - bilgisayarda Google Chrome 138+ gerekir',
     noAi: 'Yerleşik yapay zekâ yok - bilgisayarda Google Chrome 138+ gerekir',
+    edgeAi: 'Edge’de yapay zekâ açıklaması henüz yok - kelime çevirisi çalışıyor',
     noBoth: 'Chrome çevirmeni ve yapay zekâsı yok - bilgisayarda Google Chrome 138+ gerekir',
-    pair: 'Chrome’un çevirmeni bu dil çiftini desteklemiyor',
+    pair: 'Chrome’un çevirmeni bu dil çiftini desteklemiyor - başka bir dil seçin',
     packDownload: 'Dil paketi henüz indirilmedi - başlatmak için videodaki ⚙ simgesini açın',
     modelDownload: 'Yapay zekâ modeli ilk satır açıklamanızla iner',
     device: 'Chrome yapay zekâsı bu cihazda çalışmıyor - bellek veya disk yetersiz',
@@ -1577,6 +1628,7 @@ var S_TR = {
     },
     model: {
       noAi: 'Chrome yapay zekâsı yok',
+      edgeAi: 'Edge’de yapay zekâ açıklaması yok',
       modelDownload: 'Yapay zekâ modeli ilk kullanımda iner',
       device: 'Chrome yapay zekâsı bu cihazda çalışmaz',
       error: 'Yapay zekâ kontrolü başarısız'
@@ -1584,18 +1636,18 @@ var S_TR = {
   },
   whyMore: {
     modelDownload: '22 GB boş disk alanı ve sınırsız bir bağlantı gerekir',
-    device: '4 GB üzeri belleğe sahip bir GPU (Chrome 140 ile birlikte veya 16 GB RAM ve 4 çekirdek) ve 22 GB boş disk alanı gerekir',
-    error: function (msg) { return 'Tarayıcı dedi ki: ' + msg; }
+    device: '4 GB üzeri belleğe sahip bir GPU (Chrome 140 ile birlikte veya 16 GB RAM ve 4 çekirdek) ve 22 GB boş disk alanı gerekir'
   },
   deeplLabel: 'DeepL API anahtarı (deyimleri anlayan ifade çevirisi)',
   deeplSave: 'Kaydet',
-  deeplNone: 'Anahtar yoksa kayıtlı ifadeleri Chrome’un yerleşik modeli çevirir - deyimleri anlar ama daha yavaştır. DeepL anahtarı daha hızlıdır: deepl.com → API → Free (ayda 500 bin karakter).',
+  deeplNone: 'Anahtar yoksa kayıtlı ifadeleri Chrome’un yerleşik modeli çevirir - deyimleri anlar ama daha yavaştır. DeepL anahtarı daha hızlıdır: deepl.com → API → Developer (ücretsiz, toplam 1 milyon karakter).',
+  deeplNoneEdge: 'Anahtar yoksa kayıtlı ifadeleri Edge’in yerleşik çevirmeni çevirir, deyimleri kelimesi kelimesine. DeepL deyimleri anlar: deepl.com → API → Developer (ücretsiz, toplam 1 milyon karakter).',
   deeplOk: function (used, limit) { return 'DeepL etkin · ' + used.toLocaleString('tr') + ' / ' + limit.toLocaleString('tr') + ' karakter'; },
   deeplBad: 'Anahtar çalışmıyor: ',
   deeplRemove: 'Kaldır',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'anahtar geçersiz veya iptal edilmiş';
-    if (code === 456) return 'aylık kota doldu';
+    if (code === 456) return 'karakter sınırı doldu';
     if (code === 429) return 'çok fazla istek, sonra deneyin';
     return 'hata ' + code;
   },
@@ -1605,6 +1657,8 @@ var S_TR = {
   siteLabel: 'Bu sitede',
   siteOn: 'Açık',
   siteOff: 'Kapalı',
+  closedPlayer: 'Bu sayfadaki oynatıcı, uzantıların altyazıları okumasına izin vermiyor',
+  noScript: 'Eklenti bu sekmede henüz çalışmıyor - sayfayı yenileyin',
   siteNoteOn: 'Eklentiyi burada kapatmak için tıklayın: sayfa yenilenir ve betik artık çalışmaz.',
   siteNoteOff: 'Eklenti burada uyuyor. Tekrar açmak için tıklayın.',
   siteNoteNone: 'Açıp kapatmak için bir site sekmesi açın.',
@@ -1658,7 +1712,8 @@ var S_TR = {
   shareDone: 'Kopyalandı - sohbete yapıştır',
   shareMsg: 'Altyazılar için bu ücretsiz Chrome eklentisini kullanıyorum: bir kelimenin üzerine gelince çevirisini gösteriyor, tıklayınca kelimeyi cümlesiyle kaydediyor. Masaüstü Chrome, hesap gerekmez.',
   askTitle: 'Subtitle Translator’ı değerlendir',
-  askText: 'Kelime listeniz büyüyor. Chrome Web Mağazası’nda dürüst bir puan, başkalarının eklentiyi bulmasına yardım eder ve bir dakikanızı alır.',
+  askText: 'Kelime listeniz büyüyor. {store} dürüst bir puan, başkalarının eklentiyi bulmasına yardım eder ve bir dakikanızı alır.',
+  askStore: { chrome: 'Chrome Web Mağazası’nda', edge: 'Microsoft Edge Add-ons mağazasında' },
   askRate: 'Puan ver',
   askLater: 'Sonra',
   askNever: 'Bir daha gösterme',
@@ -1713,8 +1768,9 @@ var S_JA = {
     brave: 'Braveでは Chrome の翻訳とAIが無効です - Google Chrome 138以降が必要です',
     noTranslator: '内蔵翻訳がありません - パソコン版 Google Chrome 138以降が必要です',
     noAi: '内蔵AIがありません - パソコン版 Google Chrome 138以降が必要です',
+    edgeAi: 'Edge ではAI解説をまだ利用できません - 単語の翻訳は使えます',
     noBoth: 'Chrome の翻訳もAIもありません - パソコン版 Google Chrome 138以降が必要です',
-    pair: 'Chrome の翻訳はこの言語ペアに対応していません',
+    pair: 'Chrome の翻訳はこの言語ペアに対応していません - 別の言語を選んでください',
     packDownload: '言語パックが未ダウンロードです - 動画の ⚙ を開くと開始します',
     modelDownload: 'AIモデルは最初の字幕解説時にダウンロードされます',
     device: 'この端末では Chrome のAIが動作しません - メモリまたはディスク容量が不足しています',
@@ -1729,6 +1785,7 @@ var S_JA = {
     },
     model: {
       noAi: 'Chrome AIなし',
+      edgeAi: 'Edge はAI解説に未対応',
       modelDownload: 'AIモデルは初回使用時に取得',
       device: 'この端末では Chrome AI を使えません',
       error: 'AIのチェックに失敗'
@@ -1736,18 +1793,18 @@ var S_JA = {
   },
   whyMore: {
     modelDownload: '22 GB の空きディスク容量と、従量課金でない接続が必要です',
-    device: '4 GB を超えるメモリのGPU(Chrome 140以降は、RAM 16 GB とコア数4でも可)と、22 GB の空きディスク容量が必要です',
-    error: function (msg) { return 'ブラウザからの応答: ' + msg; }
+    device: '4 GB を超えるメモリのGPU(Chrome 140以降は、RAM 16 GB とコア数4でも可)と、22 GB の空きディスク容量が必要です'
   },
   deeplLabel: 'DeepL APIキー(慣用句に強いフレーズ翻訳)',
   deeplSave: '保存',
-  deeplNone: 'キーがない場合、保存したフレーズは Chrome 内蔵モデルで翻訳されます。慣用句にも対応しますが遅めです。DeepL のキーなら高速です: deepl.com → API → Free(月50万文字)。',
+  deeplNone: 'キーがない場合、保存したフレーズは Chrome 内蔵モデルで翻訳されます。慣用句にも対応しますが遅めです。DeepL のキーなら高速です: deepl.com → API → Developer(無料、合計100万文字)。',
+  deeplNoneEdge: 'キーがない場合、保存したフレーズは Edge 内蔵の翻訳で訳され、慣用句は直訳になります。DeepL のキーなら慣用句にも対応します: deepl.com → API → Developer(無料、合計100万文字)。',
   deeplOk: function (used, limit) { return 'DeepL 有効 · ' + used.toLocaleString('ja') + ' / ' + limit.toLocaleString('ja') + ' 文字'; },
   deeplBad: 'キーが使えません: ',
   deeplRemove: '削除',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'キーが無効か、取り消されています';
-    if (code === 456) return '今月の上限に達しました';
+    if (code === 456) return '文字数の上限に達しました';
     if (code === 429) return 'リクエストが多すぎます。後でお試しください';
     return 'エラー ' + code;
   },
@@ -1757,6 +1814,8 @@ var S_JA = {
   siteLabel: 'このサイト',
   siteOn: 'オン',
   siteOff: 'オフ',
+  closedPlayer: 'このページのプレーヤーは拡張機能に閉じられており、字幕を読めません',
+  noScript: 'このタブでは拡張機能がまだ動いていません。ページを再読み込みしてください',
   siteNoteOn: 'クリックでここでの拡張機能をオフにします。ページが再読み込みされ、スクリプトは動作しなくなります。',
   siteNoteOff: 'ここでは拡張機能は停止中です。クリックで再びオンにします。',
   siteNoteNone: 'サイトのタブを開くと、オンとオフを切り替えられます。',
@@ -1810,7 +1869,8 @@ var S_JA = {
   shareDone: 'コピーしました - チャットに貼り付けてください',
   shareMsg: '字幕用の無料の Chrome 拡張機能を使っています。単語にホバーすると訳が出て、クリックすると例文つきで保存できます。パソコン版 Chrome、アカウント不要。',
   askTitle: 'Subtitle Translator を評価',
-  askText: '単語リストが増えてきました。Chrome ウェブストアでの率直な評価は、他の人が拡張機能を見つける助けになります。1分で済みます。',
+  askText: '単語リストが増えてきました。{store}での率直な評価は、他の人が拡張機能を見つける助けになります。1分で済みます。',
+  askStore: { chrome: 'Chrome ウェブストア', edge: 'Microsoft Edge Add-ons ' },
   askRate: '評価する',
   askLater: '後で',
   askNever: '今後表示しない',
@@ -1865,8 +1925,9 @@ var S_KO = {
     brave: 'Brave는 Chrome의 번역기와 AI를 끕니다 - Google Chrome 138 이상이 필요합니다',
     noTranslator: '내장 번역기가 없습니다 - 컴퓨터의 Google Chrome 138 이상이 필요합니다',
     noAi: '내장 AI가 없습니다 - 컴퓨터의 Google Chrome 138 이상이 필요합니다',
+    edgeAi: 'Edge에는 아직 AI 설명이 없습니다 - 단어 번역은 작동합니다',
     noBoth: 'Chrome 번역기와 AI가 없습니다 - 컴퓨터의 Google Chrome 138 이상이 필요합니다',
-    pair: 'Chrome 번역기가 이 언어쌍을 지원하지 않습니다',
+    pair: 'Chrome 번역기가 이 언어쌍을 지원하지 않습니다 - 다른 언어를 선택하세요',
     packDownload: '언어 팩이 아직 다운로드되지 않았습니다 - 동영상의 ⚙를 열면 시작됩니다',
     modelDownload: 'AI 모델은 첫 자막 설명 때 다운로드됩니다',
     device: 'Chrome AI가 이 기기에서 실행되지 않습니다 - 메모리 또는 디스크 공간 부족',
@@ -1881,6 +1942,7 @@ var S_KO = {
     },
     model: {
       noAi: 'Chrome AI 없음',
+      edgeAi: 'Edge는 AI 설명 미지원',
       modelDownload: 'AI 모델은 처음 사용할 때 다운로드됨',
       device: 'Chrome AI가 이 기기에서 실행되지 않음',
       error: 'AI 확인 실패'
@@ -1888,18 +1950,18 @@ var S_KO = {
   },
   whyMore: {
     modelDownload: '여유 디스크 공간 22GB와 데이터 제한 없는 연결이 필요합니다',
-    device: '메모리 4GB 초과의 GPU(Chrome 140부터는 RAM 16GB와 4코어)와 여유 디스크 공간 22GB가 필요합니다',
-    error: function (msg) { return '브라우저 응답: ' + msg; }
+    device: '메모리 4GB 초과의 GPU(Chrome 140부터는 RAM 16GB와 4코어)와 여유 디스크 공간 22GB가 필요합니다'
   },
   deeplLabel: 'DeepL API 키 (관용구를 이해하는 구문 번역)',
   deeplSave: '저장',
-  deeplNone: '키가 없으면 저장한 구문은 Chrome 내장 모델이 번역합니다 - 관용구를 이해하지만 더 느립니다. DeepL 키를 쓰면 더 빠릅니다: deepl.com → API → Free (월 50만 자).',
+  deeplNone: '키가 없으면 저장한 구문은 Chrome 내장 모델이 번역합니다 - 관용구를 이해하지만 더 느립니다. DeepL 키를 쓰면 더 빠릅니다: deepl.com → API → Developer (무료, 총 100만 자).',
+  deeplNoneEdge: '키가 없으면 저장한 구문은 Edge 내장 번역기가 번역하며 관용구는 직역됩니다. DeepL 키를 쓰면 관용구도 이해합니다: deepl.com → API → Developer (무료, 총 100만 자).',
   deeplOk: function (used, limit) { return 'DeepL 사용 중 · ' + used.toLocaleString('ko') + ' / ' + limit.toLocaleString('ko') + '자'; },
   deeplBad: '키가 작동하지 않습니다: ',
   deeplRemove: '삭제',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return '키가 올바르지 않거나 취소되었습니다';
-    if (code === 456) return '월 사용량을 모두 썼습니다';
+    if (code === 456) return '글자 수 한도를 모두 썼습니다';
     if (code === 429) return '요청이 너무 많습니다. 나중에 다시 시도하세요';
     return '오류 ' + code;
   },
@@ -1909,6 +1971,8 @@ var S_KO = {
   siteLabel: '이 사이트에서',
   siteOn: '켜짐',
   siteOff: '꺼짐',
+  closedPlayer: '이 페이지의 플레이어는 확장 프로그램이 자막을 읽을 수 없게 막혀 있습니다',
+  noScript: '이 탭에서는 확장 프로그램이 아직 작동하지 않습니다. 페이지를 새로고침하세요',
   siteNoteOn: '클릭하면 여기서 확장 프로그램이 꺼집니다. 페이지가 새로고침되고 스크립트가 더 이상 실행되지 않습니다.',
   siteNoteOff: '이 사이트에서는 확장 프로그램이 쉬고 있습니다. 클릭하면 다시 켜집니다.',
   siteNoteNone: '사이트가 열린 탭에서 켜거나 끌 수 있습니다.',
@@ -1962,7 +2026,8 @@ var S_KO = {
   shareDone: '복사했습니다 - 채팅에 붙여넣으세요',
   shareMsg: '자막용 무료 Chrome 확장 프로그램을 쓰고 있어요. 단어에 마우스를 올리면 번역이 나오고, 클릭하면 문장과 함께 단어가 저장됩니다. 데스크톱 Chrome, 계정 필요 없음.',
   askTitle: 'Subtitle Translator 평가하기',
-  askText: '단어장이 늘어나고 있네요. Chrome 웹 스토어에 솔직한 평가를 남겨주시면 다른 사람이 확장 프로그램을 찾는 데 도움이 되며, 1분이면 됩니다.',
+  askText: '단어장이 늘어나고 있네요. {store} 솔직한 평가를 남겨주시면 다른 사람이 확장 프로그램을 찾는 데 도움이 되며, 1분이면 됩니다.',
+  askStore: { chrome: 'Chrome 웹 스토어에', edge: 'Microsoft Edge Add-ons에' },
   askRate: '평가하기',
   askLater: '나중에',
   askNever: '다시 표시 안 함',
@@ -2017,8 +2082,9 @@ var S_ID = {
     brave: 'Brave menonaktifkan penerjemah dan AI Chrome - kamu butuh Google Chrome 138+',
     noTranslator: 'Tidak ada penerjemah bawaan - kamu butuh Google Chrome 138+ di komputer',
     noAi: 'Tidak ada AI bawaan - kamu butuh Google Chrome 138+ di komputer',
+    edgeAi: 'Edge belum punya penjelasan AI - terjemahan kata tetap berfungsi',
     noBoth: 'Tidak ada penerjemah atau AI Chrome - kamu butuh Google Chrome 138+ di komputer',
-    pair: 'Penerjemah Chrome tidak mendukung pasangan bahasa ini',
+    pair: 'Penerjemah Chrome tidak mendukung pasangan bahasa ini - pilih bahasa lain',
     packDownload: 'Paket bahasa belum diunduh - buka ⚙ di video untuk memulai',
     modelDownload: 'Model AI diunduh saat penjelasan baris pertama',
     device: 'Chrome tidak menjalankan AI di perangkat ini - memori atau ruang disk kurang',
@@ -2033,6 +2099,7 @@ var S_ID = {
     },
     model: {
       noAi: 'Tidak ada AI Chrome',
+      edgeAi: 'Edge belum punya penjelasan AI',
       modelDownload: 'Model AI diunduh saat pertama dipakai',
       device: 'AI Chrome tidak jalan di perangkat ini',
       error: 'Pemeriksaan AI gagal'
@@ -2040,18 +2107,18 @@ var S_ID = {
   },
   whyMore: {
     modelDownload: 'Butuh ruang disk kosong 22 GB dan koneksi tanpa batas kuota',
-    device: 'Butuh GPU dengan memori lebih dari 4 GB (mulai Chrome 140, atau RAM 16 GB dan 4 core) serta ruang disk kosong 22 GB',
-    error: function (msg) { return 'Pesan browser: ' + msg; }
+    device: 'Butuh GPU dengan memori lebih dari 4 GB (mulai Chrome 140, atau RAM 16 GB dan 4 core) serta ruang disk kosong 22 GB'
   },
   deeplLabel: 'Kunci API DeepL (terjemahan frasa paham idiom)',
   deeplSave: 'Simpan',
-  deeplNone: 'Tanpa kunci, frasa tersimpan diterjemahkan oleh model bawaan Chrome - paham idiom tapi lebih lambat. Kunci DeepL lebih cepat: deepl.com → API → Free (500 ribu karakter/bulan).',
+  deeplNone: 'Tanpa kunci, frasa tersimpan diterjemahkan oleh model bawaan Chrome - paham idiom tapi lebih lambat. Kunci DeepL lebih cepat: deepl.com → API → Developer (gratis, total 1 juta karakter).',
+  deeplNoneEdge: 'Tanpa kunci, frasa tersimpan diterjemahkan oleh penerjemah bawaan Edge, idiom kata demi kata. DeepL memahaminya: deepl.com → API → Developer (gratis, total 1 juta karakter).',
   deeplOk: function (used, limit) { return 'DeepL aktif · ' + used.toLocaleString('id') + ' / ' + limit.toLocaleString('id') + ' karakter'; },
   deeplBad: 'Kunci tidak berfungsi: ',
   deeplRemove: 'Hapus',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return 'kunci tidak valid atau dicabut';
-    if (code === 456) return 'kuota bulanan habis';
+    if (code === 456) return 'batas karakter habis';
     if (code === 429) return 'terlalu banyak permintaan, coba lagi nanti';
     return 'error ' + code;
   },
@@ -2061,6 +2128,8 @@ var S_ID = {
   siteLabel: 'Di situs ini',
   siteOn: 'Aktif',
   siteOff: 'Mati',
+  closedPlayer: 'Pemutar di halaman ini tidak mengizinkan ekstensi membaca subtitel',
+  noScript: 'Ekstensi belum berjalan di tab ini - muat ulang halamannya',
   siteNoteOn: 'Klik untuk mematikan ekstensi di sini: halaman dimuat ulang dan skrip tidak lagi berjalan.',
   siteNoteOff: 'Ekstensi tidak aktif di sini. Klik untuk mengaktifkannya lagi.',
   siteNoteNone: 'Buka tab situs untuk mengaktifkan atau mematikannya.',
@@ -2114,7 +2183,8 @@ var S_ID = {
   shareDone: 'Disalin - tempel ke obrolan',
   shareMsg: 'Aku pakai ekstensi Chrome gratis ini untuk subtitel: arahkan kursor ke kata dan terjemahannya muncul, klik untuk menyimpan kata beserta kalimatnya. Chrome desktop, tanpa akun.',
   askTitle: 'Beri nilai Subtitle Translator',
-  askText: 'Daftar katamu makin banyak. Ulasan jujur di Chrome Web Store membantu orang lain menemukan ekstensi ini dan hanya butuh semenit.',
+  askText: 'Daftar katamu makin banyak. Ulasan jujur {store} membantu orang lain menemukan ekstensi ini dan hanya butuh semenit.',
+  askStore: { chrome: 'di Chrome Web Store', edge: 'di Microsoft Edge Add-ons' },
   askRate: 'Beri nilai',
   askLater: 'Nanti',
   askNever: 'Jangan tampilkan lagi',
@@ -2169,8 +2239,9 @@ var S_ZH_CN = {
     brave: 'Brave 会关闭 Chrome 的翻译和 AI 功能 - 需要 Google Chrome 138+',
     noTranslator: '没有内置翻译器 - 需要电脑版 Google Chrome 138+',
     noAi: '没有内置 AI - 需要电脑版 Google Chrome 138+',
+    edgeAi: 'Edge 暂不支持 AI 讲解 - 单词翻译可正常使用',
     noBoth: '没有 Chrome 翻译器和 AI - 需要电脑版 Google Chrome 138+',
-    pair: 'Chrome 翻译器不支持该语言对',
+    pair: 'Chrome 翻译器不支持该语言对 - 请选择其他语言',
     packDownload: '语言包尚未下载 - 请在视频上点击 ⚙ 开始下载',
     modelDownload: 'AI 模型会在首次讲解整句时下载',
     device: 'Chrome 无法在此设备上运行 AI - 内存或磁盘空间不足',
@@ -2185,6 +2256,7 @@ var S_ZH_CN = {
     },
     model: {
       noAi: '没有 Chrome AI',
+      edgeAi: 'Edge 暂无 AI 讲解',
       modelDownload: 'AI 模型会在首次使用时下载',
       device: 'Chrome AI 无法在此设备上运行',
       error: 'AI 检查失败'
@@ -2192,18 +2264,18 @@ var S_ZH_CN = {
   },
   whyMore: {
     modelDownload: '需要 22 GB 可用磁盘空间和不限流量的网络',
-    device: '需要显存超过 4 GB 的 GPU(Chrome 140 起也可用 16 GB 内存和 4 核 CPU)以及 22 GB 可用磁盘空间',
-    error: function (msg) { return '浏览器返回:' + msg; }
+    device: '需要显存超过 4 GB 的 GPU(Chrome 140 起也可用 16 GB 内存和 4 核 CPU)以及 22 GB 可用磁盘空间'
   },
   deeplLabel: 'DeepL API 密钥(可识别习语的短语翻译)',
   deeplSave: '保存',
-  deeplNone: '没有密钥时,保存的短语由 Chrome 内置模型翻译 - 能理解习语,但速度较慢。使用 DeepL 密钥更快:deepl.com → API → Free(每月 50 万字符)。',
+  deeplNone: '没有密钥时,保存的短语由 Chrome 内置模型翻译 - 能理解习语,但速度较慢。使用 DeepL 密钥更快:deepl.com → API → Developer(免费,共 100 万字符)。',
+  deeplNoneEdge: '没有密钥时,保存的短语由 Edge 内置翻译器翻译,习语会直译。DeepL 能理解习语:deepl.com → API → Developer(免费,共 100 万字符)。',
   deeplOk: function (used, limit) { return 'DeepL 已启用 · ' + used.toLocaleString('zh-CN') + ' / ' + limit.toLocaleString('zh-CN') + ' 字符'; },
   deeplBad: '密钥无效:',
   deeplRemove: '移除',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return '密钥无效或已被撤销';
-    if (code === 456) return '本月额度已用完';
+    if (code === 456) return '字符额度已用完';
     if (code === 429) return '请求过多,请稍后再试';
     return '错误 ' + code;
   },
@@ -2213,6 +2285,8 @@ var S_ZH_CN = {
   siteLabel: '在此网站',
   siteOn: '开',
   siteOff: '关',
+  closedPlayer: '此页面的播放器不对扩展开放，无法读取字幕',
+  noScript: '扩展尚未在此标签页中运行，请重新加载页面',
   siteNoteOn: '点击即可在此网站关闭扩展:页面会重新加载,脚本不再运行。',
   siteNoteOff: '扩展在此网站已休眠。点击可重新开启。',
   siteNoteNone: '请打开一个网站的标签页,再开启或关闭。',
@@ -2266,7 +2340,8 @@ var S_ZH_CN = {
   shareDone: '已复制 - 粘贴到聊天中即可',
   shareMsg: '我在用这个免费的 Chrome 扩展看字幕:悬停单词就显示翻译,点击即可连同例句一起保存。电脑版 Chrome,无需账号。',
   askTitle: '为 Subtitle Translator 评分',
-  askText: '你的生词本在不断增长。在 Chrome 应用商店给出真实评分,能帮助更多人发现这个扩展,只需一分钟。',
+  askText: '你的生词本在不断增长。{store}给出真实评分,能帮助更多人发现这个扩展,只需一分钟。',
+  askStore: { chrome: '在 Chrome 应用商店', edge: '在 Microsoft Edge Add-ons ' },
   askRate: '去评分',
   askLater: '以后再说',
   askNever: '不再显示',
@@ -2321,8 +2396,9 @@ var S_ZH_TW = {
     brave: 'Brave 會關閉 Chrome 的翻譯與 AI - 需要 Google Chrome 138 以上版本',
     noTranslator: '沒有內建翻譯 - 需要電腦版 Google Chrome 138 以上版本',
     noAi: '沒有內建 AI - 需要電腦版 Google Chrome 138 以上版本',
+    edgeAi: 'Edge 尚未支援 AI 解說 - 單字翻譯可正常使用',
     noBoth: '沒有 Chrome 翻譯與 AI - 需要電腦版 Google Chrome 138 以上版本',
-    pair: 'Chrome 翻譯不支援此語言組合',
+    pair: 'Chrome 翻譯不支援此語言組合 - 請選擇其他語言',
     packDownload: '尚未下載語言包 - 請在影片上開啟 ⚙ 開始下載',
     modelDownload: 'AI 模型會在第一次解說字幕時下載',
     device: 'Chrome 無法在此裝置上執行 AI - 記憶體或磁碟空間不足',
@@ -2337,6 +2413,7 @@ var S_ZH_TW = {
     },
     model: {
       noAi: '沒有 Chrome AI',
+      edgeAi: 'Edge 尚無 AI 解說',
       modelDownload: 'AI 模型會在首次使用時下載',
       device: 'Chrome AI 無法在此裝置上執行',
       error: 'AI 檢查失敗'
@@ -2344,18 +2421,18 @@ var S_ZH_TW = {
   },
   whyMore: {
     modelDownload: '需要 22 GB 可用磁碟空間和非計量付費的網路連線',
-    device: '需要記憶體超過 4 GB 的 GPU（Chrome 140 起也可用 16 GB RAM 和 4 核心 CPU）以及 22 GB 可用磁碟空間',
-    error: function (msg) { return '瀏覽器回報：' + msg; }
+    device: '需要記憶體超過 4 GB 的 GPU（Chrome 140 起也可用 16 GB RAM 和 4 核心 CPU）以及 22 GB 可用磁碟空間'
   },
   deeplLabel: 'DeepL API 金鑰（可理解慣用語的片語翻譯）',
   deeplSave: '儲存',
-  deeplNone: '沒有金鑰時，已儲存的片語會由 Chrome 內建模型翻譯 - 能理解慣用語，但速度較慢。使用 DeepL 金鑰會更快：deepl.com → API → Free（每月 50 萬字元）。',
+  deeplNone: '沒有金鑰時，已儲存的片語會由 Chrome 內建模型翻譯 - 能理解慣用語，但速度較慢。使用 DeepL 金鑰會更快：deepl.com → API → Developer（免費，共 100 萬字元）。',
+  deeplNoneEdge: '沒有金鑰時，已儲存的片語由 Edge 內建翻譯處理，慣用語會直譯。DeepL 能理解慣用語：deepl.com → API → Developer（免費，共 100 萬字元）。',
   deeplOk: function (used, limit) { return 'DeepL 已啟用 · ' + used.toLocaleString('zh-TW') + ' / ' + limit.toLocaleString('zh-TW') + ' 字元'; },
   deeplBad: '金鑰無法使用：',
   deeplRemove: '移除',
   deeplHttp: function (code) {
     if (code === 403 || code === 401) return '金鑰無效或已被撤銷';
-    if (code === 456) return '本月額度已用完';
+    if (code === 456) return '字元額度已用完';
     if (code === 429) return '要求過於頻繁，請稍後再試';
     return '錯誤 ' + code;
   },
@@ -2365,6 +2442,8 @@ var S_ZH_TW = {
   siteLabel: '在此網站',
   siteOn: '開啟',
   siteOff: '關閉',
+  closedPlayer: '此頁面的播放器不開放給擴充功能，無法讀取字幕',
+  noScript: '擴充功能尚未在此分頁執行，請重新載入頁面',
   siteNoteOn: '按一下即可在此關閉擴充功能：頁面會重新載入，且指令碼不再於此執行。',
   siteNoteOff: '擴充功能在此處已休眠。按一下即可重新開啟。',
   siteNoteNone: '請開啟網站分頁，才能開啟或關閉。',
@@ -2418,7 +2497,8 @@ var S_ZH_TW = {
   shareDone: '已複製 - 貼到聊天室即可',
   shareMsg: '我用這個免費的 Chrome 擴充功能看字幕：滑過單字就會顯示翻譯，點一下就能連同句子儲存單字。電腦版 Chrome，不用註冊帳號。',
   askTitle: '為 Subtitle Translator 評分',
-  askText: '你的單字本越來越豐富了。在 Chrome 線上應用程式商店給個真誠的評分，能幫助更多人找到這個擴充功能，只需一分鐘。',
+  askText: '你的單字本越來越豐富了。{store}給個真誠的評分，能幫助更多人找到這個擴充功能，只需一分鐘。',
+  askStore: { chrome: '在 Chrome 線上應用程式商店', edge: '在 Microsoft Edge Add-ons ' },
   askRate: '評分',
   askLater: '稍後',
   askNever: '不再顯示',
@@ -2462,6 +2542,10 @@ var S_ZH_TW = {
 
 var S_ALL = { en: S_EN, ru: S_RU, uk: S_UK, es: S_ES, de: S_DE, pt: S_PT, pl: S_PL, cs: S_CS, fr: S_FR, it: S_IT, tr: S_TR, ja: S_JA, ko: S_KO, id: S_ID, 'zh-CN': S_ZH_CN, 'zh-TW': S_ZH_TW };
 var S = S_ALL[LANG] || S_EN;
+// Texts that name the store follow the store of this copy (inEdgeStore), not the browser:
+// a copy installed in Edge from the Chrome Web Store links there, so edgeDict leaves them alone.
+var S_STORE = { share: S.shareMsg, ask: Object.assign({}, S.askStore) };
+if (SubtitleKeymap.isEdge) SubtitleKeymap.edgeDict(S, LANG);
 // lang on the page is for fonts: the same ideographs are drawn differently in ja, zh-CN and zh-TW.
 try { document.documentElement.lang = S_ALL[LANG] ? LANG : 'en'; } catch (e) { /* noop */ }
 
@@ -2505,6 +2589,10 @@ function isBrave() {
   try { return !!(navigator.brave && navigator.brave.isBrave); } catch (e) { return false; }
 }
 
+// Stable Edge has no Prompt API: there is no point in advising Chrome there, translation works.
+function isEdge() { return SubtitleKeymap.isEdge; }
+function edgeNoAi() { return isEdge() && typeof LanguageModel === 'undefined'; }
+
 // Chrome's answer -> a short status in the row and the reason in plain words. A machine
 // "unavailable" tells the user nothing: it used to stand in red, while the actual
 // reason hid in the title as a code like "unsupported".
@@ -2518,20 +2606,22 @@ function statusReason(kind, value) {
     return { text: S.download, cls: 'v warn', key: kind === 'model' ? 'modelDownload' : 'packDownload' };
   }
   if (v === 'unsupported') {
-    return { text: S.noBrowser, cls: 'v off', key: isBrave() ? 'brave' : (kind === 'model' ? 'noAi' : 'noTranslator') };
+    return { text: S.noBrowser, cls: 'v off', key: isBrave() ? 'brave' : (kind !== 'model' ? 'noTranslator' : isEdge() ? 'edgeAi' : 'noAi') };
   }
   if (v === 'unavailable') {
     return kind === 'model'
       ? { text: S.noDevice, cls: 'v off', key: 'device' }
       : { text: S.noPair, cls: 'v off', key: 'pair' };
   }
-  return { text: S.failed, cls: 'v bad', key: 'error', detail: v.replace(/^error: /, '') || 'error' };
+  // Chrome's own words go to the console: they explain nothing to the user.
+  console.warn('[subtitle-translator]', kind, v);
+  return { text: S.failed, cls: 'v bad', key: 'error' };
 }
 
 // Details that do not fit in the line under the rows go to the row's tooltip.
 function reasonTitle(r) {
-  var more = S.whyMore[r.key];
-  if (typeof more === 'function') more = more(r.detail);
+  // The model requirements in whyMore are Chrome's, Edge has different ones.
+  var more = isEdge() && r.kind === 'model' ? '' : S.whyMore[r.key];
   return S.why[r.key] + (more ? '. ' + more : '');
 }
 
@@ -2556,6 +2646,8 @@ function hintText(list) {
   var keys = [rs[0].key, rs[1].key];
   if (keys.indexOf('brave') !== -1) return S.why.brave;
   if (keys[0] === 'noTranslator' && keys[1] === 'noAi') return S.why.noBoth;
+  // Edge before 148: the translator itself comes first, it is too early to talk about the AI.
+  if (keys[0] === 'noTranslator' && keys[1] === 'edgeAi') return S.why.noTranslator;
   var parts = [];
   for (var j = 0; j < rs.length; j++) parts.push(S.half[rs[j].kind][rs[j].key]);
   return parts.join('. ');
@@ -2682,7 +2774,19 @@ $('btn-list').textContent = S.list;
    The word count comes from the same local word list when the popup opens; no new counters,
    nothing goes out. The reviewAsk.since countdown is set by the background on install
    or update. One text for everyone: no stars, no "do you like it?", no rewards. */
-var REVIEW_URL = 'https://chromewebstore.google.com/detail/floomboamhlmkalghefpabefhciknllf/reviews';
+var STORE_ID = 'floomboamhlmkalghefpabefhciknllf';
+// A copy from the Edge store has its own id and its own store page. One installed in
+// Edge from the Chrome Web Store keeps the Chrome id - its reviews are where it came from.
+function inEdgeStore() {
+  var id = chrome.runtime.id;
+  return isEdge() && !!id && id !== STORE_ID;
+}
+function storePage() {
+  return inEdgeStore() ? 'https://microsoftedge.microsoft.com/addons/detail/' + chrome.runtime.id
+    : 'https://chromewebstore.google.com/detail/' + STORE_ID;
+}
+function reviewUrl() { return storePage() + (inEdgeStore() ? '' : '/reviews'); }
+function askText() { return S.askText.replace('{store}', S_STORE.ask[inEdgeStore() ? 'edge' : 'chrome']); }
 var REVIEW_DAY = 24 * 3600 * 1000;
 
 // Whether to show the card. ask - reviewAsk from storage: since (ms), later (pressed
@@ -2690,7 +2794,7 @@ var REVIEW_DAY = 24 * 3600 * 1000;
 function reviewAskShow(ask, words, now) {
   if (!ask || !ask.since || ask.never) return false;
   if (now - ask.since < REVIEW_DAY) return false;     // not on the install day
-  return words >= (ask.later ? 30 : 10);
+  return words >= (ask.later ? 30 : 3);
 }
 
 // What to write after the button: "Later" the second time (at 30 words) means never.
@@ -2714,7 +2818,7 @@ function reviewAskClose() {
 
 function reviewAskInit() {
   $('ask-t').textContent = S.askTitle;
-  $('ask-x').textContent = S.askText;
+  $('ask-x').textContent = askText();
   $('ask-rate').textContent = S.askRate;
   $('ask-later').textContent = S.askLater;
   $('ask-never').textContent = S.askNever;
@@ -2726,7 +2830,7 @@ function reviewAskInit() {
     if (!reviewAskShow(ask, words, Date.now())) return;
     $('ask').hidden = false;
     function answer(button) {
-      if (button === 'rate') chrome.tabs.create({ url: REVIEW_URL });
+      if (button === 'rate') chrome.tabs.create({ url: reviewUrl() });
       chrome.storage.local.set({ reviewAsk: reviewAskAfter(ask, button) });
       reviewAskClose();
     }
@@ -2741,12 +2845,11 @@ reviewAskInit();
    The text and the link go to the clipboard, nothing more. No share sheet, no sending:
    the store rule is not to send messages on the user's behalf without their confirmation.
    The write happens inside the click: outside a gesture the clipboard is closed, and we do not ask for a new permission. */
-var SHARE_URL = 'https://chromewebstore.google.com/detail/floomboamhlmkalghefpabefhciknllf?utm_source=share';
 var SHARE_ICON = 'M8 10V2.5M5.25 5.25L8 2.5l2.75 2.75M4.5 7.5H4a1 1 0 0 0-1 1v4.5a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8.5a1 1 0 0 0-1-1h-.5';
 var SHARE_CHECK = 'M3.5 8.5l3 3 6-7';
 var shareTimer = null;
 
-function shareText() { return S.shareMsg + '\n' + SHARE_URL; }
+function shareText() { return (inEdgeStore() ? S.shareMsg : S_STORE.share) + '\n' + storePage() + '?utm_source=share'; }
 
 // Fallback for a browser where navigator.clipboard refused (focus moved,
 // policy): execCommand copies the selection of a temporary field in the same click.
@@ -2803,7 +2906,7 @@ $('l-support').textContent = S.support;
 refreshWords();
 
 chrome.storage.local.get([SETTINGS_KEY], function (items) {
-  var target = (items[SETTINGS_KEY] && items[SETTINGS_KEY].targetLanguage) || 'ru';
+  var target = (items[SETTINGS_KEY] && items[SETTINGS_KEY].targetLanguage) || SubtitleUiLang.defaultTarget();
   bg({ kind: 'sub-status', target: target }).then(function (st) {
     statusHint([badge($('v-translator'), 'translator', st.translator), badge($('v-model'), 'model', st.model)]);
   }, function (err) {
@@ -2966,6 +3069,33 @@ $('btn-site').addEventListener('click', function () {
   setSiteDisabled(currentHost, !disabledSites[currentHost]);
 });
 
+// A player in a closed shadow tree cannot be read. Only the frame that has one answers;
+// nobody answered - nothing to show.
+function askClosedPlayer() {
+  if (currentTabId === null || !chrome.tabs.sendMessage) return;
+  chrome.tabs.sendMessage(currentTabId, { kind: 'closed-player' }, function (r) {
+    void chrome.runtime.lastError;
+    if (!r || !r.closed) return;
+    $('player-hint').textContent = S.closedPlayer + '.';
+    $('player-hint').hidden = false;
+  });
+}
+
+// Chrome does not inject our script into a tab opened before the install (or the update), and hovering
+// there does nothing. The script is always present except on a page still loading and in the extension store: in the store
+// a reload will not help, so say nothing.
+var STORES = /^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore|microsoftedge\.microsoft\.com\/addons)(\/|$)/i;
+
+function askNoScript(tab) {
+  if (!currentWeb || !chrome.tabs.sendMessage || tab.status === 'loading' || STORES.test(tab.url)) return;
+  chrome.tabs.sendMessage(tab.id, { kind: 'here' }, { frameId: 0 }, function () {
+    var err = chrome.runtime.lastError;
+    if (!err || !/Receiving end does not exist/i.test(err.message || '')) return;   // the script is there, it just had nothing to say
+    $('player-hint').textContent = S.noScript + '.';
+    $('player-hint').hidden = false;
+  });
+}
+
 // activeTab gives the tab URL only after the user opened the popup themselves.
 try {
   chrome.tabs.query({ active: true, currentWindow: true }, function (tabs) {
@@ -2973,6 +3103,8 @@ try {
     currentTabId = tab ? tab.id : null;
     currentHost = tab ? hostKey(tab.url || '') : '';
     currentWeb = !!tab && /^https?:\/\//i.test(tab.url || '');
+    askClosedPlayer();
+    if (tab) askNoScript(tab);
     chrome.storage.local.get([SITES_KEY, SITESET_KEY], function (items) {
       disabledSites = items[SITES_KEY] || {};
       siteLangMap = items[SITESET_KEY] || {};
@@ -2986,6 +3118,9 @@ try {
 /* ---------------- DeepL ---------------- */
 
 var DEEPL_KEY = 'subtitle-translator:deeplKey';
+// The key was changed and DeepL has not confirmed it yet. Kept in storage, not in a variable: the popup may
+// be closed before the answer, or there is no network - then the next opening confirms it.
+var DEEPL_FRESH = 'subtitle-translator:deeplFresh';
 
 // The first render is not highlighted: when the popup opens nobody is waiting for this line
 // yet, and the counters above fill in just as silently.
@@ -3007,11 +3142,17 @@ function deeplStatus(text, cls) {
 }
 
 function refreshDeepl() {
-  chrome.storage.local.get([DEEPL_KEY], function (items) {
+  chrome.storage.local.get([DEEPL_KEY, DEEPL_FRESH], function (items) {
     var key = String(items[DEEPL_KEY] || '').trim();
     $('deepl-key').value = key;
-    if (!key) { deeplStatus(S.deeplNone); return; }
+    if (!key) { deeplStatus(edgeNoAi() ? S.deeplNoneEdge : S.deeplNone); return; }
     bg({ kind: 'sub-deepl-usage' }).then(function (usage) {
+      // The new key works: phrases translated before it are no longer shown.
+      if (items[DEEPL_FRESH]) {
+        var patch = { 'subtitle-translator:phraseCache': {} };
+        patch[DEEPL_FRESH] = false;
+        chrome.storage.local.set(patch);
+      }
       deeplStatus(S.deeplOk(usage.character_count || 0, usage.character_limit || 0), 'ok');
     }, function (err) {
       // "DeepL HTTP 403" explains nothing - turn the code into a reason.
@@ -3052,9 +3193,12 @@ $('btn-deepl').addEventListener('click', function () {
   var key = $('deepl-key').value.trim();
   var patch = {};
   patch[DEEPL_KEY] = key;
-  chrome.storage.local.set(patch, function () {
-    if (!key) { deeplStatus(S.deeplCleared); return; }
-    refreshDeepl();
+  chrome.storage.local.get([DEEPL_KEY], function (items) {
+    if (key && key !== String(items[DEEPL_KEY] || '').trim()) patch[DEEPL_FRESH] = true;
+    chrome.storage.local.set(patch, function () {
+      if (!key) { deeplStatus(S.deeplCleared); return; }
+      refreshDeepl();
+    });
   });
 });
 
@@ -3120,6 +3264,8 @@ function renderKeys() {
   KM.ACTIONS.forEach(function (a) {
     // 1.21: keys of the typing scope are assigned only in the "Typing translation" section.
     if (a.scope === 'typing') return;
+    // In Edge without the Prompt API the explanation key does nothing.
+    if (a.id === 'explain' && edgeNoAi()) return;
     var row = document.createElement('div');
     row.className = 'row';
     var name = document.createElement('span');
@@ -3146,7 +3292,7 @@ function renderKeys() {
     box.appendChild(row);
   });
   var explain = KM.label(keyMap.explain);
-  $('l-model').textContent = S.model + (explain ? ' (' + explain + ')' : '');
+  $('l-model').textContent = S.model + (explain && !edgeNoAi() ? ' (' + explain + ')' : '');
   if ($('n-web') && !$('n-web').hidden) $('n-web').textContent = S.webNote(KM.label(keyMap.pageSave));
   renderTypingKeys();
 }
@@ -3178,7 +3324,8 @@ function loadKeys() {
     chrome.storage.sync.get([KM.STORAGE_KEY], function (items) {
       keyMap = KM.resolve(items && items[KM.STORAGE_KEY]);
       renderKeys();
-      var clash = KM.conflicts(keyMap);
+      // In Edge without the AI there is no explain row, so the user has nothing to conflict with.
+      var clash = KM.conflicts(keyMap).filter(function (pair) { return !edgeNoAi() || pair.indexOf('explain') === -1; });
       if (clash.length) {
         keyNote(S.keysStored + clash.map(function (pair) {
           return KM.label(keyMap[pair[0]]) + ' - ' + S.act[pair[0]] + ' / ' + S.act[pair[1]];
@@ -3206,11 +3353,13 @@ document.addEventListener('keydown', function (e) {
   }
   var combo = KM.fromEvent(e);
   if (!combo) return;            // while only a modifier is pressed - wait for the key
-  var clash = KM.conflict(keyMap, id, combo);
+  // In Edge without the AI the explain key is no conflict: this action has no row in the list.
+  var clash = KM.conflict(edgeNoAi() ? Object.assign({}, keyMap, { explain: '' }) : keyMap, id, combo);
   if (clash) {
     scopedNote(id, S.keysConflict(KM.label(combo), S.act[clash]), true);
     return;                      // recording continues: another key can be pressed
   }
+  if (KM.conflict(keyMap, id, combo)) keyMap.explain = '';   // only this one could be left - it gives up the key
   keyMap[id] = combo;
   recording = null;
   saveKeys(function () { scopedNote(id, S.keysSaved(S.act[id], KM.label(combo))); renderKeys(); });

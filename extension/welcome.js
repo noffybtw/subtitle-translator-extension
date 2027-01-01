@@ -26,12 +26,13 @@ var S_RU = {
   },
   s3tail: '<p>Любую клавишу можно сменить: окошко расширения → «Горячие клавиши».</p><p>⚙ на видео - язык субтитров и язык перевода, размер, отступ, подложка, угол кнопок, перевод фразы в тултипе, пауза при наведении, перевод у сохранённых слов, отметка редких слов, список слов с экспортом в CSV.</p>',
   s4h: '4. Совет: ключ DeepL',
-  s4: '<p>Бесплатный ключ DeepL API (500 тыс. символов/мес) делает перевод фраз идиомным - «dirty pool» перестаёт быть про бассейн. Взять: deepl.com → API → Free. Вставить: окошко расширения → DeepL API key.</p><p>DeepL не обслуживает часть стран и отвечает ошибкой 451. Ключ при этом сохраняется, но работать начнёт только через VPN; без него фразы переводит Chrome.</p>',
+  s4: '<p>Бесплатный ключ DeepL API (1 млн символов разово) делает перевод фраз идиомным - «dirty pool» перестаёт быть про бассейн. Взять: deepl.com → API → Developer. Вставить: окошко расширения → DeepL API key.</p><p>DeepL не обслуживает часть стран и отвечает ошибкой 451. Ключ при этом сохраняется, но работать начнёт только через VPN; без него фразы переводит Chrome.</p>',
   foot: 'Перевод слов работает на устройстве (Chrome 138+). Кнопка «Скачать перевод» на этой странице скачивает пакет {pair}. Для видео на другом языке нужен свой пакет: открой ⚙ на видео, и загрузка начнётся сама.',
   // 1.20: "Five quick steps". The key of step 4 is filled in by paintSteps() from keymap.js.
   steps: 'Пять быстрых шагов:',
   st1h: 'Открой видео с субтитрами',
   st1: 'Зайди на YouTube, выбери ролик и включи субтитры в самом плеере.',
+  st1tabs: 'Вкладки, открытые до установки, перезагрузи: в них расширение ещё не работает.',
   st2h: 'Наведи на слово',
   st2: 'Перевод появится прямо над ним, вместе с фразой целиком.',
   st3h: 'Кликни, чтобы сохранить',
@@ -45,16 +46,27 @@ var S_RU = {
   dlS: 'Скачай пакет {pair}, и наведение на слово заработает сразу. Для видео на другом языке нужен свой пакет: он скачается, когда откроешь ⚙ на видео.',
   dlGo: 'Скачать перевод',
   dlBusy: 'Скачивается…',
+  dlWait: 'Chrome качает языковой пакет - это может занять несколько минут.',
+  dlStall: 'Chrome пока не отвечает. Можно подождать, перезапустить или обновить браузер - или выбрать другой язык в «{to}».',
+  dlSlow: 'Загрузка может идти медленно. Подожди ещё или проверь интернет.',
   dlDoneT: 'Перевод скачан',
   dlDoneS: 'Наведи на слово в строке ниже.',
+  dlTry: 'Попробовать на видео',
+  dlTryS: 'На YouTube включи субтитры: кнопка CC в плеере.',
   dlRetry: 'Ещё раз',
-  dlFail: 'Не удалось скачать. Проверь интернет и попробуй ещё раз.',
+  dlFail: 'Перевод {pair} не запустился. Проверь интернет, перезапусти или обнови браузер - или выбери другой язык в «{to}».',
   dlNoApi: 'Нужен Chrome 138 или новее на компьютере: в этом браузере перевод на устройстве недоступен.',
-  dlNoPair: 'Chrome не умеет переводить эту пару языков на этом устройстве.',
-  dlDenied: 'Chrome не разрешил загрузку. Попробуй ещё раз.',
+  dlNoPair: 'Chrome не умеет переводить эту пару языков на этом устройстве. Выбери другой язык в «{to}».',
+  dlDenied: 'Chrome не разрешил загрузку. Нажми кнопку ещё раз или перезапусти браузер.',
   dlNoSpace: 'Не хватает места на диске. Освободи место и попробуй ещё раз.',
   dlHint: 'Скачай перевод и наведи на слово.',
-  dlTipFail: 'Не удалось перевести.',
+  dlTipFail: 'Не удалось перевести - обнови страницу.',
+  toL: 'Переводить на',
+  toNote: 'На этот язык переводятся слова в субтитрах. Сменить его можно и потом: ⚙ на видео.',
+  toEn: 'Английские субтитры на английский не переводятся: для них выбери здесь другой язык.',
+  toPick: 'Выбери язык',
+  toMiss: 'Твоего языка ({lang}) в списке пока нет - выбери другой, который понимаешь.',
+  toErr: 'Не удалось сохранить выбор. Попробуй ещё раз.',
   more: 'Ещё',
   support: '♥ Расширение бесплатное. Понравилось - поддержи разработку на Boosty'
 };
@@ -79,11 +91,12 @@ var S_EN = {
   },
   s3tail: '<p>Every key can be changed: extension popup → “Keyboard shortcuts”.</p><p>⚙ on the video - subtitle language and target language, size, offset, backdrop, buttons corner, phrase translation in the tooltip, pause on hover, translation next to saved words, rare-word marks, and the word list with CSV export.</p>',
   s4h: '4. Tip: DeepL key',
-  s4: '<p>A free DeepL API key (500k chars/month) makes phrase translation idiom-aware. Get it: deepl.com → API → Free. Paste it: extension popup → DeepL API key.</p><p>DeepL does not serve some countries and answers with error 451. The key is still saved, but it will only work through a VPN; without one Chrome translates phrases.</p>',
+  s4: '<p>A free DeepL API key (1M characters in total) makes phrase translation idiom-aware. Get it: deepl.com → API → Developer. Paste it: extension popup → DeepL API key.</p><p>DeepL does not serve some countries and answers with error 451. The key is still saved, but it will only work through a VPN; without one Chrome translates phrases.</p>',
   foot: 'Word translation runs on your device (Chrome 138+). The “Download translation” button on this page downloads the {pair} pack. A video in another language needs its own pack: open ⚙ on the video and the download starts by itself.',
   steps: 'Five quick steps:',
   st1h: 'Open a video with subtitles',
   st1: 'Go to YouTube, pick a video and turn subtitles on in the player.',
+  st1tabs: 'Reload tabs that were open before the install: the extension is not running in them yet.',
   st2h: 'Hover a word',
   st2: 'The translation shows up right over it, together with the whole phrase.',
   st3h: 'Click to save',
@@ -97,16 +110,27 @@ var S_EN = {
   dlS: 'Download the {pair} pack, and hovering a word works right away. A video in another language needs its own pack: it downloads when you open ⚙ on the video.',
   dlGo: 'Download translation',
   dlBusy: 'Downloading…',
+  dlWait: 'Chrome is downloading a language pack - it can take a few minutes.',
+  dlStall: 'Chrome has not answered yet. You can wait, restart or update the browser - or pick another language in "{to}".',
+  dlSlow: 'The download may be slow. Wait a bit more or check your internet connection.',
   dlDoneT: 'Translation downloaded',
   dlDoneS: 'Hover a word in the line below.',
+  dlTry: 'Try it on a video',
+  dlTryS: 'On YouTube, turn on subtitles: the CC button in the player.',
   dlRetry: 'Try again',
-  dlFail: 'Could not download. Check your internet and try again.',
+  dlFail: 'Translation {pair} did not start. Check your internet, restart or update the browser - or pick another language in "{to}".',
   dlNoApi: 'This needs Chrome 138 or newer on a computer: on-device translation is not available in this browser.',
-  dlNoPair: 'Chrome cannot translate this language pair on this device.',
-  dlDenied: 'Chrome did not allow the download. Try again.',
+  dlNoPair: 'Chrome cannot translate this language pair on this device. Pick another language in "{to}".',
+  dlDenied: 'Chrome did not allow the download. Press the button again or restart the browser.',
   dlNoSpace: 'Not enough disk space. Free some space and try again.',
   dlHint: 'Download the translation, then hover a word.',
-  dlTipFail: 'Could not translate.',
+  dlTipFail: 'Could not translate - reload the page.',
+  toL: 'Translate into',
+  toNote: 'Words in subtitles are translated into this language. You can change it later: ⚙ on the video.',
+  toEn: 'English subtitles are not translated into English: to translate them, choose another language here.',
+  toPick: 'Choose a language',
+  toMiss: 'Your language ({lang}) is not in the list yet - choose another one you understand.',
+  toErr: 'Could not save your choice. Try again.',
   more: 'More',
   support: '♥ The extension is free. If it helps you - support it on Boosty'
 };
@@ -131,11 +155,12 @@ var S_UK = {
   },
   s3tail: '<p>Будь-яку клавішу можна змінити: віконце розширення → «Гарячі клавіші».</p><p>⚙ на відео - мова субтитрів і мова перекладу, розмір, відступ, підкладка, кут кнопок, переклад фрази в підказці, пауза під час наведення, переклад біля збережених слів, позначка рідкісних слів, список слів з експортом у CSV.</p>',
   s4h: '4. Порада: ключ DeepL',
-  s4: '<p>Безкоштовний ключ DeepL API (500 тис. символів/міс) робить переклад фраз ідіоматичним - «dirty pool» перестає бути про басейн. Узяти: deepl.com → API → Free. Вставити: віконце розширення → DeepL API key.</p><p>DeepL не обслуговує частину країн і відповідає помилкою 451. Ключ при цьому зберігається, але працюватиме лише через VPN; без нього фрази перекладає Chrome.</p>',
+  s4: '<p>Безкоштовний ключ DeepL API (1 млн символів разово) робить переклад фраз ідіоматичним - «dirty pool» перестає бути про басейн. Узяти: deepl.com → API → Developer. Вставити: віконце розширення → DeepL API key.</p><p>DeepL не обслуговує частину країн і відповідає помилкою 451. Ключ при цьому зберігається, але працюватиме лише через VPN; без нього фрази перекладає Chrome.</p>',
   foot: 'Переклад слів працює на пристрої (Chrome 138+). Кнопка «Завантажити переклад» на цій сторінці завантажує пакет {pair}. Для відео іншою мовою потрібен свій пакет: відкрий ⚙ на відео, і завантаження почнеться саме.',
   steps: 'П’ять швидких кроків:',
   st1h: 'Відкрий відео із субтитрами',
   st1: 'Зайди на YouTube, обери ролик і ввімкни субтитри в самому плеєрі.',
+  st1tabs: 'Вкладки, відкриті до встановлення, перезавантаж: у них розширення ще не працює.',
   st2h: 'Наведи на слово',
   st2: 'Переклад з’явиться просто над ним, разом із фразою.',
   st3h: 'Клікни, щоб зберегти',
@@ -149,16 +174,27 @@ var S_UK = {
   dlS: 'Завантаж пакет {pair}, і наведення на слово запрацює одразу. Для відео іншою мовою потрібен свій пакет: він завантажиться, коли відкриєш ⚙ на відео.',
   dlGo: 'Завантажити переклад',
   dlBusy: 'Завантажується…',
+  dlWait: 'Chrome завантажує мовний пакет - це може зайняти кілька хвилин.',
+  dlStall: 'Chrome поки не відповідає. Можна зачекати, перезапустити або оновити браузер - або вибрати іншу мову в «{to}».',
+  dlSlow: 'Завантаження може йти повільно. Зачекай ще або перевір інтернет.',
   dlDoneT: 'Переклад завантажено',
   dlDoneS: 'Наведи на слово в рядку нижче.',
+  dlTry: 'Спробувати на відео',
+  dlTryS: 'На YouTube ввімкни субтитри: кнопка CC у плеєрі.',
   dlRetry: 'Ще раз',
-  dlFail: 'Не вдалося завантажити. Перевір інтернет і спробуй ще раз.',
+  dlFail: 'Переклад {pair} не запустився. Перевір інтернет, перезапусти або онови браузер - або вибери іншу мову в «{to}».',
   dlNoApi: 'Потрібен Chrome 138 або новіший на комп’ютері: у цьому браузері переклад на пристрої недоступний.',
-  dlNoPair: 'Chrome не вміє перекладати цю пару мов на цьому пристрої.',
-  dlDenied: 'Chrome не дозволив завантаження. Спробуй ще раз.',
+  dlNoPair: 'Chrome не вміє перекладати цю пару мов на цьому пристрої. Вибери іншу мову в «{to}».',
+  dlDenied: 'Chrome не дозволив завантаження. Натисни кнопку ще раз або перезапусти браузер.',
   dlNoSpace: 'Не вистачає місця на диску. Звільни місце й спробуй ще раз.',
   dlHint: 'Завантаж переклад і наведи на слово.',
-  dlTipFail: 'Не вдалося перекласти.',
+  dlTipFail: 'Не вдалося перекласти - онови сторінку.',
+  toL: 'Перекладати на',
+  toNote: 'Цією мовою перекладаються слова в субтитрах. Змінити її можна й потім: ⚙ на відео.',
+  toEn: 'Англійські субтитри англійською не перекладаються: для них вибери тут іншу мову.',
+  toPick: 'Вибери мову',
+  toMiss: 'Твоєї мови ({lang}) у списку поки немає - вибери іншу, яку розумієш.',
+  toErr: 'Не вдалося зберегти вибір. Спробуй ще раз.',
   more: 'Ще',
   support: '♥ Розширення безкоштовне. Сподобалося - підтримай розробку на Boosty'
 };
@@ -183,11 +219,12 @@ var S_ES = {
   },
   s3tail: '<p>Puedes cambiar cualquier tecla: ventana de la extensión → «Atajos de teclado».</p><p>⚙ en el vídeo - idioma de los subtítulos e idioma de destino, tamaño, margen, fondo, esquina de los botones, traducción de la frase en el tooltip, pausa al pasar el ratón, traducción junto a las palabras guardadas, marcas de palabras infrecuentes y la lista de palabras con exportación a CSV.</p>',
   s4h: '4. Consejo: clave de DeepL',
-  s4: '<p>Una clave gratuita de DeepL API (500 000 caracteres/mes) hace que la traducción de frases entienda los modismos. Consíguela en deepl.com → API → Free. Pégala en la ventana de la extensión → «Clave API de DeepL».</p><p>DeepL no da servicio en algunos países y responde con el error 451. La clave se guarda igualmente, pero solo funcionará a través de una VPN; sin ella, Chrome traduce las frases.</p>',
+  s4: '<p>Una clave gratuita de DeepL API (1 millón de caracteres en total) hace que la traducción de frases entienda los modismos. Consíguela en deepl.com → API → Developer. Pégala en la ventana de la extensión → «Clave API de DeepL».</p><p>DeepL no da servicio en algunos países y responde con el error 451. La clave se guarda igualmente, pero solo funcionará a través de una VPN; sin ella, Chrome traduce las frases.</p>',
   foot: 'La traducción de palabras funciona en tu dispositivo (Chrome 138+). El botón «Descargar traducción» de esta página descarga el paquete {pair}. Un vídeo en otro idioma necesita su propio paquete: abre ⚙ en el vídeo y se descargará solo.',
   steps: 'Cinco pasos rápidos:',
   st1h: 'Abre un vídeo con subtítulos',
   st1: 'Entra en YouTube, elige un vídeo y activa los subtítulos en el propio reproductor.',
+  st1tabs: 'Recarga las pestañas abiertas antes de la instalación: en ellas la extensión aún no funciona.',
   st2h: 'Pasa el cursor por una palabra',
   st2: 'La traducción aparece justo encima, junto con la frase entera.',
   st3h: 'Haz clic para guardar',
@@ -201,16 +238,27 @@ var S_ES = {
   dlS: 'Descarga el paquete {pair} y, al pasar el cursor por una palabra, la traducción aparece al instante. Un vídeo en otro idioma necesita su propio paquete: se descarga al abrir ⚙ en el vídeo.',
   dlGo: 'Descargar traducción',
   dlBusy: 'Descargando…',
+  dlWait: 'Chrome está descargando un paquete de idioma: puede tardar unos minutos.',
+  dlStall: 'Chrome aún no responde. Puedes esperar, reiniciar o actualizar el navegador, o elegir otro idioma en «{to}».',
+  dlSlow: 'La descarga puede ser lenta. Espera un poco más o revisa tu conexión a internet.',
   dlDoneT: 'Traducción descargada',
   dlDoneS: 'Pasa el cursor por una palabra de la línea de abajo.',
+  dlTry: 'Probar en un vídeo',
+  dlTryS: 'En YouTube, activa los subtítulos: el botón CC del reproductor.',
   dlRetry: 'Reintentar',
-  dlFail: 'No se pudo descargar. Comprueba tu conexión e inténtalo de nuevo.',
+  dlFail: 'La traducción {pair} no se ha iniciado. Comprueba tu conexión, reinicia o actualiza el navegador, o elige otro idioma en «{to}».',
   dlNoApi: 'Hace falta Chrome 138 o más reciente en un ordenador: este navegador no ofrece traducción en el dispositivo.',
-  dlNoPair: 'Chrome no puede traducir este par de idiomas en este dispositivo.',
-  dlDenied: 'Chrome no permitió la descarga. Inténtalo de nuevo.',
+  dlNoPair: 'Chrome no puede traducir este par de idiomas en este dispositivo. Elige otro idioma en «{to}».',
+  dlDenied: 'Chrome no permitió la descarga. Pulsa el botón otra vez o reinicia el navegador.',
   dlNoSpace: 'No hay espacio suficiente en el disco. Libera espacio e inténtalo de nuevo.',
   dlHint: 'Descarga la traducción y pasa el cursor por una palabra.',
-  dlTipFail: 'No se pudo traducir.',
+  dlTipFail: 'No se pudo traducir - recarga la página.',
+  toL: 'Traducir a',
+  toNote: 'Las palabras de los subtítulos se traducen a este idioma. Puedes cambiarlo después: ⚙ en el vídeo.',
+  toEn: 'Los subtítulos en inglés no se traducen al inglés: para traducirlos, elige aquí otro idioma.',
+  toPick: 'Elige un idioma',
+  toMiss: 'Tu idioma ({lang}) aún no está en la lista: elige otro que entiendas.',
+  toErr: 'No se pudo guardar la elección. Inténtalo de nuevo.',
   more: 'Más',
   support: '♥ La extensión es gratuita. Si te resulta útil, apóyala en Boosty'
 };
@@ -235,11 +283,12 @@ var S_DE = {
   },
   s3tail: '<p>Jede Taste lässt sich ändern: Fenster der Erweiterung → „Tastenkürzel“.</p><p>⚙ im Video - Untertitelsprache und Zielsprache, Größe, Abstand, Hintergrund, Ecke der Buttons, Satzübersetzung im Tooltip, Pause beim Hovern, Übersetzung neben gespeicherten Wörtern, Markierung seltener Wörter und die Wortliste mit CSV-Export.</p>',
   s4h: '4. Tipp: DeepL-Schlüssel',
-  s4: '<p>Mit einem kostenlosen DeepL-API-Schlüssel (500.000 Zeichen/Monat) versteht die Phrasenübersetzung Redewendungen. So bekommst du ihn: deepl.com → API → Free. Einfügen: Fenster der Erweiterung → „DeepL-API-Schlüssel“.</p><p>DeepL bedient manche Länder nicht und antwortet mit Fehler 451. Der Schlüssel wird trotzdem gespeichert, funktioniert dann aber nur über ein VPN; ohne VPN übersetzt Chrome die Phrasen.</p>',
+  s4: '<p>Mit einem kostenlosen DeepL-API-Schlüssel (insgesamt 1 Mio. Zeichen) versteht die Phrasenübersetzung Redewendungen. So bekommst du ihn: deepl.com → API → Developer. Einfügen: Fenster der Erweiterung → „DeepL-API-Schlüssel“.</p><p>DeepL bedient manche Länder nicht und antwortet mit Fehler 451. Der Schlüssel wird trotzdem gespeichert, funktioniert dann aber nur über ein VPN; ohne VPN übersetzt Chrome die Phrasen.</p>',
   foot: 'Die Wortübersetzung läuft auf deinem Gerät (Chrome 138+). Der Button „Übersetzung herunterladen“ auf dieser Seite lädt das Paket {pair}. Ein Video in einer anderen Sprache braucht ein eigenes Paket: Öffne ⚙ im Video, dann lädt es von selbst.',
   steps: 'Fünf schnelle Schritte:',
   st1h: 'Video mit Untertiteln öffnen',
   st1: 'Geh auf YouTube, wähle ein Video und schalte die Untertitel im Player ein.',
+  st1tabs: 'Lade Tabs neu, die schon vor der Installation offen waren: Dort läuft die Erweiterung noch nicht.',
   st2h: 'Maus auf ein Wort',
   st2: 'Die Übersetzung erscheint direkt darüber, zusammen mit der ganzen Phrase.',
   st3h: 'Klicken zum Speichern',
@@ -253,16 +302,27 @@ var S_DE = {
   dlS: 'Lade das Paket {pair} herunter, dann klappt das Hovern über ein Wort sofort. Ein Video in einer anderen Sprache braucht ein eigenes Paket: Es lädt, wenn du ⚙ im Video öffnest.',
   dlGo: 'Übersetzung herunterladen',
   dlBusy: 'Wird heruntergeladen…',
+  dlWait: 'Chrome lädt ein Sprachpaket herunter - das kann ein paar Minuten dauern.',
+  dlStall: 'Chrome antwortet noch nicht. Du kannst warten, den Browser neu starten oder aktualisieren - oder unter „{to}“ eine andere Sprache wählen.',
+  dlSlow: 'Der Download kann langsam sein. Warte noch etwas oder prüfe deine Internetverbindung.',
   dlDoneT: 'Übersetzung heruntergeladen',
   dlDoneS: 'Fahre in der Zeile unten über ein Wort.',
+  dlTry: 'An einem Video ausprobieren',
+  dlTryS: 'Schalte auf YouTube die Untertitel ein: Taste CC im Player.',
   dlRetry: 'Noch einmal',
-  dlFail: 'Download fehlgeschlagen. Prüfe deine Internetverbindung und versuche es erneut.',
+  dlFail: 'Die Übersetzung {pair} ist nicht gestartet. Prüfe das Internet, starte den Browser neu oder aktualisiere ihn - oder wähle unter „{to}“ eine andere Sprache.',
   dlNoApi: 'Dafür brauchst du Chrome 138 oder neuer auf einem Computer: In diesem Browser gibt es keine Übersetzung auf dem Gerät.',
-  dlNoPair: 'Chrome kann dieses Sprachpaar auf diesem Gerät nicht übersetzen.',
-  dlDenied: 'Chrome hat den Download nicht erlaubt. Versuche es erneut.',
+  dlNoPair: 'Chrome kann dieses Sprachpaar auf diesem Gerät nicht übersetzen. Wähle unter „{to}“ eine andere Sprache.',
+  dlDenied: 'Chrome hat den Download nicht erlaubt. Drücke die Taste noch einmal oder starte den Browser neu.',
   dlNoSpace: 'Nicht genug Speicherplatz. Gib Platz frei und versuche es erneut.',
   dlHint: 'Lade die Übersetzung herunter und fahre über ein Wort.',
-  dlTipFail: 'Übersetzung fehlgeschlagen.',
+  dlTipFail: 'Übersetzung fehlgeschlagen - lade die Seite neu.',
+  toL: 'Übersetzen in',
+  toNote: 'In diese Sprache werden die Wörter in den Untertiteln übersetzt. Du kannst sie später ändern: ⚙ auf dem Video.',
+  toEn: 'Englische Untertitel werden nicht ins Englische übersetzt: Wähle dafür hier eine andere Sprache.',
+  toPick: 'Wähle eine Sprache',
+  toMiss: 'Deine Sprache ({lang}) ist noch nicht in der Liste - wähle eine andere, die du verstehst.',
+  toErr: 'Die Auswahl konnte nicht gespeichert werden. Versuch es noch einmal.',
   more: 'Mehr',
   support: '♥ Die Erweiterung ist kostenlos. Wenn sie dir hilft, unterstütze sie auf Boosty'
 };
@@ -287,11 +347,12 @@ var S_PT = {
   },
   s3tail: '<p>Qualquer tecla pode ser trocada: janela da extensão → “Atalhos de teclado”.</p><p>⚙ no vídeo - idioma das legendas e idioma de destino, tamanho, margem, fundo, canto dos botões, tradução da frase no balão, pausa ao passar o mouse, tradução ao lado das palavras salvas, marcação de palavras raras e a lista de palavras com exportação para CSV.</p>',
   s4h: '4. Dica: chave do DeepL',
-  s4: '<p>Uma chave gratuita da API DeepL (500 mil caracteres/mês) faz a tradução de expressões entender o sentido idiomático. Onde conseguir: deepl.com → API → Free. Onde colar: janela da extensão → “Chave da API DeepL”.</p><p>O DeepL não atende alguns países e responde com o erro 451. A chave é salva mesmo assim, mas só vai funcionar por VPN; sem ela, o Chrome traduz as expressões.</p>',
+  s4: '<p>Uma chave gratuita da API DeepL (1 milhão de caracteres no total) faz a tradução de expressões entender o sentido idiomático. Onde conseguir: deepl.com → API → Developer. Onde colar: janela da extensão → “Chave da API DeepL”.</p><p>O DeepL não atende alguns países e responde com o erro 451. A chave é salva mesmo assim, mas só vai funcionar por VPN; sem ela, o Chrome traduz as expressões.</p>',
   foot: 'A tradução de palavras roda no seu aparelho (Chrome 138+). O botão “Baixar tradução” desta página baixa o pacote {pair}. Um vídeo em outro idioma precisa do próprio pacote: abra ⚙ no vídeo e o download começa sozinho.',
   steps: 'Cinco passos rápidos:',
   st1h: 'Abra um vídeo com legendas',
   st1: 'Entre no YouTube, escolha um vídeo e ative as legendas no próprio player.',
+  st1tabs: 'Recarregue as abas abertas antes da instalação: nelas a extensão ainda não funciona.',
   st2h: 'Passe o mouse sobre uma palavra',
   st2: 'A tradução aparece logo acima, junto com a frase inteira.',
   st3h: 'Clique para salvar',
@@ -305,16 +366,27 @@ var S_PT = {
   dlS: 'Baixe o pacote {pair} e, ao passar o mouse sobre uma palavra, a tradução aparece na hora. Um vídeo em outro idioma precisa do próprio pacote: ele é baixado quando você abre ⚙ no vídeo.',
   dlGo: 'Baixar tradução',
   dlBusy: 'Baixando…',
+  dlWait: 'O Chrome está baixando um pacote de idioma - pode levar alguns minutos.',
+  dlStall: 'O Chrome ainda não respondeu. Você pode esperar, reiniciar ou atualizar o navegador - ou escolher outro idioma em “{to}”.',
+  dlSlow: 'O download pode ser lento. Espere mais um pouco ou verifique sua internet.',
   dlDoneT: 'Tradução baixada',
   dlDoneS: 'Passe o mouse sobre uma palavra da linha abaixo.',
+  dlTry: 'Testar em um vídeo',
+  dlTryS: 'No YouTube, ative as legendas: botão CC no player.',
   dlRetry: 'Tentar de novo',
-  dlFail: 'Não foi possível baixar. Verifique a internet e tente de novo.',
+  dlFail: 'A tradução {pair} não iniciou. Verifique a internet, reinicie ou atualize o navegador - ou escolha outro idioma em “{to}”.',
   dlNoApi: 'É preciso o Chrome 138 ou mais recente em um computador: este navegador não oferece tradução no dispositivo.',
-  dlNoPair: 'O Chrome não consegue traduzir este par de idiomas neste dispositivo.',
-  dlDenied: 'O Chrome não permitiu o download. Tente de novo.',
+  dlNoPair: 'O Chrome não consegue traduzir este par de idiomas neste dispositivo. Escolha outro idioma em “{to}”.',
+  dlDenied: 'O Chrome não permitiu o download. Clique no botão de novo ou reinicie o navegador.',
   dlNoSpace: 'Não há espaço suficiente no disco. Libere espaço e tente de novo.',
   dlHint: 'Baixe a tradução e passe o mouse sobre uma palavra.',
-  dlTipFail: 'Não foi possível traduzir.',
+  dlTipFail: 'Não foi possível traduzir - recarregue a página.',
+  toL: 'Traduzir para',
+  toNote: 'As palavras das legendas são traduzidas para este idioma. Você pode mudar depois: ⚙ no vídeo.',
+  toEn: 'Legendas em inglês não são traduzidas para o inglês: para traduzi-las, escolha outro idioma aqui.',
+  toPick: 'Escolha um idioma',
+  toMiss: 'Seu idioma ({lang}) ainda não está na lista - escolha outro que você entenda.',
+  toErr: 'Não foi possível salvar a escolha. Tente de novo.',
   more: 'Mais',
   support: '♥ A extensão é gratuita. Se ela ajuda você, apoie o projeto no Boosty'
 };
@@ -339,11 +411,12 @@ var S_PL = {
   },
   s3tail: '<p>Każdy klawisz możesz zmienić: okienko rozszerzenia → „Skróty klawiszowe”.</p><p>⚙ na filmie - język napisów i język tłumaczenia, rozmiar, odstęp, tło, róg przycisków, tłumaczenie zdania w dymku, pauza po najechaniu, tłumaczenie obok zapisanych słów, oznaczanie rzadkich słów i lista słów z eksportem do CSV.</p>',
   s4h: '4. Wskazówka: klucz DeepL',
-  s4: '<p>Darmowy klucz DeepL API (500 tys. znaków/mies.) sprawia, że tłumaczenie fraz rozumie idiomy. Skąd go wziąć: deepl.com → API → Free. Gdzie wkleić: okienko rozszerzenia → „Klucz API DeepL”.</p><p>DeepL nie obsługuje części krajów i odpowiada błędem 451. Klucz i tak zostaje zapisany, ale zadziała tylko przez VPN; bez niego frazy tłumaczy Chrome.</p>',
+  s4: '<p>Darmowy klucz DeepL API (łącznie 1 mln znaków) sprawia, że tłumaczenie fraz rozumie idiomy. Skąd go wziąć: deepl.com → API → Developer. Gdzie wkleić: okienko rozszerzenia → „Klucz API DeepL”.</p><p>DeepL nie obsługuje części krajów i odpowiada błędem 451. Klucz i tak zostaje zapisany, ale zadziała tylko przez VPN; bez niego frazy tłumaczy Chrome.</p>',
   foot: 'Tłumaczenie słów działa na twoim urządzeniu (Chrome 138+). Przycisk „Pobierz tłumaczenie” na tej stronie pobiera pakiet {pair}. Film w innym języku potrzebuje własnego pakietu: otwórz ⚙ na filmie, a pobierze się sam.',
   steps: 'Pięć szybkich kroków:',
   st1h: 'Otwórz film z napisami',
   st1: 'Wejdź na YouTube, wybierz film i włącz napisy w samym odtwarzaczu.',
+  st1tabs: 'Odśwież karty otwarte przed instalacją: rozszerzenie jeszcze w nich nie działa.',
   st2h: 'Najedź na słowo',
   st2: 'Tłumaczenie pojawi się tuż nad nim, razem z całą frazą.',
   st3h: 'Kliknij, aby zapisać',
@@ -357,16 +430,27 @@ var S_PL = {
   dlS: 'Pobierz pakiet {pair}, a najechanie na słowo zadziała od razu. Film w innym języku potrzebuje własnego pakietu: pobierze się, gdy otworzysz ⚙ na filmie.',
   dlGo: 'Pobierz tłumaczenie',
   dlBusy: 'Pobieranie…',
+  dlWait: 'Chrome pobiera pakiet językowy - może to potrwać kilka minut.',
+  dlStall: 'Chrome jeszcze nie odpowiada. Możesz poczekać, uruchomić ponownie lub zaktualizować przeglądarkę - albo wybrać inny język w „{to}”.',
+  dlSlow: 'Pobieranie może trwać długo. Poczekaj jeszcze lub sprawdź połączenie z internetem.',
   dlDoneT: 'Tłumaczenie pobrane',
   dlDoneS: 'Najedź na słowo w wierszu poniżej.',
+  dlTry: 'Wypróbuj na filmie',
+  dlTryS: 'Na YouTube włącz napisy: przycisk CC w odtwarzaczu.',
   dlRetry: 'Spróbuj ponownie',
-  dlFail: 'Nie udało się pobrać. Sprawdź internet i spróbuj ponownie.',
+  dlFail: 'Tłumaczenie {pair} nie uruchomiło się. Sprawdź internet, uruchom ponownie lub zaktualizuj przeglądarkę - albo wybierz inny język w „{to}”.',
   dlNoApi: 'Potrzebny jest Chrome 138 lub nowszy na komputerze: ta przeglądarka nie ma tłumaczenia na urządzeniu.',
-  dlNoPair: 'Chrome nie potrafi tłumaczyć tej pary języków na tym urządzeniu.',
-  dlDenied: 'Chrome nie zezwolił na pobieranie. Spróbuj ponownie.',
+  dlNoPair: 'Chrome nie potrafi tłumaczyć tej pary języków na tym urządzeniu. Wybierz inny język w „{to}”.',
+  dlDenied: 'Chrome nie zezwolił na pobieranie. Naciśnij przycisk jeszcze raz lub uruchom ponownie przeglądarkę.',
   dlNoSpace: 'Brak miejsca na dysku. Zwolnij miejsce i spróbuj ponownie.',
   dlHint: 'Pobierz tłumaczenie i najedź na słowo.',
-  dlTipFail: 'Nie udało się przetłumaczyć.',
+  dlTipFail: 'Nie udało się przetłumaczyć - odśwież stronę.',
+  toL: 'Tłumacz na',
+  toNote: 'Na ten język tłumaczone są słowa w napisach. Możesz go później zmienić: ⚙ na filmie.',
+  toEn: 'Angielskie napisy nie są tłumaczone na angielski: wybierz tu dla nich inny język.',
+  toPick: 'Wybierz język',
+  toMiss: 'Twojego języka ({lang}) nie ma jeszcze na liście - wybierz inny, który rozumiesz.',
+  toErr: 'Nie udało się zapisać wyboru. Spróbuj jeszcze raz.',
   more: 'Więcej',
   support: '♥ Rozszerzenie jest darmowe. Jeśli ci pomaga, wesprzyj je na Boosty'
 };
@@ -391,11 +475,12 @@ var S_CS = {
   },
   s3tail: '<p>Každou klávesu můžeš změnit: okno rozšíření → „Klávesové zkratky“.</p><p>⚙ u videa - jazyk titulků a cílový jazyk, velikost, odsazení, pozadí, roh tlačítek, překlad věty v bublině, pauza při najetí myší, překlad u uložených slov, označení vzácných slov a seznam slov s exportem do CSV.</p>',
   s4h: '4. Tip: klíč DeepL',
-  s4: '<p>Bezplatný klíč DeepL API (500 tis. znaků/měsíc) naučí překlad frází rozumět idiomům. Kde ho získat: deepl.com → API → Free. Kam ho vložit: okno rozšíření → „Klíč DeepL API“.</p><p>DeepL některé země neobsluhuje a odpovídá chybou 451. Klíč se i tak uloží, ale fungovat bude jen přes VPN; bez ní fráze překládá Chrome.</p>',
+  s4: '<p>Bezplatný klíč DeepL API (celkem 1 mil. znaků) naučí překlad frází rozumět idiomům. Kde ho získat: deepl.com → API → Developer. Kam ho vložit: okno rozšíření → „Klíč DeepL API“.</p><p>DeepL některé země neobsluhuje a odpovídá chybou 451. Klíč se i tak uloží, ale fungovat bude jen přes VPN; bez ní fráze překládá Chrome.</p>',
   foot: 'Překlad slov běží na tvém zařízení (Chrome 138+). Tlačítko „Stáhnout překlad“ na této stránce stáhne balíček {pair}. Video v jiném jazyce potřebuje vlastní balíček: otevři ⚙ u videa a stáhne se sám.',
   steps: 'Pět rychlých kroků:',
   st1h: 'Otevři video s titulky',
   st1: 'Jdi na YouTube, vyber video a zapni titulky přímo v přehrávači.',
+  st1tabs: 'Obnov karty otevřené před instalací: rozšíření v nich ještě neběží.',
   st2h: 'Najeď na slovo',
   st2: 'Překlad se objeví přímo nad ním, spolu s celou frází.',
   st3h: 'Klikni a ulož',
@@ -409,16 +494,27 @@ var S_CS = {
   dlS: 'Stáhni balíček {pair} a najetí na slovo bude fungovat hned. Video v jiném jazyce potřebuje vlastní balíček: stáhne se, když otevřeš ⚙ u videa.',
   dlGo: 'Stáhnout překlad',
   dlBusy: 'Stahuje se…',
+  dlWait: 'Chrome stahuje jazykový balíček - může to trvat několik minut.',
+  dlStall: 'Chrome zatím neodpovídá. Můžeš počkat, restartovat nebo aktualizovat prohlížeč - nebo vybrat jiný jazyk v „{to}“.',
+  dlSlow: 'Stahování může být pomalé. Počkej ještě chvíli nebo zkontroluj připojení k internetu.',
   dlDoneT: 'Překlad je stažený',
   dlDoneS: 'Najeď na slovo v řádku níže.',
+  dlTry: 'Vyzkoušet na videu',
+  dlTryS: 'Na YouTube zapni titulky: tlačítko CC v přehrávači.',
   dlRetry: 'Zkusit znovu',
-  dlFail: 'Stažení se nezdařilo. Zkontroluj internet a zkus to znovu.',
+  dlFail: 'Překlad {pair} se nespustil. Zkontroluj internet, restartuj nebo aktualizuj prohlížeč - nebo vyber jiný jazyk v „{to}“.',
   dlNoApi: 'Potřebuješ Chrome 138 nebo novější v počítači: v tomto prohlížeči překlad v zařízení není.',
-  dlNoPair: 'Chrome neumí v tomto zařízení překládat tuto dvojici jazyků.',
-  dlDenied: 'Chrome stažení nepovolil. Zkus to znovu.',
+  dlNoPair: 'Chrome neumí v tomto zařízení překládat tuto dvojici jazyků. Vyber jiný jazyk v „{to}“.',
+  dlDenied: 'Chrome stažení nepovolil. Stiskni tlačítko znovu nebo restartuj prohlížeč.',
   dlNoSpace: 'Na disku není dost místa. Uvolni místo a zkus to znovu.',
   dlHint: 'Stáhni překlad a najeď na slovo.',
-  dlTipFail: 'Překlad se nezdařil.',
+  dlTipFail: 'Překlad se nezdařil - obnov stránku.',
+  toL: 'Překládat do',
+  toNote: 'Do tohoto jazyka se překládají slova v titulcích. Později ho můžeš změnit: ⚙ na videu.',
+  toEn: 'Anglické titulky se do angličtiny nepřekládají: vyber pro ně tady jiný jazyk.',
+  toPick: 'Vyber jazyk',
+  toMiss: 'Tvůj jazyk ({lang}) v seznamu zatím není - vyber jiný, kterému rozumíš.',
+  toErr: 'Volbu se nepodařilo uložit. Zkus to znovu.',
   more: 'Více',
   support: '♥ Rozšíření je zdarma. Pokud ti pomáhá, podpoř ho na Boosty'
 };
@@ -443,11 +539,12 @@ var S_FR = {
   },
   s3tail: '<p>Chaque touche peut être modifiée : fenêtre de l’extension → « Raccourcis clavier ».</p><p>⚙ sur la vidéo - langue des sous-titres et langue cible, taille, décalage, fond, coin des boutons, traduction de l’expression dans l’infobulle, pause au survol, traduction à côté des mots enregistrés, marques des mots rares, et la liste de mots avec export CSV.</p>',
   s4h: '4. Astuce : clé DeepL',
-  s4: '<p>Une clé API DeepL gratuite (500 k caractères/mois) rend la traduction des expressions sensible aux idiomes. Obtenez-la : deepl.com → API → Free. Collez-la : fenêtre de l’extension → Clé API DeepL.</p><p>DeepL ne dessert pas certains pays et répond par l’erreur 451. La clé est tout de même enregistrée, mais ne fonctionnera qu’avec un VPN ; sans VPN, Chrome traduit les expressions.</p>',
+  s4: '<p>Une clé API DeepL gratuite (1 million de caractères au total) rend la traduction des expressions sensible aux idiomes. Obtenez-la : deepl.com → API → Developer. Collez-la : fenêtre de l’extension → Clé API DeepL.</p><p>DeepL ne dessert pas certains pays et répond par l’erreur 451. La clé est tout de même enregistrée, mais ne fonctionnera qu’avec un VPN ; sans VPN, Chrome traduit les expressions.</p>',
   foot: 'La traduction des mots s’exécute sur votre appareil (Chrome 138+). Le bouton « Télécharger la traduction » de cette page télécharge le pack {pair}. Une vidéo dans une autre langue a besoin de son propre pack : ouvrez ⚙ sur la vidéo et le téléchargement démarre tout seul.',
   steps: 'Cinq étapes rapides :',
   st1h: 'Ouvrez une vidéo avec sous-titres',
   st1: 'Allez sur YouTube, choisissez une vidéo et activez les sous-titres dans le lecteur.',
+  st1tabs: 'Rechargez les onglets ouverts avant l’installation : l’extension n’y fonctionne pas encore.',
   st2h: 'Survolez un mot',
   st2: 'La traduction s’affiche juste au-dessus, avec la phrase entière.',
   st3h: 'Cliquez pour enregistrer',
@@ -461,16 +558,27 @@ var S_FR = {
   dlS: 'Téléchargez le pack {pair} : survoler un mot fonctionne ensuite tout de suite. Une vidéo dans une autre langue a besoin de son propre pack : il se télécharge quand vous ouvrez ⚙ sur la vidéo.',
   dlGo: 'Télécharger la traduction',
   dlBusy: 'Téléchargement…',
+  dlWait: 'Chrome télécharge un pack de langue - cela peut prendre quelques minutes.',
+  dlStall: 'Chrome ne répond pas encore. Vous pouvez attendre, redémarrer ou mettre à jour le navigateur - ou choisir une autre langue dans « {to} ».',
+  dlSlow: 'Le téléchargement peut être lent. Patientez encore ou vérifiez votre connexion internet.',
   dlDoneT: 'Traduction téléchargée',
   dlDoneS: 'Survolez un mot de la ligne ci-dessous.',
+  dlTry: 'Essayer sur une vidéo',
+  dlTryS: 'Sur YouTube, activez les sous-titres : le bouton CC du lecteur.',
   dlRetry: 'Réessayer',
-  dlFail: 'Échec du téléchargement. Vérifiez votre connexion et réessayez.',
+  dlFail: 'La traduction {pair} n’a pas démarré. Vérifiez votre connexion, redémarrez ou mettez à jour le navigateur - ou choisissez une autre langue dans « {to} ».',
   dlNoApi: 'Il faut Chrome 138 ou plus récent sur ordinateur : ce navigateur n’offre pas la traduction sur l’appareil.',
-  dlNoPair: 'Chrome ne sait pas traduire cette paire de langues sur cet appareil.',
-  dlDenied: 'Chrome n’a pas autorisé le téléchargement. Réessayez.',
+  dlNoPair: 'Chrome ne sait pas traduire cette paire de langues sur cet appareil. Choisissez une autre langue dans « {to} ».',
+  dlDenied: 'Chrome n’a pas autorisé le téléchargement. Cliquez à nouveau sur le bouton ou redémarrez le navigateur.',
   dlNoSpace: 'Espace disque insuffisant. Libérez de la place et réessayez.',
   dlHint: 'Téléchargez la traduction, puis survolez un mot.',
-  dlTipFail: 'Échec de la traduction.',
+  dlTipFail: 'Échec de la traduction - rechargez la page.',
+  toL: 'Traduire en',
+  toNote: 'Les mots des sous-titres sont traduits dans cette langue. Vous pouvez la changer plus tard : ⚙ sur la vidéo.',
+  toEn: 'Les sous-titres anglais ne sont pas traduits en anglais : pour les traduire, choisissez ici une autre langue.',
+  toPick: 'Choisissez une langue',
+  toMiss: 'Votre langue ({lang}) n’est pas encore dans la liste : choisissez-en une autre que vous comprenez.',
+  toErr: 'Impossible d’enregistrer votre choix. Réessayez.',
   more: 'Plus',
   support: '♥ L’extension est gratuite. Si elle vous aide - soutenez-la sur Boosty'
 };
@@ -495,11 +603,12 @@ var S_IT = {
   },
   s3tail: '<p>Ogni tasto si può cambiare: popup dell’estensione → “Scorciatoie da tastiera”.</p><p>⚙ sul video - lingua dei sottotitoli e lingua di destinazione, dimensione, posizione, sfondo, angolo dei pulsanti, traduzione della frase nel suggerimento, pausa al passaggio, traduzione accanto alle parole salvate, evidenziazione delle parole rare e la lista delle parole con esportazione CSV.</p>',
   s4h: '4. Consiglio: chiave DeepL',
-  s4: '<p>Una chiave API DeepL gratuita (500k caratteri/mese) rende la traduzione delle frasi attenta ai modi di dire. Dove ottenerla: deepl.com → API → Free. Dove incollarla: popup dell’estensione → Chiave API DeepL.</p><p>DeepL non serve alcuni paesi e risponde con l’errore 451. La chiave viene comunque salvata, ma funzionerà solo tramite VPN; senza, sono le frasi a essere tradotte da Chrome.</p>',
+  s4: '<p>Una chiave API DeepL gratuita (1 milione di caratteri in totale) rende la traduzione delle frasi attenta ai modi di dire. Dove ottenerla: deepl.com → API → Developer. Dove incollarla: popup dell’estensione → Chiave API DeepL.</p><p>DeepL non serve alcuni paesi e risponde con l’errore 451. La chiave viene comunque salvata, ma funzionerà solo tramite VPN; senza, sono le frasi a essere tradotte da Chrome.</p>',
   foot: 'La traduzione delle parole avviene sul tuo dispositivo (Chrome 138+). Il pulsante “Scarica la traduzione” di questa pagina scarica il pacchetto {pair}. Un video in un’altra lingua ha bisogno del suo pacchetto: apri ⚙ sul video e il download parte da solo.',
   steps: 'Cinque passi veloci:',
   st1h: 'Apri un video con i sottotitoli',
   st1: 'Vai su YouTube, scegli un video e attiva i sottotitoli nel lettore.',
+  st1tabs: 'Ricarica le schede aperte prima dell’installazione: lì l’estensione non è ancora attiva.',
   st2h: 'Passa su una parola',
   st2: 'La traduzione compare proprio sopra, insieme all’intera frase.',
   st3h: 'Clicca per salvare',
@@ -513,16 +622,27 @@ var S_IT = {
   dlS: 'Scarica il pacchetto {pair} e il passaggio sulla parola funziona subito. Un video in un’altra lingua ha bisogno del suo pacchetto: si scarica quando apri ⚙ sul video.',
   dlGo: 'Scarica la traduzione',
   dlBusy: 'Download in corso…',
+  dlWait: 'Chrome sta scaricando un pacchetto lingua - può richiedere qualche minuto.',
+  dlStall: 'Chrome non risponde ancora. Puoi aspettare, riavviare o aggiornare il browser - oppure scegliere un’altra lingua in «{to}».',
+  dlSlow: 'Il download può essere lento. Aspetta ancora un po’ o controlla la connessione a internet.',
   dlDoneT: 'Traduzione scaricata',
   dlDoneS: 'Passa sopra una parola nella riga qui sotto.',
+  dlTry: 'Prova su un video',
+  dlTryS: 'Su YouTube attiva i sottotitoli: il pulsante CC del lettore.',
   dlRetry: 'Riprova',
-  dlFail: 'Download non riuscito. Controlla internet e riprova.',
+  dlFail: 'La traduzione {pair} non è partita. Controlla internet, riavvia o aggiorna il browser - oppure scegli un’altra lingua in «{to}».',
   dlNoApi: 'Serve Chrome 138 o più recente su un computer: questo browser non offre la traduzione sul dispositivo.',
-  dlNoPair: 'Chrome non può tradurre questa coppia di lingue su questo dispositivo.',
-  dlDenied: 'Chrome non ha consentito il download. Riprova.',
+  dlNoPair: 'Chrome non può tradurre questa coppia di lingue su questo dispositivo. Scegli un’altra lingua in «{to}».',
+  dlDenied: 'Chrome non ha consentito il download. Premi di nuovo il pulsante o riavvia il browser.',
   dlNoSpace: 'Spazio su disco insufficiente. Libera spazio e riprova.',
   dlHint: 'Scarica la traduzione e passa sopra una parola.',
-  dlTipFail: 'Traduzione non riuscita.',
+  dlTipFail: 'Traduzione non riuscita - ricarica la pagina.',
+  toL: 'Traduci in',
+  toNote: 'Le parole dei sottotitoli vengono tradotte in questa lingua. Puoi cambiarla dopo: ⚙ sul video.',
+  toEn: 'I sottotitoli in inglese non vengono tradotti in inglese: per tradurli scegli qui un’altra lingua.',
+  toPick: 'Scegli una lingua',
+  toMiss: 'La tua lingua ({lang}) non è ancora nell’elenco: scegline un’altra che capisci.',
+  toErr: 'Impossibile salvare la scelta. Riprova.',
   more: 'Altro',
   support: '♥ L’estensione è gratuita. Se ti è utile - sostienila su Boosty'
 };
@@ -547,11 +667,12 @@ var S_TR = {
   },
   s3tail: '<p>Her tuş değiştirilebilir: eklenti penceresi → “Klavye kısayolları”.</p><p>Videodaki ⚙ - altyazı dili ve hedef dil, boyut, konum, arka plan, düğmelerin köşesi, balonda ifade çevirisi, üzerine gelince duraklatma, kayıtlı kelimelerin yanında çeviri, nadir kelime işaretleri ve CSV dışa aktarmalı kelime listesi.</p>',
   s4h: '4. İpucu: DeepL anahtarı',
-  s4: '<p>Ücretsiz bir DeepL API anahtarı (ayda 500 bin karakter) ifade çevirisini deyimleri anlar hale getirir. Edinin: deepl.com → API → Free. Yapıştırın: eklenti penceresi → DeepL API anahtarı.</p><p>DeepL bazı ülkelere hizmet vermez ve 451 hatası verir. Anahtar yine de kaydedilir ama yalnızca VPN ile çalışır; VPN yoksa ifadeleri Chrome çevirir.</p>',
+  s4: '<p>Ücretsiz bir DeepL API anahtarı (toplam 1 milyon karakter) ifade çevirisini deyimleri anlar hale getirir. Edinin: deepl.com → API → Developer. Yapıştırın: eklenti penceresi → DeepL API anahtarı.</p><p>DeepL bazı ülkelere hizmet vermez ve 451 hatası verir. Anahtar yine de kaydedilir ama yalnızca VPN ile çalışır; VPN yoksa ifadeleri Chrome çevirir.</p>',
   foot: 'Kelime çevirisi cihazınızda çalışır (Chrome 138+). Bu sayfadaki “Çeviriyi indir” düğmesi {pair} paketini indirir. Başka dildeki bir video kendi paketini ister: videodaki ⚙ simgesini açın, indirme kendiliğinden başlar.',
   steps: 'Beş hızlı adım:',
   st1h: 'Altyazılı bir video açın',
   st1: 'YouTube’a gidin, bir video seçin ve oynatıcıda altyazıları açın.',
+  st1tabs: 'Kurulumdan önce açık olan sekmeleri yenileyin: uzantı onlarda henüz çalışmıyor.',
   st2h: 'Bir kelimenin üzerine gelin',
   st2: 'Çeviri, tüm ifadeyle birlikte tam üstünde görünür.',
   st3h: 'Kaydetmek için tıklayın',
@@ -565,16 +686,27 @@ var S_TR = {
   dlS: '{pair} paketini indirin; kelimenin üzerine gelince çeviri hemen çalışır. Başka dildeki bir video kendi paketini ister: videodaki ⚙ simgesini açtığınızda indirilir.',
   dlGo: 'Çeviriyi indir',
   dlBusy: 'İndiriliyor…',
+  dlWait: 'Chrome bir dil paketi indiriyor - birkaç dakika sürebilir.',
+  dlStall: 'Chrome henüz yanıt vermiyor. Bekleyebilir, tarayıcıyı yeniden başlatabilir veya güncelleyebilir ya da «{to}» bölümünde başka bir dil seçebilirsiniz.',
+  dlSlow: 'İndirme yavaş olabilir. Biraz daha bekleyin veya internet bağlantınızı kontrol edin.',
   dlDoneT: 'Çeviri indirildi',
   dlDoneS: 'Aşağıdaki satırda bir kelimenin üzerine gelin.',
+  dlTry: 'Bir videoda deneyin',
+  dlTryS: 'YouTube’da altyazıları açın: oynatıcıdaki CC düğmesi.',
   dlRetry: 'Tekrar dene',
-  dlFail: 'İndirilemedi. İnternetinizi kontrol edip tekrar deneyin.',
+  dlFail: '{pair} çevirisi başlamadı. İnterneti kontrol edin, tarayıcıyı yeniden başlatın veya güncelleyin ya da «{to}» bölümünde başka bir dil seçin.',
   dlNoApi: 'Bilgisayarda Chrome 138 veya yeni sürümü gerekir: bu tarayıcıda cihaz üzerinde çeviri yok.',
-  dlNoPair: 'Chrome bu cihazda bu dil çiftini çeviremiyor.',
-  dlDenied: 'Chrome indirmeye izin vermedi. Tekrar deneyin.',
+  dlNoPair: 'Chrome bu cihazda bu dil çiftini çeviremiyor. «{to}» bölümünde başka bir dil seçin.',
+  dlDenied: 'Chrome indirmeye izin vermedi. Düğmeye yeniden basın veya tarayıcıyı yeniden başlatın.',
   dlNoSpace: 'Diskte yeterli yer yok. Yer açıp tekrar deneyin.',
   dlHint: 'Çeviriyi indirin ve bir kelimenin üzerine gelin.',
-  dlTipFail: 'Çevrilemedi.',
+  dlTipFail: 'Çevrilemedi - sayfayı yenileyin.',
+  toL: 'Çeviri dili',
+  toNote: 'Altyazılardaki kelimeler bu dile çevrilir. Daha sonra değiştirebilirsiniz: videodaki ⚙.',
+  toEn: 'İngilizce altyazılar İngilizceye çevrilmez: onları çevirmek için burada başka bir dil seçin.',
+  toPick: 'Bir dil seçin',
+  toMiss: 'Diliniz ({lang}) henüz listede yok - anladığınız başka bir dil seçin.',
+  toErr: 'Seçiminiz kaydedilemedi. Tekrar deneyin.',
   more: 'Daha fazla',
   support: '♥ Eklenti ücretsiz. İşinize yarıyorsa Boosty’de destekleyin'
 };
@@ -599,11 +731,12 @@ var S_JA = {
   },
   s3tail: '<p>すべてのキーは変更できます: 拡張機能のポップアップ → 「キーボードショートカット」。</p><p>動画の ⚙ - 字幕の言語と翻訳先の言語、サイズ、位置、背景、ボタンの表示位置、ツールチップのフレーズ翻訳、ホバー時の一時停止、保存した単語の横の訳、珍しい単語のマーク、CSV エクスポートつきの単語リスト。</p>',
   s4h: '4. ヒント: DeepL キー',
-  s4: '<p>無料の DeepL API キー(月50万文字)を使うと、フレーズ翻訳が慣用句に対応します。取得方法: deepl.com → API → Free。入力先: 拡張機能のポップアップ → DeepL API キー。</p><p>DeepL は一部の国では利用できず、エラー 451 を返します。その場合もキーは保存されますが、VPN 経由でのみ動作します。VPN がなければ Chrome がフレーズを翻訳します。</p>',
+  s4: '<p>無料の DeepL API キー(合計100万文字)を使うと、フレーズ翻訳が慣用句に対応します。取得方法: deepl.com → API → Developer。入力先: 拡張機能のポップアップ → DeepL API キー。</p><p>DeepL は一部の国では利用できず、エラー 451 を返します。その場合もキーは保存されますが、VPN 経由でのみ動作します。VPN がなければ Chrome がフレーズを翻訳します。</p>',
   foot: '単語の翻訳はお使いの端末上で動作します(Chrome 138以降)。このページの「翻訳をダウンロード」ボタンで {pair} の言語パックをダウンロードします。ほかの言語の動画には別の言語パックが必要です。動画の ⚙ を開くと自動でダウンロードが始まります。',
   steps: '5つの簡単なステップ:',
   st1h: '字幕つきの動画を開く',
   st1: 'YouTube で動画を選び、プレーヤーで字幕をオンにします。',
+  st1tabs: 'インストール前から開いていたタブは再読み込みしてください。拡張機能がまだ動いていません。',
   st2h: '単語にホバー',
   st2: '訳が単語のすぐ上に、フレーズ全体と一緒に表示されます。',
   st3h: 'クリックで保存',
@@ -617,16 +750,27 @@ var S_JA = {
   dlS: '{pair} の言語パックをダウンロードすると、単語にホバーしてすぐに訳が出ます。ほかの言語の動画には別のパックが必要で、動画の ⚙ を開くとダウンロードされます。',
   dlGo: '翻訳をダウンロード',
   dlBusy: 'ダウンロード中…',
+  dlWait: 'Chrome が言語パックをダウンロードしています。数分かかることがあります。',
+  dlStall: 'Chrome からまだ応答がありません。少し待つか、ブラウザを再起動または更新するか、「{to}」で別の言語を選んでください。',
+  dlSlow: 'ダウンロードに時間がかかることがあります。もう少し待つか、インターネット接続を確認してください。',
   dlDoneT: '翻訳をダウンロードしました',
   dlDoneS: '下の行の単語にホバーしてみてください。',
+  dlTry: '動画で試す',
+  dlTryS: 'YouTube ではプレーヤーの CC ボタンで字幕をオンにします。',
   dlRetry: 'もう一度',
-  dlFail: 'ダウンロードできませんでした。インターネット接続を確認して、もう一度お試しください。',
+  dlFail: '{pair} の翻訳を開始できませんでした。インターネット接続を確認し、ブラウザを再起動または更新するか、「{to}」で別の言語を選んでください。',
   dlNoApi: 'パソコン版の Chrome 138 以降が必要です。このブラウザーでは端末内翻訳を利用できません。',
-  dlNoPair: 'この端末では、Chrome はこの言語の組み合わせを翻訳できません。',
-  dlDenied: 'Chrome がダウンロードを許可しませんでした。もう一度お試しください。',
+  dlNoPair: 'この端末では、Chrome はこの言語の組み合わせを翻訳できません。「{to}」で別の言語を選んでください。',
+  dlDenied: 'Chrome がダウンロードを許可しませんでした。もう一度ボタンを押すか、ブラウザを再起動してください。',
   dlNoSpace: 'ディスクの空き容量が足りません。空きを作ってからもう一度お試しください。',
   dlHint: '翻訳をダウンロードして、単語にホバーしてください。',
-  dlTipFail: '翻訳できませんでした。',
+  dlTipFail: '翻訳できませんでした。ページを再読み込みしてください。',
+  toL: '翻訳先の言語',
+  toNote: '字幕の単語はこの言語に翻訳されます。あとで動画の ⚙ から変更できます。',
+  toEn: '英語の字幕は英語には翻訳されません。翻訳するには、ここで別の言語を選んでください。',
+  toPick: '言語を選んでください',
+  toMiss: 'お使いの言語（{lang}）はまだ一覧にありません。わかる言語を選んでください。',
+  toErr: '選択を保存できませんでした。もう一度お試しください。',
   more: 'もっと見る',
   support: '♥ この拡張機能は無料です。役に立ったら Boosty で支援してください'
 };
@@ -651,11 +795,12 @@ var S_KO = {
   },
   s3tail: '<p>모든 키는 변경할 수 있습니다: 확장 프로그램 팝업 → “단축키”.</p><p>동영상의 ⚙ - 자막 언어와 번역 언어, 크기, 위치, 배경, 버튼 모서리, 툴팁의 구문 번역, 올려두면 일시정지, 저장한 단어 옆 번역, 희귀 단어 표시, CSV 내보내기가 있는 단어장.</p>',
   s4h: '4. 팁: DeepL 키',
-  s4: '<p>무료 DeepL API 키(월 50만 자)를 쓰면 구문 번역이 관용구를 이해합니다. 발급: deepl.com → API → Free. 입력: 확장 프로그램 팝업 → DeepL API 키.</p><p>DeepL은 일부 국가에서 서비스되지 않으며 오류 451로 응답합니다. 키는 저장되지만 VPN을 통해서만 작동하고, VPN이 없으면 Chrome이 구문을 번역합니다.</p>',
+  s4: '<p>무료 DeepL API 키(총 100만 자)를 쓰면 구문 번역이 관용구를 이해합니다. 발급: deepl.com → API → Developer. 입력: 확장 프로그램 팝업 → DeepL API 키.</p><p>DeepL은 일부 국가에서 서비스되지 않으며 오류 451로 응답합니다. 키는 저장되지만 VPN을 통해서만 작동하고, VPN이 없으면 Chrome이 구문을 번역합니다.</p>',
   foot: '단어 번역은 기기에서 실행됩니다(Chrome 138 이상). 이 페이지의 “번역 다운로드” 버튼은 {pair} 언어 팩을 내려받습니다. 다른 언어의 동영상에는 별도의 언어 팩이 필요하며, 동영상의 ⚙를 열면 다운로드가 자동으로 시작됩니다.',
   steps: '간단한 다섯 단계:',
   st1h: '자막이 있는 동영상 열기',
   st1: 'YouTube에서 동영상을 고르고 플레이어에서 자막을 켜세요.',
+  st1tabs: '설치 전에 열려 있던 탭은 새로고침하세요. 그 탭에서는 확장 프로그램이 아직 작동하지 않습니다.',
   st2h: '단어에 마우스 올리기',
   st2: '단어 바로 위에 번역과 전체 구문이 나타납니다.',
   st3h: '클릭해서 저장',
@@ -669,16 +814,27 @@ var S_KO = {
   dlS: '{pair} 언어 팩을 다운로드하면 단어에 마우스를 올리는 즉시 번역이 나옵니다. 다른 언어의 동영상에는 별도의 팩이 필요하며, 동영상의 ⚙를 열면 다운로드됩니다.',
   dlGo: '번역 다운로드',
   dlBusy: '다운로드 중…',
+  dlWait: 'Chrome이 언어 팩을 다운로드하고 있습니다. 몇 분 걸릴 수 있습니다.',
+  dlStall: 'Chrome이 아직 응답하지 않습니다. 기다리거나, 브라우저를 다시 시작하거나 업데이트하거나, "{to}"에서 다른 언어를 선택하세요.',
+  dlSlow: '다운로드가 느릴 수 있습니다. 조금 더 기다리거나 인터넷 연결을 확인하세요.',
   dlDoneT: '번역을 다운로드했습니다',
   dlDoneS: '아래 줄의 단어에 마우스를 올려 보세요.',
+  dlTry: '동영상에서 써 보기',
+  dlTryS: 'YouTube에서는 플레이어의 CC 버튼으로 자막을 켜세요.',
   dlRetry: '다시 시도',
-  dlFail: '다운로드하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.',
+  dlFail: '{pair} 번역을 시작하지 못했습니다. 인터넷을 확인하고 브라우저를 다시 시작하거나 업데이트하거나, "{to}"에서 다른 언어를 선택하세요.',
   dlNoApi: '컴퓨터용 Chrome 138 이상이 필요합니다. 이 브라우저에서는 기기 내 번역을 사용할 수 없습니다.',
-  dlNoPair: 'Chrome이 이 기기에서 이 언어 조합을 번역할 수 없습니다.',
-  dlDenied: 'Chrome이 다운로드를 허용하지 않았습니다. 다시 시도하세요.',
+  dlNoPair: 'Chrome이 이 기기에서 이 언어 조합을 번역할 수 없습니다. "{to}"에서 다른 언어를 선택하세요.',
+  dlDenied: 'Chrome이 다운로드를 허용하지 않았습니다. 버튼을 다시 누르거나 브라우저를 다시 시작하세요.',
   dlNoSpace: '디스크 공간이 부족합니다. 공간을 확보한 뒤 다시 시도하세요.',
   dlHint: '번역을 다운로드한 뒤 단어에 마우스를 올려 보세요.',
-  dlTipFail: '번역하지 못했습니다.',
+  dlTipFail: '번역하지 못했습니다 - 페이지를 새로고침하세요.',
+  toL: '번역할 언어',
+  toNote: '자막의 단어가 이 언어로 번역됩니다. 나중에 동영상의 ⚙에서 바꿀 수 있습니다.',
+  toEn: '영어 자막은 영어로 번역되지 않습니다. 번역하려면 여기에서 다른 언어를 선택하세요.',
+  toPick: '언어를 선택하세요',
+  toMiss: '사용 중인 언어({lang})는 아직 목록에 없습니다. 이해할 수 있는 다른 언어를 선택하세요.',
+  toErr: '선택을 저장하지 못했습니다. 다시 시도하세요.',
   more: '더보기',
   support: '♥ 확장 프로그램은 무료입니다. 도움이 되셨다면 Boosty에서 후원해 주세요'
 };
@@ -703,11 +859,12 @@ var S_ID = {
   },
   s3tail: '<p>Setiap tombol bisa diubah: popup ekstensi → “Pintasan keyboard”.</p><p>⚙ di video - bahasa subtitel dan bahasa tujuan, ukuran, posisi, latar, sudut tombol, terjemahan frasa di tooltip, jeda saat kursor di atas kata, terjemahan di samping kata tersimpan, penanda kata langka, dan daftar kata dengan ekspor CSV.</p>',
   s4h: '4. Tips: kunci DeepL',
-  s4: '<p>Kunci API DeepL gratis (500 ribu karakter/bulan) membuat terjemahan frasa paham idiom. Dapatkan: deepl.com → API → Free. Tempel: popup ekstensi → Kunci API DeepL.</p><p>DeepL tidak melayani beberapa negara dan menjawab dengan error 451. Kunci tetap disimpan, tapi hanya berfungsi lewat VPN; tanpa itu Chrome yang menerjemahkan frasa.</p>',
+  s4: '<p>Kunci API DeepL gratis (total 1 juta karakter) membuat terjemahan frasa paham idiom. Dapatkan: deepl.com → API → Developer. Tempel: popup ekstensi → Kunci API DeepL.</p><p>DeepL tidak melayani beberapa negara dan menjawab dengan error 451. Kunci tetap disimpan, tapi hanya berfungsi lewat VPN; tanpa itu Chrome yang menerjemahkan frasa.</p>',
   foot: 'Terjemahan kata berjalan di perangkatmu (Chrome 138+). Tombol “Unduh terjemahan” di halaman ini mengunduh paket {pair}. Video dalam bahasa lain butuh paketnya sendiri: buka ⚙ di video dan unduhan mulai sendiri.',
   steps: 'Lima langkah singkat:',
   st1h: 'Buka video dengan subtitel',
   st1: 'Buka YouTube, pilih video, dan aktifkan subtitel di pemutar.',
+  st1tabs: 'Muat ulang tab yang sudah terbuka sebelum pemasangan: ekstensi belum berjalan di sana.',
   st2h: 'Arahkan kursor ke kata',
   st2: 'Terjemahan muncul tepat di atasnya, bersama seluruh frasanya.',
   st3h: 'Klik untuk menyimpan',
@@ -721,16 +878,27 @@ var S_ID = {
   dlS: 'Unduh paket {pair}, lalu arahkan kursor ke kata dan terjemahan langsung muncul. Video dalam bahasa lain butuh paketnya sendiri: paket itu terunduh saat kamu membuka ⚙ di video.',
   dlGo: 'Unduh terjemahan',
   dlBusy: 'Mengunduh…',
+  dlWait: 'Chrome sedang mengunduh paket bahasa - bisa memakan beberapa menit.',
+  dlStall: 'Chrome belum menjawab. Kamu bisa menunggu, memulai ulang atau memperbarui browser - atau memilih bahasa lain di "{to}".',
+  dlSlow: 'Unduhan bisa lambat. Tunggu sebentar lagi atau periksa koneksi internet.',
   dlDoneT: 'Terjemahan terunduh',
   dlDoneS: 'Arahkan kursor ke kata di baris di bawah.',
+  dlTry: 'Coba di video',
+  dlTryS: 'Di YouTube, aktifkan subtitel: tombol CC di pemutar.',
   dlRetry: 'Coba lagi',
-  dlFail: 'Gagal mengunduh. Periksa internetmu dan coba lagi.',
+  dlFail: 'Terjemahan {pair} tidak bisa dimulai. Periksa internet, mulai ulang atau perbarui browser - atau pilih bahasa lain di "{to}".',
   dlNoApi: 'Perlu Chrome 138 atau lebih baru di komputer: peramban ini tidak punya terjemahan di perangkat.',
-  dlNoPair: 'Chrome tidak bisa menerjemahkan pasangan bahasa ini di perangkat ini.',
-  dlDenied: 'Chrome tidak mengizinkan pengunduhan. Coba lagi.',
+  dlNoPair: 'Chrome tidak bisa menerjemahkan pasangan bahasa ini di perangkat ini. Pilih bahasa lain di "{to}".',
+  dlDenied: 'Chrome tidak mengizinkan pengunduhan. Tekan tombolnya lagi atau mulai ulang browser.',
   dlNoSpace: 'Ruang disk tidak cukup. Kosongkan ruang lalu coba lagi.',
   dlHint: 'Unduh terjemahannya lalu arahkan kursor ke kata.',
-  dlTipFail: 'Gagal menerjemahkan.',
+  dlTipFail: 'Gagal menerjemahkan - muat ulang halaman.',
+  toL: 'Terjemahkan ke',
+  toNote: 'Kata-kata di subtitle diterjemahkan ke bahasa ini. Kamu bisa mengubahnya nanti: ⚙ di video.',
+  toEn: 'Subtitle bahasa Inggris tidak diterjemahkan ke bahasa Inggris: untuk menerjemahkannya, pilih bahasa lain di sini.',
+  toPick: 'Pilih bahasa',
+  toMiss: 'Bahasamu ({lang}) belum ada di daftar - pilih bahasa lain yang kamu pahami.',
+  toErr: 'Pilihanmu tidak bisa disimpan. Coba lagi.',
   more: 'Selengkapnya',
   support: '♥ Ekstensi ini gratis. Kalau membantumu - dukung di Boosty'
 };
@@ -755,11 +923,12 @@ var S_ZH_CN = {
   },
   s3tail: '<p>每个按键都可以修改:扩展弹窗 → “键盘快捷键”。</p><p>视频上的 ⚙ - 字幕语言和目标语言、大小、偏移、背景、按钮位置、提示框中的短语翻译、悬停暂停、已保存单词旁的翻译、生僻词标记,以及带 CSV 导出的生词本。</p>',
   s4h: '4. 小技巧:DeepL 密钥',
-  s4: '<p>免费的 DeepL API 密钥(每月 50 万字符)能让短语翻译识别习语。获取方式:deepl.com → API → Free。填写位置:扩展弹窗 → DeepL API 密钥。</p><p>DeepL 不为部分国家和地区提供服务,会返回错误 451。密钥仍会保存,但只有通过 VPN 才能使用;没有 VPN 时由 Chrome 翻译短语。</p>',
+  s4: '<p>免费的 DeepL API 密钥(共 100 万字符)能让短语翻译识别习语。获取方式:deepl.com → API → Developer。填写位置:扩展弹窗 → DeepL API 密钥。</p><p>DeepL 不为部分国家和地区提供服务,会返回错误 451。密钥仍会保存,但只有通过 VPN 才能使用;没有 VPN 时由 Chrome 翻译短语。</p>',
   foot: '单词翻译在你的设备上运行(Chrome 138+)。本页的“下载翻译”按钮会下载 {pair} 语言包。其他语言的视频需要各自的语言包:在视频上打开 ⚙,就会自动开始下载。',
   steps: '五个简单步骤:',
   st1h: '打开带字幕的视频',
   st1: '打开 YouTube,选一个视频,并在播放器中打开字幕。',
+  st1tabs: '安装前已打开的标签页请重新加载:扩展还没有在其中运行。',
   st2h: '悬停在单词上',
   st2: '翻译会直接显示在单词上方,同时显示整句短语。',
   st3h: '点击保存',
@@ -773,16 +942,27 @@ var S_ZH_CN = {
   dlS: '下载 {pair} 语言包后,悬停在单词上就能立刻显示翻译。其他语言的视频需要各自的语言包,在视频上打开 ⚙ 时会自动下载。',
   dlGo: '下载翻译',
   dlBusy: '正在下载…',
+  dlWait: 'Chrome 正在下载语言包,可能需要几分钟。',
+  dlStall: 'Chrome 尚未响应。你可以等待,重启或更新浏览器,或在“{to}”中选择其他语言。',
+  dlSlow: '下载可能较慢。请再等一会儿,或检查网络连接。',
   dlDoneT: '翻译已下载',
   dlDoneS: '把鼠标悬停在下面这行的单词上。',
+  dlTry: '在视频上试试',
+  dlTryS: '在 YouTube 上打开字幕:播放器中的 CC 按钮。',
   dlRetry: '重试',
-  dlFail: '下载失败。请检查网络后重试。',
+  dlFail: '{pair} 翻译未能启动。请检查网络,重启或更新浏览器,或在“{to}”中选择其他语言。',
   dlNoApi: '需要电脑版 Chrome 138 或更高版本:此浏览器不支持设备端翻译。',
-  dlNoPair: 'Chrome 无法在此设备上翻译这个语言组合。',
-  dlDenied: 'Chrome 未允许下载。请重试。',
+  dlNoPair: 'Chrome 无法在此设备上翻译这个语言组合。请在“{to}”中选择其他语言。',
+  dlDenied: 'Chrome 未允许下载。请再按一次按钮,或重启浏览器。',
   dlNoSpace: '磁盘空间不足。请腾出空间后重试。',
   dlHint: '请先下载翻译,再悬停在单词上。',
-  dlTipFail: '翻译失败。',
+  dlTipFail: '翻译失败,请刷新页面。',
+  toL: '翻译成',
+  toNote: '字幕中的单词会翻译成这种语言。以后可以在视频上的 ⚙ 中更改。',
+  toEn: '英文字幕不会翻译成英文:要翻译英文字幕,请在这里选择其他语言。',
+  toPick: '请选择语言',
+  toMiss: '列表中还没有你的语言({lang}),请选择另一种你能看懂的语言。',
+  toErr: '无法保存你的选择,请重试。',
   more: '更多',
   support: '♥ 扩展免费。如果它对你有帮助 - 欢迎在 Boosty 上支持'
 };
@@ -807,11 +987,12 @@ var S_ZH_TW = {
   },
   s3tail: '<p>每個按鍵都能更改：擴充功能彈出視窗 → 「鍵盤快速鍵」。</p><p>影片上的 ⚙ - 字幕語言與目標語言、大小、位移、背景、按鈕角落、提示框中的片語翻譯、滑過時暫停、已儲存單字旁的翻譯、罕見單字標記，以及可匯出 CSV 的單字本。</p>',
   s4h: '4. 小技巧：DeepL 金鑰',
-  s4: '<p>免費的 DeepL API 金鑰（每月 50 萬字元）可讓片語翻譯理解慣用語。取得方式：deepl.com → API → Free。貼上位置：擴充功能彈出視窗 → DeepL API 金鑰。</p><p>DeepL 不為部分國家或地區提供服務，並會回應錯誤 451。金鑰仍會儲存，但必須透過 VPN 才能使用；沒有 VPN 時由 Chrome 翻譯片語。</p>',
+  s4: '<p>免費的 DeepL API 金鑰（共 100 萬字元）可讓片語翻譯理解慣用語。取得方式：deepl.com → API → Developer。貼上位置：擴充功能彈出視窗 → DeepL API 金鑰。</p><p>DeepL 不為部分國家或地區提供服務，並會回應錯誤 451。金鑰仍會儲存，但必須透過 VPN 才能使用；沒有 VPN 時由 Chrome 翻譯片語。</p>',
   foot: '單字翻譯在你的裝置上執行（Chrome 138 以上）。本頁的「下載翻譯」按鈕會下載 {pair} 語言包。其他語言的影片需要各自的語言包：在影片上開啟 ⚙，就會自動開始下載。',
   steps: '五個簡單步驟：',
   st1h: '開啟有字幕的影片',
   st1: '前往 YouTube，選一部影片，並在播放器中開啟字幕。',
+  st1tabs: '安裝前已開啟的分頁請重新載入：擴充功能尚未在其中執行。',
   st2h: '滑過單字',
   st2: '翻譯會直接顯示在單字上方，並附上整個片語。',
   st3h: '點擊即可儲存',
@@ -825,22 +1006,36 @@ var S_ZH_TW = {
   dlS: '下載 {pair} 語言包後，滑過單字就能立刻顯示翻譯。其他語言的影片需要各自的語言包，在影片上開啟 ⚙ 時會自動下載。',
   dlGo: '下載翻譯',
   dlBusy: '下載中…',
+  dlWait: 'Chrome 正在下載語言包，可能需要幾分鐘。',
+  dlStall: 'Chrome 尚未回應。你可以等待，重新啟動或更新瀏覽器，或在「{to}」中選擇其他語言。',
+  dlSlow: '下載可能較慢。請再等一會兒，或檢查網路連線。',
   dlDoneT: '翻譯已下載',
   dlDoneS: '請將滑鼠移到下方這一行的單字上。',
+  dlTry: '在影片上試試',
+  dlTryS: '在 YouTube 上開啟字幕：播放器中的 CC 按鈕。',
   dlRetry: '重試',
-  dlFail: '下載失敗。請檢查網路後再試一次。',
+  dlFail: '{pair} 翻譯未能啟動。請檢查網路，重新啟動或更新瀏覽器，或在「{to}」中選擇其他語言。',
   dlNoApi: '需要電腦版 Chrome 138 或更新版本：此瀏覽器不支援裝置端翻譯。',
-  dlNoPair: 'Chrome 無法在此裝置上翻譯這個語言組合。',
-  dlDenied: 'Chrome 未允許下載。請再試一次。',
+  dlNoPair: 'Chrome 無法在此裝置上翻譯這個語言組合。請在「{to}」中選擇其他語言。',
+  dlDenied: 'Chrome 未允許下載。請再按一次按鈕，或重新啟動瀏覽器。',
   dlNoSpace: '磁碟空間不足。請釋出空間後再試一次。',
   dlHint: '請先下載翻譯，再滑過單字。',
-  dlTipFail: '翻譯失敗。',
+  dlTipFail: '翻譯失敗，請重新整理頁面。',
+  toL: '翻譯成',
+  toNote: '字幕中的單字會翻譯成這種語言。之後可以在影片上的 ⚙ 中變更。',
+  toEn: '英文字幕不會翻譯成英文：要翻譯英文字幕，請在這裡選擇其他語言。',
+  toPick: '請選擇語言',
+  toMiss: '清單中還沒有你的語言（{lang}），請選擇另一種你看得懂的語言。',
+  toErr: '無法儲存你的選擇，請再試一次。',
   more: '更多',
   support: '♥ 此擴充功能免費。如果對你有幫助 - 歡迎在 Boosty 贊助'
 };
 
 var S_ALL = { en: S_EN, ru: S_RU, uk: S_UK, es: S_ES, de: S_DE, pt: S_PT, pl: S_PL, cs: S_CS, fr: S_FR, it: S_IT, tr: S_TR, ja: S_JA, ko: S_KO, id: S_ID, 'zh-CN': S_ZH_CN, 'zh-TW': S_ZH_TW };
 var S = S_ALL[LANG] || S_EN;
+// Stable Edge has no Prompt API: the AI explanation step and key are not shown there.
+var noAi = SubtitleKeymap.isEdge && typeof LanguageModel === 'undefined';
+if (SubtitleKeymap.isEdge) SubtitleKeymap.edgeDict(S, LANG);
 
 function set(id, value, html) {
   var el = document.getElementById(id);
@@ -850,9 +1045,10 @@ function set(id, value, html) {
 set('t-title', S.title);
 // 1.20: under the title - "Five quick steps:", the old promise line left together
 // with the long cards under "More".
-set('t-sub', S.steps);
+set('t-sub', noAi ? S.sub : S.steps);   // without the AI step there are four, not five
 set('t-more', S.more);
 ['1', '2', '3', '5'].forEach(function (n) { set('t-st' + n + 'h', S['st' + n + 'h']); set('t-st' + n, S['st' + n]); });
+set('t-st1tabs', S.st1tabs);
 set('t-s1h', S.s1h); set('t-s1', S.s1, true);
 set('t-s2h', S.s2h); set('t-s2', S.s2, true);
 set('t-s3h', S.s3h);
@@ -871,6 +1067,7 @@ function paintKeys(map) {
   var html = SubtitleKeymap.isMac ? '<p>' + S.s3mac + '</p>' : '';
   order.forEach(function (id) {
     var label = SubtitleKeymap.label(map[id]);
+    if (id === 'explain' && noAi) return;
     if (label) html += '<p>' + kbd(label) + ' - ' + S.s3keys[id] + '</p>';
   });
   set('t-s3', html + S.s3tail, true);
@@ -885,6 +1082,10 @@ function paintSteps(map) {
   set('t-st4', S.st4 + (!SubtitleKeymap.isMac && label === 'Alt+E' ? ' ' + S.st4mac : ''));
 }
 
+if (noAi) {
+  document.getElementById('t-st4h').closest('li').hidden = true;
+  document.querySelector('#steps .req .n').textContent = '4';
+}
 paintKeys(SubtitleKeymap.defaults());
 paintSteps(SubtitleKeymap.defaults());
 try {
@@ -903,7 +1104,6 @@ try {
    with a button; the first click picks up the download with progress. */
 
 var NBSP = ' ';
-var TARGETS = ['en', 'ru', 'uk', 'pl', 'cs', 'sk', 'sl', 'hr', 'bg', 'ro', 'hu', 'el', 'de', 'nl', 'da', 'no', 'sv', 'fi', 'lt', 'es', 'pt', 'fr', 'it', 'tr', 'ar', 'he', 'hi', 'bn', 'mr', 'ta', 'te', 'kn', 'th', 'vi', 'id', 'ja', 'ko', 'zh', 'zh-Hant'];
 // Sample: a word in the "from" language. When translating into English the pair is es -> en (like status() in
 // background.js: Chrome always calls the en -> en pair 'unavailable'), and the sample is Spanish.
 var SAMPLES = {
@@ -911,31 +1111,36 @@ var SAMPLES = {
   es: { line: 'Lleva semanas trabajando en este problema tan obstinado.', word: 'obstinado' }
 };
 var SETTINGS_KEY = 'subtitle-translator:settings';
+// Clips of the "Try it on a video" button: sample language -> YouTube. TED-Ed channels, subtitles uploaded by the channel.
+var CLIPS = { en: 'l_NYrWqUR40', es: 'ErwsvIqoRyI' };
 
 var dl = document.getElementById('dl');
 var dlTitle = document.getElementById('dl-title');
 var dlText = document.getElementById('dl-text');
 var dlBar = document.getElementById('dl-bar');
 var dlBtn = document.getElementById('dl-btn');
+var dlTry = document.getElementById('dl-try');
 var dlHint = document.getElementById('t-demo-hint');
 var tip = document.getElementById('t-demo-tip');
 var lineEl = document.getElementById('t-demo-line');
 
+var toLang = document.getElementById('to-lang');
+var toErr = document.getElementById('to-err');
+
 var pair = null;          // { src, tgt }
+var gen = 0;              // pair number: answers, progress and the instance of an earlier pair do not touch the new one
+var saving = 0;           // number of the choice write: the last one is written and shown
+var writing = false;      // the last choice is still being written: the event of an earlier write does not move the list
+var chosen = false;       // the target language was chosen by the user or at install, not taken by default
 var translator = null;    // instance after create
 var state = 'check';
 var pickup = false;       // 'downloading' from the start without a gesture: "Downloading…" has a button
+var tries = 0;            // create number: the refusal of an earlier attempt does not overwrite the running one
+var quiet = null;         // timer of Chrome's silence, see listen()
+var share = null;         // last percent of the pair: there was progress, so silence is a slow network, not a stall
 var tipSeq = 0;           // hover number: a late answer for the previous word does not overwrite the new one
 var phraseText = '';
-var phraseAnswer;         // promise of the whole line's translation, one per page
-
-function browserTarget() {
-  var raw = '';
-  try { raw = chrome.i18n.getUILanguage(); } catch (e) { raw = ''; }
-  if (!raw) { try { raw = navigator.language || ''; } catch (e2) { raw = ''; } }
-  raw = String(raw).toLowerCase().split(/[-_]/)[0];
-  return TARGETS.indexOf(raw) === -1 ? 'en' : raw;
-}
+var phraseAnswer;         // promise of the whole line's translation, one per pair
 
 function pairFor(target) {
   return { src: String(target).toLowerCase().split(/[-_]/)[0] === 'en' ? 'es' : 'en', tgt: target };
@@ -943,7 +1148,7 @@ function pairFor(target) {
 
 function withTarget(cb) {
   var done = false;
-  function finish(target) { if (!done) { done = true; cb(target || browserTarget()); } }
+  function finish(target) { if (!done) { done = true; cb(target); } }
   try {
     chrome.storage.local.get([SETTINGS_KEY], function (items) {
       var saved = items && items[SETTINGS_KEY];
@@ -952,8 +1157,9 @@ function withTarget(cb) {
   } catch (e) { finish(null); }
 }
 
-// The texts name the pair the button downloads: {pair} = "EN → RU".
+// The texts name the pair the button downloads: {pair} = "EN → RU", and the language list: {to}.
 function withPair(text) {
+  text = text.replace('{to}', S.toL);
   return pair ? text.replace('{pair}', pair.src.toUpperCase() + NBSP + '→' + NBSP + pair.tgt.toUpperCase()) : text;
 }
 
@@ -975,30 +1181,50 @@ function tick() {
   return svg;
 }
 
-// state: check (not known yet) | idle (button) | busy (pct, or null without events) | done | fail | noapi | nopair
+// create() in Chrome can stay silent: neither a refusal nor progress. Wait this long
+// from the last sign of life and say so - with a button and another way out. If progress or the
+// instance comes later, the card returns to it by itself. After the first progress the percent stays on screen
+// and the wait is longer: on a slow network and while unpacking there are no events for tens of seconds.
+var QUIET_MS = 8000;
+var SLOW_MS = 45000;
+
+function listen(ms) {
+  var mine = gen;
+  var my = tries;
+  clearTimeout(quiet);
+  quiet = setTimeout(function () {
+    if (mine === gen && my === tries && (state === 'busy' || state === 'check')) render('stall', share);
+  }, ms || (share === null ? QUIET_MS : SLOW_MS));
+}
+
+// state: check (not known yet) | idle (button) | busy (pct, or null without events) | stall (Chrome is silent) |
+// done | fail | noapi | nopair
 function render(next, pct, message) {
   state = next;
+  if (next !== 'busy' && next !== 'check') clearTimeout(quiet);
   dl.setAttribute('data-state', next);
   dl.setAttribute('aria-busy', next === 'busy' ? 'true' : 'false');
   document.getElementById('dl-pair').textContent = pair ? pair.src.toUpperCase() + ' → ' + pair.tgt.toUpperCase() : '';
   dlTitle.textContent = '';
   if (next === 'done') dlTitle.appendChild(tick());
+  var determinate = (next === 'busy' || next === 'stall') && pct !== null && pct !== undefined;
   var title = S.dlT;
-  if (next === 'busy') title = S.dlBusy + (pct === null || pct === undefined ? '' : NBSP + pct + NBSP + '%');
+  if (next === 'busy' || determinate) title = S.dlBusy + (determinate ? NBSP + pct + NBSP + '%' : '');
   else if (next === 'done') title = S.dlDoneT;
   dlTitle.appendChild(document.createTextNode(title));
   var text = '';
   if (next === 'idle' || (next === 'busy' && pickup)) text = withPair(S.dlS);
-  else if (next === 'done') text = S.dlDoneS;
+  else if (next === 'busy') text = S.dlWait;
+  else if (next === 'stall') text = determinate ? S.dlSlow : withPair(S.dlStall);
+  else if (next === 'done') text = S.dlDoneS + ' ' + S.dlTryS;
   else if (next === 'noapi') text = S.dlNoApi;
-  else if (next === 'nopair') text = S.dlNoPair;
-  else if (next === 'fail') text = message || S.dlFail;
+  else if (next === 'nopair') text = withPair(S.dlNoPair);
+  else if (next === 'fail') text = withPair(message || S.dlFail);
   dlText.textContent = text;
   show(dlText, !!text);
   // Red only for what failed for the user; "needs Chrome 138" and "pair not supported" are information, not errors.
   dlText.classList.toggle('bad', next === 'fail');
   if (next === 'fail') dlText.setAttribute('role', 'alert'); else dlText.removeAttribute('role');
-  var determinate = next === 'busy' && pct !== null && pct !== undefined;
   show(dlBar, determinate);
   if (determinate) {
     dlBar.setAttribute('aria-valuenow', String(pct));
@@ -1007,11 +1233,13 @@ function render(next, pct, message) {
     dlBar.removeAttribute('aria-valuenow');
     dlBar.firstElementChild.style.width = '0';
   }
-  show(dlBtn, next === 'idle' || next === 'fail' || (next === 'busy' && pickup));
-  dlBtn.textContent = next === 'fail' ? S.dlRetry : S.dlGo;
-  dlBtn.classList.toggle('primary', next !== 'fail');
+  var again = next === 'fail' || next === 'stall';
+  show(dlBtn, next === 'idle' || again || (next === 'busy' && pickup));
+  dlBtn.textContent = again ? S.dlRetry : S.dlGo;
+  dlBtn.classList.toggle('primary', !again);
   dlBtn.disabled = false;
-  show(dlHint, next === 'idle' || next === 'busy' || next === 'fail');
+  show(dlTry, next === 'done');
+  show(dlHint, next === 'idle' || next === 'busy' || again);
   show(dl, next !== 'check');
 }
 
@@ -1023,9 +1251,12 @@ function reason(err) {
   return S.dlFail;
 }
 
+// Only availability() may say "pair not supported": create() answers with the same NotSupportedError
+// on a pair Chrome can do, and the card used to lock the user out without a button.
 function failed(err) {
-  if (err && err.name === 'NotSupportedError') render('nopair');
-  else render('fail', null, reason(err));
+  console.warn('[subtitle-translator] welcome:', err && err.name, err && err.message);
+  share = null;
+  render('fail', null, reason(err));
 }
 
 function ready(t) {
@@ -1036,34 +1267,52 @@ function ready(t) {
 
 // create from the click handler: the user gesture is still alive, there is no await before create.
 function download() {
+  var mine = gen;
+  tries++;
   pickup = false;
-  render('busy', null);
+  render('busy', share);
+  listen();
   var opts = {
     sourceLanguage: pair.src,
     targetLanguage: pair.tgt,
     monitor: function (m) {
       m.addEventListener('downloadprogress', function (e) {
-        if (state !== 'busy') return;
+        if (mine !== gen || (state !== 'busy' && state !== 'stall')) return;
         var loaded = Number(e && e.loaded);
         if (e && e.total > 0 && loaded > 1) loaded = loaded / e.total;
         if (!isFinite(loaded)) return;
-        render('busy', Math.round(Math.min(1, Math.max(0, loaded)) * 100));
+        share = Math.round(Math.min(1, Math.max(0, loaded)) * 100);
+        render('busy', share);
+        listen();
       });
     }
   };
   var made;
   try { made = Translator.create(opts); } catch (e) { made = Promise.reject(e); }
-  made.then(ready, failed);
+  settle(made, mine);
+}
+
+// An instance keeps the model in memory until it is released: an abandoned one would hang until the page closes.
+function release(t) { try { t.destroy(); } catch (e) { /* already released */ } }
+
+function settle(made, mine) {
+  var my = tries;
+  made.then(function (t) { if (mine === gen && !translator) ready(t); else release(t); },
+    function (err) { if (mine === gen && my === tries && !translator) failed(err); });
 }
 
 // The pack is already there: an instance without a monitor and without noise, the card says "downloaded" at once.
 function load() {
   var made;
+  tries++;
+  listen();
   try { made = Translator.create({ sourceLanguage: pair.src, targetLanguage: pair.tgt }); } catch (e) { made = Promise.reject(e); }
-  made.then(ready, failed);
+  settle(made, gen);
 }
 
-dlBtn.addEventListener('click', function () { if (state === 'idle' || state === 'fail' || (state === 'busy' && pickup)) download(); });
+dlTry.textContent = S.dlTry;
+dlTry.addEventListener('click', function () { window.open('https://www.youtube.com/watch?v=' + CLIPS[pair.src], '_blank', 'noopener'); });
+dlBtn.addEventListener('click', function () { if (state === 'idle' || state === 'fail' || state === 'stall' || (state === 'busy' && pickup)) download(); });
 
 function paintLine() {
   var sample = SAMPLES[pair.src];
@@ -1093,23 +1342,30 @@ function showTip(w) {
   [].forEach.call(lineEl.querySelectorAll('.w.on, .w.hint'), function (x) { x.classList.remove('on', 'hint'); });
   w.classList.add('on');
   var phrase = document.getElementById('t-demo-phrase');
+  var answered = false;
   function paint(text, withPhrase) {
     document.getElementById('t-demo-src').textContent = word;
     document.getElementById('t-demo-word').textContent = text;
     if (!withPhrase) show(phrase, false);
     tip.classList.add('on');
   }
+  // A silent sample is a refusal too, not an empty space.
+  setTimeout(function () { if (mine === tipSeq && !answered) paint('…', false); }, 500);
+  setTimeout(function () { if (mine === tipSeq && !answered) paint(S.dlTipFail, false); }, QUIET_MS);
   translator.translate(word).then(function (text) {
     if (mine !== tipSeq) return;
+    answered = true;
     paint(text, false);
     if (!phraseAnswer) phraseAnswer = translator.translate(phraseText);
-    phraseAnswer.then(function (full) {
+    var asked = phraseAnswer;
+    asked.then(function (full) {
       if (mine !== tipSeq) return;
       phrase.textContent = full;
       show(phrase, !!full);
-    }, function () { phraseAnswer = null; });
+    }, function () { if (phraseAnswer === asked) phraseAnswer = null; });
   }, function () {
     if (mine !== tipSeq) return;
+    answered = true;
     paint(S.dlTipFail, false);
   });
 }
@@ -1128,41 +1384,132 @@ lineEl.addEventListener('focusin', function (e) {
 });
 lineEl.addEventListener('focusout', hideTip);
 
-set('t-demo-hint', S.dlHint);
-render('check');
-if (typeof Translator === 'undefined') {
-  withTarget(function (target) { pair = pairFor(target); paintLine(); set('t-foot', withPair(S.foot)); render('noapi'); });
-} else {
-  withTarget(function (target) {
-    pair = pairFor(target);
-    paintLine();
-    set('t-foot', withPair(S.foot));
-    var asked = false;
-    // If availability stays silent, the user is not left without a button: a click still asks Chrome honestly.
-    var wait = setTimeout(function () { if (state === 'check') render('idle'); }, 2000);
-    Translator.availability({ sourceLanguage: pair.src, targetLanguage: pair.tgt }).then(function (a) {
-      clearTimeout(wait);
-      if (asked) return;
-      asked = true;
-      // An answer later than the timer: while nobody has clicked (idle) it is still valid; after a click it is not.
-      if (state === 'idle') {
-        if (a === 'available') load();
-        else if (a === 'unavailable') render('nopair');
-        return;
-      }
-      if (state !== 'check') return;
+// Is the pack of the pair shown on the page ready.
+function ask() {
+  var mine = gen;
+  // If availability stays silent, the user is not left without a button: a click still asks Chrome honestly.
+  var wait = setTimeout(function () { if (mine === gen && state === 'check') render('idle'); }, 2000);
+  Translator.availability({ sourceLanguage: pair.src, targetLanguage: pair.tgt }).then(function (a) {
+    clearTimeout(wait);
+    if (mine !== gen) return;
+    // An answer later than the timer: while nobody has clicked (idle) it is still valid; after a click it is not.
+    if (state === 'idle') {
       if (a === 'available') load();
-      else if (a === 'downloading') {
-        if (navigator.userActivation && navigator.userActivation.isActive) download();
-        else { pickup = true; render('busy', null); }
-      } else if (a === 'unavailable') render('nopair');
-      else render('idle');
-    }, function () {
-      clearTimeout(wait);
-      if (state === 'check') render('nopair');
-    });
+      else if (a === 'unavailable') render('nopair');
+      return;
+    }
+    if (state !== 'check') return;
+    if (a === 'available') load();
+    else if (a === 'downloading') {
+      if (navigator.userActivation && navigator.userActivation.isActive) download();
+      else { pickup = true; render('busy', null); }
+    } else if (a === 'unavailable') render('nopair');
+    else render('idle');
+  }, function () {
+    clearTimeout(wait);
+    if (mine === gen && state === 'check') render('idle');   // no answer about the pair - no verdict either
   });
 }
+
+// Nobody chose the language and it came out as English: the browser is in English or in a language
+// we do not have. Such a user rarely needs a translation into English, so the list does
+// not show English as settled but asks to choose.
+var pick = document.createElement('option');
+pick.value = '';
+pick.disabled = true;
+pick.textContent = S.toPick;
+
+function paintTo() {
+  var ask = !chosen && pair.tgt === 'en';
+  var miss = ask ? SubtitleUiLang.missing() : '';
+  if (ask) toLang.insertBefore(pick, toLang.firstChild);
+  else if (pick.parentNode) toLang.removeChild(pick);
+  toLang.classList.toggle('ask', ask);
+  if (!writing) toLang.value = ask ? '' : pair.tgt;
+  var name = miss;
+  try { name = new Intl.DisplayNames([LANG], { type: 'language' }).of(miss.replace(/_/g, '-')) || miss; } catch (e) { /* the tag breaks the rules - use it as is */ }
+  document.getElementById('to-miss').textContent = S.toMiss.replace('{lang}', name);
+  show(document.getElementById('to-miss'), !!miss);
+  show(document.getElementById('to-en'), pair.tgt === 'en');
+  // A screen reader reads hidden text through aria-describedby anyway: name only what is visible.
+  toLang.setAttribute('aria-describedby', 'to-note' + (miss ? ' to-miss' : '') + (pair.tgt === 'en' ? ' to-en' : ''));
+}
+
+// Switch the whole page to this target language: a choice here, the write after install, a change in ⚙ on the video.
+// Empty - the settings have no language, take the default.
+function apply(saved) {
+  var target = saved || SubtitleUiLang.defaultTarget();
+  chosen = !!saved;
+  if (pair && pair.tgt === target) { paintTo(); return; }
+  gen++;
+  hideTip();
+  show(toErr, false);
+  if (translator) release(translator);
+  translator = null;
+  phraseAnswer = null;
+  pickup = false;
+  share = null;
+  pair = pairFor(target);
+  paintTo();
+  paintLine();
+  set('t-foot', withPair(S.foot));
+  if (typeof Translator === 'undefined') { render('noapi'); return; }
+  render('check');
+  ask();
+}
+
+// Write only targetLanguage, the other keys stay as they are. The page switches to the new
+// language after the write: if it failed, show the old one and say so.
+function saveTarget(code) {
+  var mine = ++saving;
+  writing = true;
+  show(toErr, false);
+  function failedSave() {
+    if (mine !== saving) return;
+    writing = false;
+    if (pair) paintTo();
+    show(toErr, true);
+  }
+  try {
+    chrome.storage.local.get([SETTINGS_KEY], function (items) {
+      if (mine !== saving) return;
+      if (chrome.runtime.lastError) { failedSave(); return; }
+      var settings = (items && items[SETTINGS_KEY]) || {};
+      settings.targetLanguage = code;
+      var patch = {};
+      patch[SETTINGS_KEY] = settings;
+      chrome.storage.local.set(patch, function () {
+        if (chrome.runtime.lastError) { failedSave(); return; }
+        if (mine === saving) { writing = false; apply(code); }
+      });
+    });
+  } catch (e) { failedSave(); }
+}
+
+SubtitleUiLang.TARGETS.forEach(function (t) {
+  var opt = document.createElement('option');
+  opt.value = t[0];
+  opt.lang = t[0];
+  opt.textContent = t[1];
+  toLang.appendChild(opt);
+});
+set('to-label', S.toL);
+set('to-note', S.toNote);
+set('to-en', S.toEn);
+toErr.textContent = S.toErr;
+toLang.addEventListener('change', function () { saveTarget(toLang.value); });
+
+set('t-demo-hint', S.dlHint);
+render('check');
+try {
+  chrome.storage.onChanged.addListener(function (changes, area) {
+    if (area !== 'local' || !changes[SETTINGS_KEY]) return;
+    var saved = changes[SETTINGS_KEY].newValue;
+    apply(saved && saved.targetLanguage);
+  });
+} catch (e) { /* a test page without chrome.storage */ }
+// The page opens together with the write of the defaults: if that came before the answer, it is the right one.
+withTarget(function (target) { if (!pair) apply(target); });
 
 set('t-s4h', S.s4h); set('t-s4', S.s4, true);
 document.getElementById('t-support').textContent = S.support;

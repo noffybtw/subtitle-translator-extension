@@ -113,7 +113,10 @@
     restoredList: { ru: 'Список возвращён', en: 'List restored', uk: 'Список повернуто', es: 'Lista recuperada', de: 'Liste wiederhergestellt', pt: 'Lista restaurada', pl: 'Lista przywrócona', cs: 'Seznam obnoven', fr: 'Liste restaurée', it: 'Lista ripristinata', tr: 'Liste geri yüklendi', ja: 'リストを復元しました', ko: '단어장을 복원했습니다', id: 'Daftar dipulihkan', 'zh-CN': '列表已恢复', 'zh-TW': '已還原單字本' },
     dlModel: { ru: 'Скачиваю модель перевода…', en: 'Downloading translation model…', uk: 'Завантажую модель перекладу…', es: 'Descargando el modelo de traducción…', de: 'Übersetzungsmodell wird geladen…', pt: 'Baixando o modelo de tradução…', pl: 'Pobieram model tłumaczenia…', cs: 'Stahuji model překladu…', fr: 'Téléchargement du modèle de traduction…', it: 'Download del modello di traduzione…', tr: 'Çeviri modeli indiriliyor…', ja: '翻訳モデルをダウンロード中…', ko: '번역 모델 다운로드 중…', id: 'Mengunduh model terjemahan…', 'zh-CN': '正在下载翻译模型…', 'zh-TW': '正在下載翻譯模型…' },
     dlDone: { ru: 'Модель готова', en: 'Model ready', uk: 'Модель готова', es: 'Modelo listo', de: 'Modell bereit', pt: 'Modelo pronto', pl: 'Model gotowy', cs: 'Model je připraven', fr: 'Modèle prêt', it: 'Modello pronto', tr: 'Model hazır', ja: 'モデルの準備完了', ko: '모델 준비 완료', id: 'Model siap', 'zh-CN': '模型已就绪', 'zh-TW': '模型已就緒' },
-    noSubs: { ru: 'Субтитры не найдены - включи их в плеере', en: 'No subtitles found - turn them on in the player', uk: 'Субтитрів не знайдено - увімкни їх у плеєрі', es: 'No hay subtítulos - actívalos en el reproductor', de: 'Keine Untertitel gefunden - schalte sie im Player ein', pt: 'Nenhuma legenda encontrada - ative-as no player', pl: 'Nie znaleziono napisów - włącz je w odtwarzaczu', cs: 'Titulky nenalezeny - zapni je v přehrávači', fr: 'Aucun sous-titre trouvé - activez-les dans le lecteur', it: 'Nessun sottotitolo trovato - attivali nel lettore', tr: 'Altyazı bulunamadı - oynatıcıda açın', ja: '字幕が見つかりません - プレーヤーでオンにしてください', ko: '자막을 찾을 수 없습니다 - 플레이어에서 자막을 켜세요', id: 'Subtitel tidak ditemukan - aktifkan di pemutar', 'zh-CN': '未找到字幕 - 请在播放器中打开字幕', 'zh-TW': '找不到字幕 - 請在播放器中開啟字幕' },
+    noSubs: { ru: 'Субтитры не найдены. Если они есть у видео, включи их в плеере', en: 'No subtitles found. If the video has them, turn them on in the player', uk: 'Субтитрів не знайдено. Якщо вони є у відео, увімкни їх у плеєрі', es: 'No hay subtítulos. Si el vídeo los tiene, actívalos en el reproductor', de: 'Keine Untertitel gefunden. Falls das Video welche hat, schalte sie im Player ein', pt: 'Nenhuma legenda encontrada. Se o vídeo tiver legendas, ative-as no player', pl: 'Nie znaleziono napisów. Jeśli film je ma, włącz je w odtwarzaczu', cs: 'Titulky nenalezeny. Pokud je video má, zapni je v přehrávači', fr: 'Aucun sous-titre trouvé. Si la vidéo en a, activez-les dans le lecteur', it: 'Nessun sottotitolo trovato. Se il video li ha, attivali nel lettore', tr: 'Altyazı bulunamadı. Videoda varsa oynatıcıda açın', ja: '字幕が見つかりません。動画に字幕がある場合は、プレーヤーでオンにしてください', ko: '자막을 찾을 수 없습니다. 영상에 자막이 있다면 플레이어에서 켜세요', id: 'Subtitel tidak ditemukan. Jika videonya punya, aktifkan di pemutar', 'zh-CN': '未找到字幕。如果视频有字幕，请在播放器中打开', 'zh-TW': '找不到字幕。如果影片有字幕，請在播放器中開啟' },
+    noVideo: { ru: 'Видео здесь нет. Если плеер есть, кликни по нему и нажми {key} ещё раз', en: 'No video found here. If there is a player, click it and press {key} again', uk: 'Відео тут немає. Якщо плеєр є, клікни по ньому й натисни {key} ще раз', es: 'Aquí no hay vídeo. Si ves un reproductor, haz clic en él y pulsa {key} otra vez', de: 'Hier ist kein Video. Falls ein Player da ist, klick ihn an und drücke {key} erneut', pt: 'Nenhum vídeo aqui. Se houver um player, clique nele e pressione {key} de novo', pl: 'Nie ma tu wideo. Jeśli jest odtwarzacz, kliknij go i naciśnij {key} ponownie', cs: 'Žádné video tu není. Pokud je tu přehrávač, klikni na něj a stiskni {key} znovu', fr: 'Pas de vidéo ici. S’il y a un lecteur, cliquez dessus et appuyez encore sur {key}', it: 'Nessun video qui. Se c’è un lettore, cliccaci e premi di nuovo {key}', tr: 'Burada video yok. Oynatıcı varsa tıklayın ve {key} tuşuna yeniden basın', ja: '動画が見つかりません。プレーヤーがあれば、クリックして {key} をもう一度押してください', ko: '여기에 동영상이 없습니다. 플레이어가 있으면 클릭하고 {key} 키를 다시 누르세요', id: 'Tidak ada video di sini. Jika ada pemutar, klik lalu tekan {key} lagi', 'zh-CN': '这里没有视频。如果有播放器，请点击它，再按一次 {key}', 'zh-TW': '這裡沒有影片。如果有播放器，請點擊它，再按一次 {key}' },
+    subsOff: { ru: 'Субтитры выключены - включи их в плеере', en: 'Subtitles are off - turn them on in the player', uk: 'Субтитри вимкнено - увімкни їх у плеєрі', es: 'Los subtítulos están desactivados - actívalos en el reproductor', de: 'Untertitel sind aus - schalte sie im Player ein', pt: 'As legendas estão desativadas - ative-as no player', pl: 'Napisy są wyłączone - włącz je w odtwarzaczu', cs: 'Titulky jsou vypnuté - zapni je v přehrávači', fr: 'Les sous-titres sont désactivés - activez-les dans le lecteur', it: 'I sottotitoli sono disattivati - attivali nel lettore', tr: 'Altyazılar kapalı - oynatıcıda açın', ja: '字幕がオフです - プレーヤーでオンにしてください', ko: '자막이 꺼져 있습니다 - 플레이어에서 자막을 켜세요', id: 'Subtitel nonaktif - aktifkan di pemutar', 'zh-CN': '字幕已关闭 - 请在播放器中打开字幕', 'zh-TW': '字幕已關閉 - 請在播放器中開啟字幕' },
+    subsOffKey: { ru: 'Субтитры выключены - включи их в плеере или нажми {key}', en: 'Subtitles are off - turn them on in the player or press {key}', uk: 'Субтитри вимкнено - увімкни їх у плеєрі або натисни {key}', es: 'Subtítulos desactivados - actívalos en el reproductor o pulsa {key}', de: 'Untertitel sind aus - schalte sie im Player ein oder drücke {key}', pt: 'Legendas desativadas - ative-as no player ou pressione {key}', pl: 'Napisy są wyłączone - włącz je w odtwarzaczu lub naciśnij {key}', cs: 'Titulky jsou vypnuté - zapni je v přehrávači nebo stiskni {key}', fr: 'Sous-titres désactivés - activez-les dans le lecteur ou appuyez sur {key}', it: 'Sottotitoli disattivati - attivali nel lettore o premi {key}', tr: 'Altyazılar kapalı - oynatıcıda açın veya {key} tuşuna basın', ja: '字幕がオフです - プレーヤーでオンにするか {key} を押してください', ko: '자막이 꺼져 있습니다 - 플레이어에서 켜거나 {key} 키를 누르세요', id: 'Subtitel nonaktif - aktifkan di pemutar atau tekan {key}', 'zh-CN': '字幕已关闭 - 请在播放器中打开或按 {key}', 'zh-TW': '字幕已關閉 - 請在播放器中開啟或按 {key}' },
     emptyList: { ru: 'Список пуст - кликай по словам в субтитрах', en: 'List is empty - click words in subtitles', uk: 'Список порожній - клікай по словах у субтитрах', es: 'La lista está vacía - haz clic en palabras de los subtítulos', de: 'Liste ist leer - klick auf Wörter in den Untertiteln', pt: 'A lista está vazia - clique em palavras nas legendas', pl: 'Lista jest pusta - klikaj słowa w napisach', cs: 'Seznam je prázdný - klikej na slova v titulcích', fr: 'La liste est vide - cliquez sur des mots dans les sous-titres', it: 'La lista è vuota - clicca le parole nei sottotitoli', tr: 'Liste boş - altyazıdaki kelimelere tıklayın', ja: 'リストが空です - 字幕の単語をクリックしてください', ko: '단어장이 비어 있습니다 - 자막의 단어를 클릭하세요', id: 'Daftar kosong - klik kata di subtitel', 'zh-CN': '列表为空 - 请在字幕中点击单词', 'zh-TW': '單字本是空的 - 請在字幕中點擊單字' },
     reset: { ru: 'Сбросить настройки', en: 'Reset settings', uk: 'Скинути налаштування', es: 'Restablecer ajustes', de: 'Zurücksetzen', pt: 'Redefinir configurações', pl: 'Resetuj ustawienia', cs: 'Obnovit nastavení', fr: 'Réinitialiser les réglages', it: 'Ripristina impostazioni', tr: 'Ayarları sıfırla', ja: '設定をリセット', ko: '설정 초기화', id: 'Reset pengaturan', 'zh-CN': '重置设置', 'zh-TW': '重設設定' },
     // Keys in hints are filled in from the user's key map (keymap.js), not
@@ -181,19 +184,23 @@
     rowGloss: { ru: 'Перевод у сохранённых слов и фраз', en: 'Translation next to saved words & phrases', uk: 'Переклад біля збережених слів і фраз', es: 'Traducción junto a palabras y frases guardadas', de: 'Übersetzung neben gespeicherten Wörtern und Phrasen', pt: 'Tradução ao lado de palavras e expressões salvas', pl: 'Tłumaczenie obok zapisanych słów i fraz', cs: 'Překlad u uložených slov a frází', fr: 'Traduction à côté des mots et expressions enregistrés', it: 'Traduzione accanto a parole e frasi salvate', tr: 'Kayıtlı kelime ve ifadelerin yanında çeviri', ja: '保存した単語やフレーズの横に訳を表示', ko: '저장한 단어와 구문 옆에 번역', id: 'Terjemahan di samping kata & frasa tersimpan', 'zh-CN': '已保存单词和短语旁显示翻译', 'zh-TW': '已儲存單字與片語旁顯示翻譯' },
     errUnsupported: { ru: 'Нет встроенного переводчика - нужен Google Chrome 138+ на компьютере', en: 'No built-in translator - you need Google Chrome 138+ on a computer', uk: 'Немає вбудованого перекладача - потрібен Google Chrome 138+ на ПК', es: 'Sin traductor integrado - necesitas Google Chrome 138+ en un ordenador', de: 'Kein integrierter Übersetzer - du brauchst Google Chrome 138+ am Computer', pt: 'Sem tradutor integrado - você precisa do Google Chrome 138+ no computador', pl: 'Brak wbudowanego tłumacza - potrzebujesz Google Chrome 138+ na komputerze', cs: 'Chybí vestavěný překladač - potřebuješ Google Chrome 138+ na počítači', fr: 'Pas de traducteur intégré - il faut Google Chrome 138+ sur ordinateur', it: 'Nessun traduttore integrato - serve Google Chrome 138+ su computer', tr: 'Yerleşik çevirmen yok - bilgisayarda Google Chrome 138+ gerekir', ja: '内蔵翻訳がありません - パソコン版 Google Chrome 138以降が必要です', ko: '내장 번역기가 없습니다 - 컴퓨터의 Google Chrome 138 이상이 필요합니다', id: 'Tidak ada penerjemah bawaan - kamu butuh Google Chrome 138+ di komputer', 'zh-CN': '没有内置翻译器 - 需要电脑版 Google Chrome 138+', 'zh-TW': '沒有內建翻譯 - 需要電腦版 Google Chrome 138 以上版本' },
     errTimeout: { ru: 'Переводчик Chrome не отвечает - попробуй перезапустить браузер', en: 'Chrome translator is not responding - try restarting the browser', uk: 'Перекладач Chrome не відповідає - спробуй перезапустити браузер', es: 'El traductor de Chrome no responde - prueba a reiniciar el navegador', de: 'Der Übersetzer von Chrome antwortet nicht - starte den Browser neu', pt: 'O tradutor do Chrome não está respondendo - tente reiniciar o navegador', pl: 'Tłumacz Chrome nie odpowiada - spróbuj uruchomić ponownie przeglądarkę', cs: 'Překladač Chromu neodpovídá - zkus restartovat prohlížeč', fr: 'Le traducteur de Chrome ne répond pas - essayez de redémarrer le navigateur', it: 'Il traduttore di Chrome non risponde - prova a riavviare il browser', tr: 'Chrome çevirmeni yanıt vermiyor - tarayıcıyı yeniden başlatmayı deneyin', ja: 'Chrome の翻訳が応答しません - ブラウザを再起動してください', ko: 'Chrome 번역기가 응답하지 않습니다 - 브라우저를 다시 시작해 보세요', id: 'Penerjemah Chrome tidak merespons - coba mulai ulang browser', 'zh-CN': 'Chrome 翻译器无响应 - 请尝试重启浏览器', 'zh-TW': 'Chrome 翻譯沒有回應 - 請試著重新啟動瀏覽器' },
-    errCreateTimeout: { ru: 'Модель не загрузилась за 5 минут - нажми ⚙ ещё раз, чтобы повторить', en: 'The model did not load within 5 minutes - click ⚙ again to retry', uk: 'Модель не завантажилася за 5 хвилин - натисни ⚙ ще раз, щоб повторити', es: 'El modelo no se cargó en 5 minutos - haz clic en ⚙ otra vez para reintentarlo', de: 'Das Modell wurde nicht innerhalb von 5 Minuten geladen - klick noch mal auf ⚙', pt: 'O modelo não carregou em 5 minutos - clique em ⚙ de novo para tentar outra vez', pl: 'Model nie wczytał się w 5 minut - kliknij ⚙ jeszcze raz, aby ponowić', cs: 'Model se nenačetl do 5 minut - pro nový pokus klikni znovu na ⚙', fr: 'Le modèle ne s’est pas chargé en 5 minutes - cliquez de nouveau sur ⚙ pour réessayer', it: 'Il modello non si è caricato entro 5 minuti - clicca di nuovo ⚙ per riprovare', tr: 'Model 5 dakika içinde yüklenmedi - yeniden denemek için ⚙ simgesine tekrar tıklayın', ja: 'モデルが5分以内に読み込まれませんでした - もう一度 ⚙ をクリックして再試行してください', ko: '모델이 5분 안에 로드되지 않았습니다 - ⚙를 다시 클릭해 재시도하세요', id: 'Model tidak termuat dalam 5 menit - klik ⚙ lagi untuk mencoba ulang', 'zh-CN': '模型在 5 分钟内未能加载 - 请再次点击 ⚙ 重试', 'zh-TW': '模型在 5 分鐘內未能載入 - 請再點一次 ⚙ 重試' },
-    errUnavailable: { ru: 'Переводчик Chrome не поддерживает эту пару языков', en: 'Chrome’s translator does not support this language pair', uk: 'Перекладач Chrome не підтримує цю пару мов', es: 'El traductor de Chrome no admite este par de idiomas', de: 'Der Übersetzer von Chrome unterstützt dieses Sprachpaar nicht', pt: 'O tradutor do Chrome não suporta este par de idiomas', pl: 'Tłumacz Chrome nie obsługuje tej pary języków', cs: 'Překladač Chromu tento jazykový pár nepodporuje', fr: 'Le traducteur de Chrome ne prend pas en charge cette paire de langues', it: 'Il traduttore di Chrome non supporta questa coppia di lingue', tr: 'Chrome’un çevirmeni bu dil çiftini desteklemiyor', ja: 'Chrome の翻訳はこの言語ペアに対応していません', ko: 'Chrome 번역기가 이 언어쌍을 지원하지 않습니다', id: 'Penerjemah Chrome tidak mendukung pasangan bahasa ini', 'zh-CN': 'Chrome 翻译器不支持该语言对', 'zh-TW': 'Chrome 翻譯不支援此語言組合' },
+    errWait: { ru: 'Жду переводчик Chrome. Если долго - перезапусти браузер или выбери другой язык', en: 'Waiting for Chrome’s translator. If it takes long, restart the browser or pick another language', uk: 'Чекаю на перекладач Chrome. Якщо довго - перезапусти браузер або обери іншу мову', es: 'Esperando al traductor de Chrome. Si tarda, reinicia el navegador o elige otro idioma', de: 'Warte auf den Übersetzer von Chrome. Dauert es lange, starte den Browser neu oder wähl eine andere Sprache', pt: 'Aguardando o tradutor do Chrome. Se demorar, reinicie o navegador ou escolha outro idioma', pl: 'Czekam na tłumacza Chrome. Jeśli to trwa długo, uruchom ponownie przeglądarkę lub wybierz inny język', cs: 'Čekám na překladač Chromu. Když to trvá dlouho, restartuj prohlížeč nebo vyber jiný jazyk', fr: 'En attente du traducteur de Chrome. Si c’est long, redémarrez le navigateur ou choisissez une autre langue', it: 'In attesa del traduttore di Chrome. Se ci vuole troppo, riavvia il browser o scegli un’altra lingua', tr: 'Chrome çevirmeni bekleniyor. Uzun sürerse tarayıcıyı yeniden başlatın veya başka bir dil seçin', ja: 'Chrome の翻訳を待っています。長くかかる場合は、ブラウザを再起動するか別の言語を選んでください', ko: 'Chrome 번역기를 기다리는 중입니다. 오래 걸리면 브라우저를 다시 시작하거나 다른 언어를 선택하세요', id: 'Menunggu penerjemah Chrome. Jika lama, mulai ulang browser atau pilih bahasa lain', 'zh-CN': '正在等待 Chrome 翻译器。如果等待太久,请重启浏览器或选择其他语言', 'zh-TW': '正在等待 Chrome 翻譯。如果等太久，請重新啟動瀏覽器或選擇其他語言' },
+    errCreateTimeout: { ru: 'Перевод не загрузился за 5 минут - перезапусти браузер или выбери другой язык', en: 'The translation did not load in 5 minutes - restart the browser or pick another language', uk: 'Переклад не завантажився за 5 хвилин - перезапусти браузер або обери іншу мову', es: 'La traducción no se cargó en 5 minutos - reinicia el navegador o elige otro idioma', de: 'Die Übersetzung wurde in 5 Minuten nicht geladen - starte den Browser neu oder wähl eine andere Sprache', pt: 'A tradução não carregou em 5 minutos - reinicie o navegador ou escolha outro idioma', pl: 'Tłumaczenie nie wczytało się w 5 minut - uruchom ponownie przeglądarkę lub wybierz inny język', cs: 'Překlad se nenačetl do 5 minut - restartuj prohlížeč nebo vyber jiný jazyk', fr: 'La traduction ne s’est pas chargée en 5 minutes - redémarrez le navigateur ou choisissez une autre langue', it: 'La traduzione non si è caricata in 5 minuti - riavvia il browser o scegli un’altra lingua', tr: 'Çeviri 5 dakikada yüklenmedi - tarayıcıyı yeniden başlatın veya başka bir dil seçin', ja: '翻訳が5分以内に読み込まれませんでした - ブラウザを再起動するか別の言語を選んでください', ko: '번역이 5분 안에 로드되지 않았습니다 - 브라우저를 다시 시작하거나 다른 언어를 선택하세요', id: 'Terjemahan tidak termuat dalam 5 menit - mulai ulang browser atau pilih bahasa lain', 'zh-CN': '翻译在 5 分钟内未能加载 - 请重启浏览器或选择其他语言', 'zh-TW': '翻譯在 5 分鐘內未能載入 - 請重新啟動瀏覽器或選擇其他語言' },
+    errCreate: { ru: 'Chrome не смог включить этот перевод - выбери другой язык или перезапусти браузер', en: 'Chrome could not start this translation - pick another language or restart the browser', uk: 'Chrome не зміг увімкнути цей переклад - обери іншу мову або перезапусти браузер', es: 'Chrome no pudo iniciar esta traducción - elige otro idioma o reinicia el navegador', de: 'Chrome konnte diese Übersetzung nicht starten - wähl eine andere Sprache oder starte den Browser neu', pt: 'O Chrome não conseguiu iniciar esta tradução - escolha outro idioma ou reinicie o navegador', pl: 'Chrome nie uruchomił tego tłumaczenia - wybierz inny język lub uruchom ponownie przeglądarkę', cs: 'Chrome tento překlad nespustil - vyber jiný jazyk nebo restartuj prohlížeč', fr: 'Chrome n’a pas pu lancer cette traduction - choisissez une autre langue ou redémarrez le navigateur', it: 'Chrome non è riuscito ad avviare questa traduzione - scegli un’altra lingua o riavvia il browser', tr: 'Chrome bu çeviriyi başlatamadı - başka bir dil seçin veya tarayıcıyı yeniden başlatın', ja: 'Chrome はこの翻訳を開始できませんでした - 別の言語を選ぶかブラウザを再起動してください', ko: 'Chrome에서 이 번역을 시작하지 못했습니다 - 다른 언어를 선택하거나 브라우저를 다시 시작하세요', id: 'Chrome tidak bisa memulai terjemahan ini - pilih bahasa lain atau mulai ulang browser', 'zh-CN': 'Chrome 未能启动此翻译 - 请选择其他语言或重启浏览器', 'zh-TW': 'Chrome 無法啟動此翻譯 - 請選擇其他語言或重新啟動瀏覽器' },
+    errUnavailable: { ru: 'Переводчик Chrome не поддерживает эту пару языков - выбери другой язык', en: 'Chrome’s translator does not support this language pair - pick another language', uk: 'Перекладач Chrome не підтримує цю пару мов - обери іншу мову', es: 'El traductor de Chrome no admite este par de idiomas - elige otro idioma', de: 'Chrome übersetzt dieses Sprachpaar nicht - wähle eine andere Sprache', pt: 'O tradutor do Chrome não suporta este par de idiomas - escolha outro idioma', pl: 'Tłumacz Chrome nie obsługuje tej pary języków - wybierz inny język', cs: 'Překladač Chromu tento jazykový pár nepodporuje - vyber jiný jazyk', fr: 'Chrome ne traduit pas cette paire de langues - choisissez une autre langue', it: 'Chrome non traduce questa coppia di lingue - scegli un’altra lingua', tr: 'Chrome’un çevirmeni bu dil çiftini desteklemiyor - başka bir dil seçin', ja: 'Chrome の翻訳はこの言語ペアに対応していません - 別の言語を選んでください', ko: 'Chrome 번역기가 이 언어쌍을 지원하지 않습니다 - 다른 언어를 선택하세요', id: 'Penerjemah Chrome tidak mendukung pasangan bahasa ini - pilih bahasa lain', 'zh-CN': 'Chrome 翻译器不支持该语言对 - 请选择其他语言', 'zh-TW': 'Chrome 翻譯不支援此語言組合 - 請選擇其他語言' },
     errGesture: { ru: 'Языковой пакет ещё не скачан - открой ⚙ на видео, загрузка начнётся сама', en: 'The language pack is not downloaded yet - open ⚙ on the video to start', uk: 'Мовний пакет ще не завантажено - відкрий ⚙ на відео, і він завантажиться', es: 'Falta el paquete de idioma - abre ⚙ en el vídeo y se descargará solo', de: 'Sprachpaket fehlt noch - öffne ⚙ im Video, dann lädt es von selbst', pt: 'O pacote de idioma ainda não foi baixado - abra ⚙ no vídeo para começar', pl: 'Brak pakietu językowego - otwórz ⚙ na filmie, a pobierze się sam', cs: 'Jazykový balíček ještě není stažený - otevři ⚙ u videa a stáhne se sám', fr: 'Pack de langue pas encore téléchargé - ouvrez ⚙ sur la vidéo', it: 'Il pacchetto lingua non è ancora scaricato - apri ⚙ sul video per avviarlo', tr: 'Dil paketi henüz indirilmedi - başlatmak için videodaki ⚙ simgesini açın', ja: '言語パックが未ダウンロードです - 動画の ⚙ を開くと開始します', ko: '언어 팩이 아직 다운로드되지 않았습니다 - 동영상의 ⚙를 열면 시작됩니다', id: 'Paket bahasa belum diunduh - buka ⚙ di video untuk memulai', 'zh-CN': '语言包尚未下载 - 请在视频上点击 ⚙ 开始下载', 'zh-TW': '尚未下載語言包 - 請在影片上開啟 ⚙ 開始下載' },
     errSame: { ru: 'Субтитры уже на языке перевода', en: 'Subtitles are already in the target language', uk: 'Субтитри вже мовою перекладу', es: 'Los subtítulos ya están en el idioma de destino', de: 'Die Untertitel sind schon in der Zielsprache', pt: 'As legendas já estão no idioma de destino', pl: 'Napisy są już w języku tłumaczenia', cs: 'Titulky už jsou v cílovém jazyce', fr: 'Les sous-titres sont déjà dans la langue cible', it: 'I sottotitoli sono già nella lingua di destinazione', tr: 'Altyazılar zaten hedef dilde', ja: '字幕はすでに翻訳先の言語です', ko: '자막이 이미 번역 언어로 되어 있습니다', id: 'Subtitel sudah dalam bahasa tujuan', 'zh-CN': '字幕已是目标语言', 'zh-TW': '字幕已經是目標語言' },
     errSameFix: { ru: '. Смени язык в шестерёнке на видео', en: '. Change it with the gear on the video', uk: '. Зміни мову через ⚙ на відео', es: '. Cámbialo con el engranaje del vídeo', de: '. Ändere sie über das Zahnrad im Video', pt: '. Troque o idioma na engrenagem do vídeo', pl: '. Zmień go w ⚙ na filmie', cs: '. Změň jazyk přes ⚙ u videa', fr: '. Changez-la avec l’engrenage sur la vidéo', it: '. Cambiala con l’ingranaggio sul video', tr: '. Videodaki dişli ile değiştirin', ja: '。動画の歯車アイコンで変更できます', ko: '. 동영상의 톱니바퀴에서 변경하세요', id: '. Ubah dengan roda gigi di video', 'zh-CN': '。请通过视频上的齿轮修改', 'zh-TW': '。請用影片上的齒輪變更' },
-    errFailed: { ru: 'Перевод не удался', en: 'Translation failed', uk: 'Переклад не вдався', es: 'La traducción falló', de: 'Übersetzung fehlgeschlagen', pt: 'A tradução falhou', pl: 'Tłumaczenie nie powiodło się', cs: 'Překlad se nezdařil', fr: 'Échec de la traduction', it: 'Traduzione non riuscita', tr: 'Çeviri başarısız', ja: '翻訳に失敗しました', ko: '번역에 실패했습니다', id: 'Terjemahan gagal', 'zh-CN': '翻译失败', 'zh-TW': '翻譯失敗' },
-    fsToast: { ru: 'В полноэкранном режиме этого плеера перевод недоступен - выйди из полноэкранного', en: 'This player hides the translation in fullscreen - exit fullscreen to use it', uk: 'У повноекранному режимі цього плеєра переклад недоступний - вийди з повноекранного режиму', es: 'Este reproductor oculta la traducción en pantalla completa - sal de ella para usarla', de: 'Dieser Player blendet die Übersetzung im Vollbild aus - verlass den Vollbildmodus, um sie zu nutzen', pt: 'Este player esconde a tradução em tela cheia - saia da tela cheia para usá-la', pl: 'Ten odtwarzacz ukrywa tłumaczenie na pełnym ekranie - wyjdź z pełnego ekranu, aby go używać', cs: 'Tento přehrávač v režimu celé obrazovky překlad skrývá - pro překlad celou obrazovku opusť', fr: 'Ce lecteur masque la traduction en plein écran - quittez le plein écran pour l’utiliser', it: 'Questo lettore nasconde la traduzione a schermo intero - esci dallo schermo intero per usarla', tr: 'Bu oynatıcı tam ekranda çeviriyi gizliyor - kullanmak için tam ekrandan çıkın', ja: 'このプレーヤーは全画面表示で翻訳を隠します - 全画面を終了すると使えます', ko: '이 플레이어는 전체 화면에서 번역을 숨깁니다 - 전체 화면을 종료하세요', id: 'Pemutar ini menyembunyikan terjemahan saat layar penuh - keluar dari layar penuh untuk memakainya', 'zh-CN': '此播放器在全屏时会隐藏翻译 - 请退出全屏后使用', 'zh-TW': '此播放器在全螢幕時會隱藏翻譯 - 請結束全螢幕後使用' },
+    errFailed: { ru: 'Перевод не удался - обнови страницу или перезапусти браузер', en: 'Translation failed - reload the page or restart the browser', uk: 'Переклад не вдався - онови сторінку або перезапусти браузер', es: 'La traducción falló - recarga la página o reinicia el navegador', de: 'Übersetzung fehlgeschlagen - lade die Seite oder starte den Browser neu', pt: 'A tradução falhou - recarregue a página ou reinicie o navegador', pl: 'Tłumaczenie nie powiodło się - odśwież stronę lub uruchom ponownie przeglądarkę', cs: 'Překlad se nezdařil - obnov stránku nebo restartuj prohlížeč', fr: 'Échec de la traduction - rechargez la page ou redémarrez le navigateur', it: 'Traduzione non riuscita - ricarica la pagina o riavvia il browser', tr: 'Çeviri başarısız - sayfayı yenileyin veya tarayıcıyı yeniden başlatın', ja: '翻訳に失敗しました - ページを再読み込みするかブラウザを再起動してください', ko: '번역에 실패했습니다 - 페이지를 새로고침하거나 브라우저를 다시 시작하세요', id: 'Terjemahan gagal - muat ulang halaman atau mulai ulang browser', 'zh-CN': '翻译失败 - 请刷新页面或重启浏览器', 'zh-TW': '翻譯失敗 - 請重新整理頁面或重新啟動瀏覽器' },
     explaining: { ru: 'Объясняю…', en: 'Explaining…', uk: 'Пояснюю…', es: 'Explicando…', de: 'Wird erklärt…', pt: 'Explicando…', pl: 'Objaśniam…', cs: 'Vysvětluji…', fr: 'Explication…', it: 'Spiegazione in corso…', tr: 'Açıklanıyor…', ja: '解説中…', ko: '설명 중…', id: 'Menjelaskan…', 'zh-CN': '正在讲解…', 'zh-TW': '解說中…' },
+    aiLoading: { ru: 'Chrome скачивает свой ИИ - это идёт минутами, можно смотреть дальше', en: 'Chrome is downloading its AI - this takes minutes, you can keep watching', uk: 'Chrome завантажує свій ШІ - це триває хвилини, можна дивитися далі', es: 'Chrome está descargando su IA - tarda minutos, puedes seguir viendo', de: 'Chrome lädt seine KI herunter - das dauert Minuten, du kannst weiterschauen', pt: 'O Chrome está baixando a IA dele - leva minutos, pode continuar assistindo', pl: 'Chrome pobiera swoją AI - to trwa minuty, możesz oglądać dalej', cs: 'Chrome stahuje svou AI - trvá to minuty, můžeš se dívat dál', fr: 'Chrome télécharge son IA - cela prend des minutes, vous pouvez continuer à regarder', it: 'Chrome sta scaricando la sua IA - ci vogliono minuti, puoi continuare a guardare', tr: 'Chrome yapay zekâsını indiriyor - dakikalar sürer, izlemeye devam edebilirsiniz', ja: 'Chrome がAIをダウンロード中です - 数分かかります。そのまま視聴できます', ko: 'Chrome이 AI를 다운로드하고 있습니다 - 몇 분 걸리니 계속 시청해도 됩니다', id: 'Chrome sedang mengunduh AI-nya - butuh beberapa menit, lanjutkan saja menonton', 'zh-CN': 'Chrome 正在下载它的 AI - 需要几分钟，可以继续观看', 'zh-TW': 'Chrome 正在下載它的 AI - 需要幾分鐘，可以繼續觀看' },
     errReload: { ru: 'Расширение обновилось - перезагрузи страницу (F5)', en: 'Extension was updated - reload the page (F5)', uk: 'Розширення оновилося - перезавантаж сторінку (F5)', es: 'La extensión se ha actualizado - recarga la página (F5)', de: 'Die Erweiterung wurde aktualisiert - lade die Seite neu (F5)', pt: 'A extensão foi atualizada - recarregue a página (F5)', pl: 'Rozszerzenie zostało zaktualizowane - przeładuj stronę (F5)', cs: 'Rozšíření se aktualizovalo - obnov stránku (F5)', fr: 'L’extension a été mise à jour - rechargez la page (F5)', it: 'L’estensione è stata aggiornata - ricarica la pagina (F5)', tr: 'Eklenti güncellendi - sayfayı yenileyin (F5)', ja: '拡張機能が更新されました - ページを再読み込みしてください (F5)', ko: '확장 프로그램이 업데이트되었습니다 - 페이지를 새로고침하세요 (F5)', id: 'Ekstensi diperbarui - muat ulang halaman (F5)', 'zh-CN': '扩展已更新 - 请刷新页面 (F5)', 'zh-TW': '擴充功能已更新 - 請重新載入頁面 (F5)' },
     errLangUnknown: { ru: 'Язык субтитров не определён - выбери его в ⚙ «Язык субтитров»', en: 'Subtitle language not detected - pick it in ⚙ "Subtitles are in"', uk: 'Мову субтитрів не визначено - обери її в ⚙ «Мова субтитрів»', es: 'Idioma de los subtítulos no detectado - elígelo en ⚙ «Subtítulos en»', de: 'Untertitelsprache nicht erkannt - wähl sie in ⚙ „Untertitel auf“', pt: 'Idioma das legendas não detectado - escolha em ⚙ “Legendas em”', pl: 'Nie rozpoznano języka napisów - wybierz go w ⚙ „Język napisów”', cs: 'Jazyk titulků nerozpoznán - vyber ho v ⚙ „Jazyk titulků“', fr: 'Langue des sous-titres non détectée - choisissez-la dans ⚙ « Sous-titres en »', it: 'Lingua dei sottotitoli non rilevata - sceglila in ⚙ "Sottotitoli in"', tr: 'Altyazı dili algılanamadı - ⚙ içinde "Altyazı dili"nden seçin', ja: '字幕の言語を検出できません - ⚙ の「字幕の言語」で選んでください', ko: '자막 언어를 감지하지 못했습니다 - ⚙ "자막 언어"에서 선택하세요', id: 'Bahasa subtitel tidak terdeteksi - pilih di ⚙ "Subtitel berbahasa"', 'zh-CN': '未检测到字幕语言 - 请在 ⚙ “字幕语言”中选择', 'zh-TW': '未偵測到字幕語言 - 請在 ⚙ 的「字幕語言」中選擇' },
     srcUnsure: { ru: 'Язык субтитров не определён - перевожу как с английского. Выбери его в ⚙ «Язык субтитров»', en: 'Subtitle language not detected - translating as English. Pick it in ⚙ "Subtitles are in"', uk: 'Мову субтитрів не визначено - перекладаю як з англійської. Обери її в ⚙ «Мова субтитрів»', es: 'Idioma de los subtítulos no detectado - traduzco como si fuera inglés. Elígelo en ⚙ «Subtítulos en»', de: 'Untertitelsprache nicht erkannt - übersetze vorerst aus dem Englischen. Wähl sie in ⚙ „Untertitel auf“', pt: 'Idioma das legendas não detectado - traduzindo como inglês. Escolha em ⚙ “Legendas em”', pl: 'Nie rozpoznano języka napisów - tłumaczę jak z angielskiego. Wybierz go w ⚙ „Język napisów”', cs: 'Jazyk titulků nerozpoznán - překládám jako z angličtiny. Vyber ho v ⚙ „Jazyk titulků“', fr: 'Langue des sous-titres non détectée - traduction depuis l’anglais. Choisissez-la dans ⚙ « Sous-titres en »', it: 'Lingua dei sottotitoli non rilevata - traduco come inglese. Sceglila in ⚙ "Sottotitoli in"', tr: 'Altyazı dili algılanamadı - İngilizce olarak çevriliyor. ⚙ içinde "Altyazı dili"nden seçin', ja: '字幕の言語を検出できません - 英語として翻訳します。⚙ の「字幕の言語」で選んでください', ko: '자막 언어를 감지하지 못했습니다 - 영어로 번역합니다. ⚙ "자막 언어"에서 선택하세요', id: 'Bahasa subtitel tidak terdeteksi - diterjemahkan sebagai bahasa Inggris. Pilih di ⚙ "Subtitel berbahasa"', 'zh-CN': '未检测到字幕语言 - 按英语翻译。请在 ⚙ “字幕语言”中选择', 'zh-TW': '未偵測到字幕語言 - 以英文翻譯。請在 ⚙ 的「字幕語言」中選擇' },
     errNoPrompt: { ru: 'Нет встроенного ИИ - нужен Google Chrome 138+ на компьютере', en: 'No built-in AI - you need Google Chrome 138+ on a computer', uk: 'Немає вбудованого ШІ - потрібен Google Chrome 138+ на ПК', es: 'Sin IA integrada - necesitas Google Chrome 138+ en un ordenador', de: 'Keine integrierte KI - du brauchst Google Chrome 138+ am Computer', pt: 'Sem IA integrada - você precisa do Google Chrome 138+ no computador', pl: 'Brak wbudowanej AI - potrzebujesz Google Chrome 138+ na komputerze', cs: 'Chybí vestavěná AI - potřebuješ Google Chrome 138+ na počítači', fr: 'Pas d’IA intégrée - il faut Google Chrome 138+ sur ordinateur', it: 'Nessuna IA integrata - serve Google Chrome 138+ su computer', tr: 'Yerleşik yapay zekâ yok - bilgisayarda Google Chrome 138+ gerekir', ja: '内蔵AIがありません - パソコン版 Google Chrome 138以降が必要です', ko: '내장 AI가 없습니다 - 컴퓨터의 Google Chrome 138 이상이 필요합니다', id: 'Tidak ada AI bawaan - kamu butuh Google Chrome 138+ di komputer', 'zh-CN': '没有内置 AI - 需要电脑版 Google Chrome 138+', 'zh-TW': '沒有內建 AI - 需要電腦版 Google Chrome 138 以上版本' },
+    errNoPromptEdge: { ru: 'В Edge пока нет ИИ-объяснений - перевод слов работает', en: 'Edge has no AI explanations yet - word translation works', uk: 'В Edge поки немає пояснень ШІ - переклад слів працює', es: 'Edge aún no tiene explicaciones con IA - la traducción de palabras funciona', de: 'Edge hat noch keine KI-Erklärungen - die Wortübersetzung funktioniert', pt: 'O Edge ainda não tem explicações por IA - a tradução de palavras funciona', pl: 'Edge nie ma jeszcze objaśnień AI - tłumaczenie słów działa', cs: 'Edge zatím nemá vysvětlení od AI - překlad slov funguje', fr: 'Edge n’a pas encore d’explications par IA - la traduction des mots fonctionne', it: 'Edge non ha ancora le spiegazioni IA - la traduzione delle parole funziona', tr: 'Edge’de yapay zekâ açıklaması henüz yok - kelime çevirisi çalışıyor', ja: 'Edge ではAI解説をまだ利用できません - 単語の翻訳は使えます', ko: 'Edge에는 아직 AI 설명이 없습니다 - 단어 번역은 작동합니다', id: 'Edge belum punya penjelasan AI - terjemahan kata tetap berfungsi', 'zh-CN': 'Edge 暂不支持 AI 讲解 - 单词翻译可正常使用', 'zh-TW': 'Edge 尚未支援 AI 解說 - 單字翻譯可正常使用' },
     errNoModel: { ru: 'ИИ Chrome не работает на этом устройстве - мало памяти или места', en: 'Chrome does not run its AI on this device - not enough memory or disk space', uk: 'Chrome не запускає ШІ на цьому пристрої - бракує пам’яті чи місця', es: 'Chrome no puede usar su IA en este equipo - falta memoria o espacio en disco', de: 'Chromes KI läuft auf diesem Gerät nicht - zu wenig Speicher oder Platz', pt: 'O Chrome não roda a IA neste aparelho - falta memória ou espaço em disco', pl: 'AI Chrome nie działa na tym urządzeniu - za mało pamięci lub miejsca', cs: 'AI Chromu na tomto zařízení neběží - málo paměti nebo místa na disku', fr: 'Pas d’IA Chrome sur cet appareil - mémoire ou disque insuffisant', it: 'IA di Chrome non disponibile qui - memoria o disco insufficienti', tr: 'Chrome yapay zekâsı bu cihazda çalışmıyor - bellek veya disk yetersiz', ja: 'この端末では Chrome のAIが動作しません - メモリまたはディスク容量が不足しています', ko: 'Chrome AI가 이 기기에서 실행되지 않습니다 - 메모리 또는 디스크 공간 부족', id: 'Chrome tidak menjalankan AI di perangkat ini - memori atau ruang disk kurang', 'zh-CN': 'Chrome 无法在此设备上运行 AI - 内存或磁盘空间不足', 'zh-TW': 'Chrome 無法在此裝置上執行 AI - 記憶體或磁碟空間不足' },
+    errAi: { ru: 'ИИ Chrome не ответил - перезапусти браузер', en: 'Chrome’s AI gave no answer - restart the browser', uk: 'ШІ Chrome не відповів - перезапусти браузер', es: 'La IA de Chrome no respondió - reinicia el navegador', de: 'Die KI von Chrome hat nicht geantwortet - starte den Browser neu', pt: 'A IA do Chrome não respondeu - reinicie o navegador', pl: 'AI Chrome nie odpowiedziała - uruchom ponownie przeglądarkę', cs: 'AI Chromu neodpověděla - restartuj prohlížeč', fr: 'L’IA de Chrome n’a pas répondu - redémarrez le navigateur', it: 'L’IA di Chrome non ha risposto - riavvia il browser', tr: 'Chrome yapay zekâsı yanıt vermedi - tarayıcıyı yeniden başlatın', ja: 'Chrome のAIが応答しませんでした - ブラウザを再起動してください', ko: 'Chrome AI가 응답하지 않았습니다 - 브라우저를 다시 시작하세요', id: 'AI Chrome tidak menjawab - mulai ulang browser', 'zh-CN': 'Chrome 的 AI 没有响应 - 请重启浏览器', 'zh-TW': 'Chrome 的 AI 沒有回應 - 請重新啟動瀏覽器' },
     errStorage: { ru: 'Хранилище переполнено - список слов не сохраняется. Выгрузи его в CSV и очисти', en: 'Storage is full - words are no longer saved. Export to CSV and clear the list', uk: 'Сховище переповнене - список слів більше не зберігається. Вивантаж його в CSV і очисти', es: 'El almacenamiento está lleno - ya no se guardan palabras. Exporta a CSV y borra la lista', de: 'Speicher voll - Wörter werden nicht mehr gespeichert. Exportiere als CSV und leere die Liste', pt: 'Armazenamento cheio - as palavras não estão mais sendo salvas. Exporte para CSV e limpe a lista', pl: 'Pamięć jest pełna - słowa nie są już zapisywane. Wyeksportuj listę do CSV i ją wyczyść', cs: 'Úložiště je plné - slova se už neukládají. Exportuj seznam do CSV a vymaž ho', fr: 'Stockage plein - les mots ne sont plus enregistrés. Exportez en CSV et effacez la liste', it: 'Spazio esaurito - le parole non vengono più salvate. Esporta in CSV e svuota la lista', tr: 'Depolama dolu - kelimeler artık kaydedilmiyor. CSV olarak dışa aktarın ve listeyi temizleyin', ja: 'ストレージがいっぱいです - 単語は保存されません。CSV にエクスポートしてリストをクリアしてください', ko: '저장 공간이 가득 차 단어를 더 저장할 수 없습니다. CSV로 내보내고 단어장을 비우세요', id: 'Penyimpanan penuh - kata tidak lagi disimpan. Ekspor ke CSV dan hapus daftar', 'zh-CN': '存储空间已满 - 单词不再保存。请导出为 CSV 并清空列表', 'zh-TW': '儲存空間已滿 - 無法再儲存單字。請匯出 CSV 並清除單字本' },
     deeplBadKey: { ru: 'DeepL: ключ не принят - фразы переводит Chrome', en: 'DeepL: key rejected - Chrome translates phrases instead', uk: 'DeepL: ключ не прийнято - фрази перекладає Chrome', es: 'DeepL: clave rechazada - Chrome traduce las frases', de: 'DeepL: Schlüssel abgelehnt - Chrome übersetzt die Phrasen', pt: 'DeepL: chave recusada - o Chrome traduz as expressões', pl: 'DeepL: klucz odrzucony - frazy tłumaczy Chrome', cs: 'DeepL: klíč odmítnut - fráze překládá Chrome', fr: 'DeepL : clé refusée - Chrome traduit les expressions à la place', it: 'DeepL: chiave rifiutata - le frasi le traduce Chrome', tr: 'DeepL: anahtar reddedildi - ifadeleri Chrome çeviriyor', ja: 'DeepL: キーが拒否されました - 代わりに Chrome がフレーズを翻訳します', ko: 'DeepL: 키가 거부되었습니다 - 대신 Chrome이 구문을 번역합니다', id: 'DeepL: kunci ditolak - Chrome menerjemahkan frasa sebagai gantinya', 'zh-CN': 'DeepL:密钥被拒绝 - 改由 Chrome 翻译短语', 'zh-TW': 'DeepL：金鑰被拒絕 - 改由 Chrome 翻譯片語' },
     deeplQuota: { ru: 'DeepL: месячная квота исчерпана - фразы переводит Chrome', en: 'DeepL: monthly quota used up - Chrome translates phrases instead', uk: 'DeepL: місячну квоту вичерпано - фрази перекладає Chrome', es: 'DeepL: cuota mensual agotada - Chrome traduce las frases', de: 'DeepL: Monatskontingent aufgebraucht - Chrome übersetzt die Phrasen', pt: 'DeepL: cota mensal esgotada - o Chrome traduz as expressões', pl: 'DeepL: miesięczny limit wyczerpany - frazy tłumaczy Chrome', cs: 'DeepL: měsíční limit vyčerpán - fráze překládá Chrome', fr: 'DeepL : quota mensuel épuisé - Chrome traduit les expressions à la place', it: 'DeepL: quota mensile esaurita - le frasi le traduce Chrome', tr: 'DeepL: aylık kota doldu - ifadeleri Chrome çeviriyor', ja: 'DeepL: 今月の上限に達しました - 代わりに Chrome がフレーズを翻訳します', ko: 'DeepL: 월 사용량을 모두 썼습니다 - 대신 Chrome이 구문을 번역합니다', id: 'DeepL: kuota bulanan habis - Chrome menerjemahkan frasa sebagai gantinya', 'zh-CN': 'DeepL:本月额度已用完 - 改由 Chrome 翻译短语', 'zh-TW': 'DeepL：本月額度已用完 - 改由 Chrome 翻譯片語' },
@@ -229,6 +236,7 @@
     webAllLangs: { ru: 'Все языки', en: 'All languages', uk: 'Усі мови', es: 'Todos los idiomas', de: 'Alle Sprachen', pt: 'Todos os idiomas', pl: 'Wszystkie języki', cs: 'Všechny jazyky', fr: 'Toutes les langues', it: 'Tutte le lingue', tr: 'Tüm diller', ja: 'すべての言語', ko: '모든 언어', id: 'Semua bahasa', 'zh-CN': '所有语言', 'zh-TW': '所有語言' },
     webNoMatch: { ru: 'Такого языка нет', en: 'No such language', uk: 'Такої мови немає', es: 'No existe ese idioma', de: 'Keine solche Sprache', pt: 'Idioma não encontrado', pl: 'Nie ma takiego języka', cs: 'Takový jazyk není', fr: 'Langue introuvable', it: 'Nessuna lingua trovata', tr: 'Böyle bir dil yok', ja: '該当する言語がありません', ko: '해당 언어가 없습니다', id: 'Bahasa tidak ditemukan', 'zh-CN': '没有这种语言', 'zh-TW': '沒有此語言' },
     webSameLang: { ru: 'Текст уже {lang} - выбери язык перевода', en: 'The text is already {lang} - pick a target language', uk: 'Текст уже {lang} - обери мову перекладу', es: 'El texto ya está en {lang} - elige un idioma de destino', de: 'Der Text ist schon auf {lang} - wähl eine Zielsprache', pt: 'O texto já está em {lang} - escolha um idioma de destino', pl: 'Tekst jest już w tym języku ({lang}) - wybierz język tłumaczenia', cs: 'Text už je v tomto jazyce ({lang}) - vyber cílový jazyk', fr: 'Le texte est déjà en {lang} - choisissez une langue cible', it: 'Il testo è già in {lang} - scegli una lingua di destinazione', tr: 'Metin zaten {lang} - bir hedef dil seçin', ja: 'テキストはすでに{lang}です - 翻訳先の言語を選んでください', ko: '텍스트가 이미 {lang}입니다 - 번역 언어를 선택하세요', id: 'Teks sudah dalam bahasa {lang} - pilih bahasa tujuan', 'zh-CN': '文本已是{lang} - 请选择目标语言', 'zh-TW': '文字已經是{lang} - 請選擇目標語言' },
+    webTooLong: { ru: 'Слишком длинно - выдели до 300 знаков', en: 'Too long - select up to 300 characters', uk: 'Задовго - виділи до 300 символів', es: 'Demasiado largo - selecciona hasta 300 caracteres', de: 'Zu lang - markiere höchstens 300 Zeichen', pt: 'Longo demais - selecione até 300 caracteres', pl: 'Za długie - zaznacz do 300 znaków', cs: 'Moc dlouhé - označ nejvýš 300 znaků', fr: 'Trop long - sélectionnez 300 caractères au plus', it: 'Troppo lungo - seleziona al massimo 300 caratteri', tr: 'Çok uzun - en fazla 300 karakter seçin', ja: '長すぎます - 300文字以内で選択してください', ko: '너무 깁니다 - 300자까지 선택하세요', id: 'Terlalu panjang - pilih paling banyak 300 karakter', 'zh-CN': '太长了 - 请选择不超过 300 个字符', 'zh-TW': '太長了 - 請選取不超過 300 個字元' },
     webPackMissing: { ru: 'Языковой пакет для этой пары ещё не скачан', en: 'The language pack for this pair is not downloaded yet', uk: 'Мовний пакет для цієї пари ще не завантажено', es: 'El paquete de idioma para este par aún no está descargado', de: 'Das Sprachpaket für dieses Paar ist noch nicht heruntergeladen', pt: 'O pacote de idioma para este par ainda não foi baixado', pl: 'Pakiet językowy dla tej pary nie jest jeszcze pobrany', cs: 'Jazykový balíček pro tento pár ještě není stažený', fr: 'Le pack de langue pour cette paire n’est pas encore téléchargé', it: 'Il pacchetto lingua per questa coppia non è ancora scaricato', tr: 'Bu çift için dil paketi henüz indirilmedi', ja: 'この言語ペアの言語パックが未ダウンロードです', ko: '이 언어쌍의 언어 팩이 아직 다운로드되지 않았습니다', id: 'Paket bahasa untuk pasangan ini belum diunduh', 'zh-CN': '该语言对的语言包尚未下载', 'zh-TW': '尚未下載此語言組合的語言包' },
     webGet: { ru: 'Скачать', en: 'Download', uk: 'Завантажити', es: 'Descargar', de: 'Herunterladen', pt: 'Baixar', pl: 'Pobierz', cs: 'Stáhnout', fr: 'Télécharger', it: 'Scarica', tr: 'İndir', ja: 'ダウンロード', ko: '다운로드', id: 'Unduh', 'zh-CN': '下载', 'zh-TW': '下載' },
     webDownloadStart: { ru: 'Скачиваю языковой пакет...', en: 'Downloading the language pack...', uk: 'Завантажую мовний пакет...', es: 'Descargando el paquete de idioma...', de: 'Sprachpaket wird geladen...', pt: 'Baixando o pacote de idioma...', pl: 'Pobieram pakiet językowy...', cs: 'Stahuji jazykový balíček...', fr: 'Téléchargement du pack de langue...', it: 'Download del pacchetto lingua...', tr: 'Dil paketi indiriliyor...', ja: '言語パックをダウンロード中...', ko: '언어 팩 다운로드 중...', id: 'Mengunduh paket bahasa...', 'zh-CN': '正在下载语言包...', 'zh-TW': '正在下載語言包...' },
@@ -243,7 +251,8 @@
 
   function T(key) {
     var entry = STRINGS[key];
-    return entry ? (entry[LANG] || entry.en) : key;
+    var text = entry ? (entry[LANG] || entry.en) : key;
+    return KEYMAP && KEYMAP.isEdge ? KEYMAP.edgeText(text, LANG) : text;
   }
 
   // "11 left" in English and the number-first order in Russian differ, so the number
@@ -275,6 +284,24 @@
     return label ? T(key).replace('{key}', label) : '';
   }
 
+  // Only the worker knows whether Edge has AI explanations: ask once, at
+  // the first hint about keys - in the ⚙ panel or in the tooltip. null - no answer yet.
+  // In Chrome it is always true, no messages.
+  var edgeAi = null;
+  var edgeAiAsked = false;
+  function aiOffered() {
+    if (!KEYMAP || !KEYMAP.isEdge) return true;
+    if (!edgeAiAsked) {
+      edgeAiAsked = true;
+      sendBg({ kind: 'sub-status', target: settings.targetLanguage }).then(function (st) {
+        edgeAi = !!st && st.model !== 'unsupported';
+        // The panel was built before the answer - add the explanation key to its hint.
+        for (var i = 0; i < controllers.length; i++) controllers[i].syncPanel();
+      }, function () { edgeAiAsked = false; });
+    }
+    return edgeAi;
+  }
+
   // "Alt+A - line, Alt+Z - undo, …" - assigned keys only.
   function hotkeyLegend() {
     var order = ['saveLine', 'undo', 'mode', 'replay', 'prevLine', 'nextLine', 'pause',
@@ -283,6 +310,7 @@
     if (adYouTubeHost(location.hostname)) order.push('adSkip');
     var parts = [];
     for (var i = 0; i < order.length; i++) {
+      if (order[i] === 'explain' && !aiOffered()) continue;
       var label = hk(order[i]);
       if (label) parts.push(label + ' - ' + T('hkShort_' + order[i]));
     }
@@ -321,27 +349,41 @@
       dead.code = 'context-dead';   // do not pass this off as "pair not supported"
       return dead;
     }
-    if (text === 'no-prompt-api') return new Error(T('errNoPrompt'));
-    if (text === 'model-unavailable') return new Error(T('errNoModel'));
-    if (/^timeout: /.test(text)) return new Error(T('errCreateTimeout'));
+    if (text === 'no-prompt-api') return said(T(KEYMAP && KEYMAP.isEdge ? 'errNoPromptEdge' : 'errNoPrompt'));
+    if (text === 'model-unavailable') return said(T('errNoModel'));
+    if (/^timeout: translator create/.test(text)) return said(T('errCreateTimeout'), 'create-timeout');
+    if (/^timeout: (?:model|explain)/.test(text)) return said(T('errAi'));   // the AI is silent, not the translator
+    if (/^timeout: /.test(text)) return said(T('errTimeout'));
     return new Error(text);
+  }
+
+  // An error with our own text: with a code the text can be shown as is. Without a code, message
+  // holds the words of Chrome (or of the network), and those go to the console only, never to the screen.
+  function said(text, code) {
+    var err = new Error(text);
+    err.code = code || 'said';
+    return err;
   }
 
   // If the service worker is killed halfway, the sendMessage callback may never arrive,
   // and the tooltip would stay on "…" forever. Keep our own limit: a model download
   // takes minutes, everything else must fit in seconds.
   // The first sub-detect downloads the language detector model - that is not seconds.
-  var BG_TIMEOUT = { 'sub-create': 310000, 'sub-explain': 70000, 'sub-detect': 130000 };
+  // sub-explain - as long as the worker waits: check 15 s, AI download 300 s, answer 60 s.
+  // sub-create - no limit here: getInstance keeps its own, counted from the last download progress.
+  var BG_TIMEOUT = { 'sub-create': 0, 'sub-explain': 385000, 'sub-detect': 130000 };
   var BG_TIMEOUT_DEFAULT = 30000;
 
   function sendBg(message) {
     return new Promise(function (resolve, reject) {
       var done = false;
-      var timer = setTimeout(function () {
+      var cap = BG_TIMEOUT[message && message.kind];
+      if (cap === undefined) cap = BG_TIMEOUT_DEFAULT;
+      var timer = cap && setTimeout(function () {
         if (done) return;
         done = true;
-        reject(new Error(T('errTimeout')));
-      }, BG_TIMEOUT[message && message.kind] || BG_TIMEOUT_DEFAULT);
+        reject(said(T(message && message.kind === 'sub-explain' ? 'errAi' : 'errTimeout')));
+      }, cap);
 
       function finish(fn, arg) {
         if (done) return;
@@ -365,8 +407,28 @@
   // The default target language is the user's UI language. A hard-coded 'ru' meant
   // that after install a German user got translations into Russian, and "Reset settings"
   // silently sent them back there.
+  var DEFAULT_TARGETS = ['en', 'ru', 'uk', 'pl', 'cs', 'sk', 'sl', 'hr', 'bg', 'ro', 'hu', 'el', 'de', 'nl', 'da', 'no', 'sv', 'fi', 'lt', 'es', 'pt', 'fr', 'it', 'tr', 'ar', 'he', 'hi', 'bn', 'mr', 'ta', 'te', 'kn', 'th', 'vi', 'id', 'ja', 'ko', 'zh', 'zh-Hant'];
+
+  // Traditional Chinese by the language tag - the same rule as in ui-lang.js: Hant, TW,
+  // HK or MO; Hans beats the region (zh-Hans-HK). A bare zh does not tell the script.
+  function isHant(lang) {
+    var raw = String(lang || '').trim().toLowerCase();
+    if (!/^zh[-_]/.test(raw) || /[-_]hans(?:[-_]|$)/.test(raw)) return false;
+    return /[-_](hant|tw|hk|mo)(?:[-_]|$)/.test(raw);
+  }
+
+  // Old and Norwegian tags -> a code from our list (the same table is in ui-lang.js and background.js).
+  var TAG_ALIAS = { iw: 'he', 'in': 'id', nb: 'no', nn: 'no' };
+
+  // Browser language tag -> target language; null - not in the list.
+  function targetOf(lang) {
+    if (isHant(lang)) return 'zh-Hant';
+    var raw = String(lang || '').toLowerCase().split(/[-_]/)[0];
+    raw = TAG_ALIAS[raw] || raw;
+    return DEFAULT_TARGETS.indexOf(raw) === -1 ? null : raw;
+  }
+
   function defaultTargetLanguage() {
-    var supported = ['en', 'ru', 'uk', 'pl', 'cs', 'sk', 'sl', 'hr', 'bg', 'ro', 'hu', 'el', 'de', 'nl', 'da', 'no', 'sv', 'fi', 'lt', 'es', 'pt', 'fr', 'it', 'tr', 'ar', 'he', 'hi', 'bn', 'mr', 'ta', 'te', 'kn', 'th', 'vi', 'id', 'ja', 'ko', 'zh', 'zh-Hant'];
     var raw = '';
     try {
       if (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getUILanguage) {
@@ -374,8 +436,28 @@
       }
     } catch (e) { /* test stand without chrome */ }
     if (!raw) { try { raw = navigator.language || ''; } catch (e2) { raw = ''; } }
-    raw = String(raw).toLowerCase().split(/[-_]/)[0];
-    return supported.indexOf(raw) === -1 ? 'en' : raw;
+    return targetOf(raw) || 'en';
+  }
+
+  // Target language for "Reset settings" - the same as for a new install (installTarget
+  // in background.js): with an English UI, the first non-English browser language.
+  // It does not belong in defaultTargetLanguage(): there the rule would also change the language for those
+  // who only updated.
+  function freshTargetLanguage(cb) {
+    var own = defaultTargetLanguage();
+    function pick(langs) {
+      for (var i = 0; langs && i < langs.length; i++) {
+        var t = targetOf(langs[i]);
+        if (t && t !== 'en') { cb(t); return; }
+      }
+      cb(own);
+    }
+    var ask = null;
+    try {
+      if (typeof chrome !== 'undefined' && chrome.i18n && chrome.i18n.getAcceptLanguages && /^en(?:[-_]|$)/i.test(chrome.i18n.getUILanguage())) ask = chrome.i18n.getAcceptLanguages;
+    } catch (e) { ask = null; }
+    if (own !== 'en' || !ask) { cb(own); return; }
+    try { ask.call(chrome.i18n, pick); } catch (e2) { cb(own); }
   }
 
   var CONFIG = {
@@ -408,6 +490,7 @@
     controlsZoneMinPx: 130,
     replayPrevThresholdS: 2,     // Alt+R in the first N seconds of a line goes to the previous one
     shadowWalkCap: 6000,         // node cap when searching for video in shadow trees
+    domWritesCap: 50,            // how many times between two polls we hide a node that the page turns back on
     shadowSubtitleCap: 2500,     // node cap when searching for subtitles in the player's shadow trees
     shadowPlayerTtlMs: 2000,     // how long the answer "is there a BBC player on the page" lives
     domProbeCap: 1500,           // cap of subtitle node candidates per pass
@@ -547,7 +630,8 @@
       'subtitle-translator:mode', 'subtitle-translator:phraseCache',
       'subtitle-translator:seen', 'subtitle-translator:sites',
       'subtitle-translator:siteSettings', 'subtitle-translator:rareMet',
-      'subtitle-translator:webSourceBySite', 'subtitle-translator:webLangRecent'];
+      'subtitle-translator:webSourceBySite', 'subtitle-translator:webLangRecent',
+      'subtitle-translator:offHints'];
     var cache = {};
     var externalListeners = [];
     return {
@@ -916,12 +1000,15 @@
           }
           var waiting = true;
           var last = null;
+          var moved = Date.now();
           function poll() {
-            if (!waiting || !listeners.length) return;
+            // The refusal is on screen, but the download may come back to life - ask for as long again, not forever.
+            if (!waiting || !listeners.length || Date.now() - moved > 2 * TIMEOUTS.create) return;
             sendBg({ kind: 'sub-progress', src: opts.sourceLanguage, tgt: opts.targetLanguage }).then(function (pct) {
               if (!waiting) return;
               if (typeof pct === 'number' && pct !== last) {
                 last = pct;
+                moved = Date.now();
                 for (var i = 0; i < listeners.length; i++) {
                   try { listeners[i]({ loaded: pct / 100 }); } catch (e) { /* noop */ }
                 }
@@ -955,6 +1042,8 @@
     var instances = {};          // "local|en|ru" -> Promise<Translator>
     var cache = new Map();       // "en|ru|text" -> translation
     var listeners = [];
+    var lateListeners = [];
+    // create - this long without a single progress event, not the whole download: a slow network is not a refusal.
     var TIMEOUTS = { availability: 8000, create: 300000, translate: 25000 };
 
     var phraseStore = {};
@@ -973,10 +1062,13 @@
     var cooldown = {};           // "local|en|ru" -> { err, until }
     var pairOk = {};             // "en|ru" -> this pair has already been translated on this page
     var preferred = {};          // "en|ru" -> the path that worked after the first one refused
+    var refused = {};            // "en|ru" -> create() refused after a gesture: no point in sending the user to ⚙ again
+    var waits = {};              // "local|en|ru" -> since when we have been waiting for an answer
     var state = {
       supported: ENGINES.length > 0,
       availability: ENGINES.length ? 'unknown' : 'unsupported',
       downloadPercent: null,
+      progressAt: 0,
       error: null
     };
 
@@ -1002,6 +1094,17 @@
       return String(lang).trim().toLowerCase().split(/[-_]/)[0] || null;
     }
 
+    // Language of the track or the page: keep the "Traditional" mark. The translator still
+    // gets zh for this language, the mark is needed only for the comparison below.
+    function sourceTag(lang) { return isHant(lang) ? 'zh-Hant' : normLang(lang); }
+
+    // Is the text already in the target language? For zh-Hant only an explicitly Traditional text counts: Simplified
+    // can be translated, and a bare zh does not tell the script, so it is translated as before.
+    function sameLang(src, tgt) {
+      var a = normLang(src);
+      return isHant(tgt) ? isHant(src) : (TAG_ALIAS[a] || a) === normLang(tgt);
+    }
+
     function remember(key, value) {
       if (cache.size >= CONFIG.cacheLimit) {
         var first = cache.keys().next();
@@ -1018,14 +1121,22 @@
 
     // Translator API calls can hang forever if the model service did not start.
     // Without a timeout the tooltip sticks on "..." and explains nothing.
-    function withTimeout(promise, ms, code, message) {
+    // beat - a pack download: beat.on() starts the limit over.
+    function withTimeout(promise, ms, code, message, beat) {
       return new Promise(function (resolve, reject) {
         var settled = false;
-        var timer = setTimeout(function () {
+        var timer = 0;
+        function arm() {
+          clearTimeout(timer);
           if (settled) return;
-          settled = true;
-          reject(makeError(code, message));
-        }, ms);
+          timer = setTimeout(function () {
+            if (settled) return;
+            settled = true;
+            reject(makeError(code, message));
+          }, ms);
+        }
+        arm();
+        if (beat) beat.on = arm;
         Promise.resolve(promise).then(function (value) {
           if (settled) return;
           settled = true; clearTimeout(timer); resolve(value);
@@ -1049,7 +1160,8 @@
         probe = withTimeout(engine.api.availability({ sourceLanguage: src, targetLanguage: tgt }),
           TIMEOUTS.availability, 'timeout', T('errTimeout'));
       } catch (e) {
-        state.error = String((e && e.message) || e);
+        console.warn(LOG, 'availability():', (e && e.message) || e);
+        state.error = T('errFailed');
         return Promise.resolve('error');
       }
       return probe.then(function (result) {
@@ -1061,12 +1173,23 @@
         // A failure of the bridge to the extension is not "language pair not supported":
         // after an extension update a page reload fixes it.
         var bgDead = e && e.code === 'context-dead';
-        state.error = String((e && e.message) || e);
+        state.error = describeError(e);
         var verdict = timedOut ? 'timeout' : (bgDead ? 'bg-error' : 'error');
         if (verdict !== 'error' && !quiet) state.availability = verdict;
         emit();
         return verdict;
       });
+    }
+
+    // create() refused in Chrome's own words ("Unable to create translator for the given source and
+    // target language.") - the screen gets our text. It does not say "pair not supported":
+    // availability() did not reject the pair, and create() also refuses on pairs that work.
+    function createFailed(e) {
+      if (e && e.code && typeof e.code === 'string') return e;     // timeout, connection to the worker
+      var raw = String((e && e.message) || e);
+      if ((e && e.name === 'NotAllowedError') || /gesture|activation/i.test(raw)) return makeError('needs-gesture', T('errGesture'));
+      console.warn(LOG, 'create():', raw);
+      return makeError('create-failed', T('errCreate'));
     }
 
     function getInstance(engine, src, tgt, allowDownload, quiet) {
@@ -1076,35 +1199,46 @@
       // Keep a short cooldown after a refusal: otherwise every hover hangs until the timeout again.
       if (cd && Date.now() < cd.until) return Promise.reject(cd.err);
 
-      var p = availability(engine, src, tgt, quiet).then(function (avail) {
-        if (avail === 'unsupported') throw makeError('unsupported', T('errUnsupported'));
-        if (avail === 'timeout') throw makeError('timeout', T('errTimeout'));
-        if (avail === 'bg-error') throw makeError('bg-error', state.error);
-        if (avail === 'error') throw makeError('failed', T('errFailed') + ': ' + state.error);
-        if (avail === 'unavailable') throw makeError('unavailable', T('errUnavailable'));
-        if (avail !== 'available' && !allowDownload) {
-          throw makeError('needs-gesture', T('errGesture'));
+      var made = null;       // create() itself, no limit: the pack may arrive after the refusal
+      var beat = {};
+      var gaveUp = false;
+
+      function wait() {
+        return withTimeout(made, TIMEOUTS.create, 'create-timeout', T('errCreateTimeout'), beat).then(null, function (e) { throw createFailed(e); });
+      }
+      function late() {
+        if (!gaveUp) return;
+        gaveUp = false;
+        if (instances[key]) return;      // already asked again - that wait will answer
+        delete cooldown[key];
+        delete refused[src + '|' + tgt];
+        state.error = null;
+        waits[key] = Date.now();
+        instances[key] = wait().then(ready, failed);
+        instances[key].then(null, function () { /* the refusal is already recorded */ });
+        for (var i = 0; i < lateListeners.length; i++) {
+          try { lateListeners[i](); } catch (e) { /* noop */ }
         }
-        return withTimeout(engine.api.create({
-          sourceLanguage: src,
-          targetLanguage: tgt,
-          monitor: function (m) {
-            m.addEventListener('downloadprogress', function (e) {
-              state.downloadPercent = Math.round((e.loaded || 0) * 100);
-              emit();
-            });
-          }
-        }), TIMEOUTS.create, 'timeout', T('errCreateTimeout'));
-      }).then(function (instance) {
+      }
+
+      function ready(instance) {
+        delete waits[key];
         if (!quiet) state.availability = 'available';
         state.downloadPercent = null;
         state.error = null;
         delete cooldown[key];
+        delete refused[src + '|' + tgt];
         emit();
         return instance;
-      }, function (err) {
+      }
+
+      function failed(err) {
         delete instances[key];
-        state.error = (err && err.message) || String(err);
+        delete waits[key];
+        gaveUp = !!err && err.code === 'create-timeout';
+        state.downloadPercent = null;
+        state.error = describeError(err);
+        if (allowDownload && err && /^create-/.test(err.code)) refused[src + '|' + tgt] = err;
         // A cooldown makes sense only for a real model refusal: the connection to the background
         // is fixed by a page reload, there is no point in a minute of silence here.
         if (err && err.code !== 'needs-gesture' && err.code !== 'bg-error') {
@@ -1112,7 +1246,34 @@
         }
         emit();
         throw err;
-      });
+      }
+
+      waits[key] = Date.now();
+      var p = availability(engine, src, tgt, quiet).then(function (avail) {
+        if (avail === 'unsupported') throw makeError('unsupported', T('errUnsupported'));
+        if (avail === 'timeout') throw makeError('timeout', T('errTimeout'));
+        if (avail === 'bg-error') throw makeError('bg-error', state.error);
+        if (avail === 'error') throw makeError('failed', T('errFailed'));
+        if (avail === 'unavailable') throw makeError('unavailable', T('errUnavailable'));
+        if (avail !== 'available' && !allowDownload) {
+          throw makeError('needs-gesture', T('errGesture'));
+        }
+        made = Promise.resolve(engine.api.create({
+          sourceLanguage: src,
+          targetLanguage: tgt,
+          monitor: function (m) {
+            m.addEventListener('downloadprogress', function (e) {
+              state.downloadPercent = Math.round((e.loaded || 0) * 100);
+              state.progressAt = Date.now();
+              if (beat.on) beat.on();
+              late();
+              emit();
+            });
+          }
+        }));
+        made.then(late, function () { /* wait() handles the rejection */ });
+        return wait();
+      }).then(ready, failed);
 
       instances[key] = p;
       return p;
@@ -1122,8 +1283,9 @@
     // the instance. A refusal of availability/create is about the pair and the model, a fresh instance
     // will not help there.
     function translateFailed(e) {
-      if (e && e.code === 'timeout') { e.stage = 'translate'; return e; }
-      var err = makeError('translate-failed', String((e && e.message) || e));
+      if (e && typeof e.code === 'string') { e.stage = 'translate'; return e; }   // the text is already ours
+      console.warn(LOG, 'translate():', (e && e.message) || e);
+      var err = makeError('translate-failed', T('errFailed'));
       err.stage = 'translate';
       return err;
     }
@@ -1167,7 +1329,8 @@
     function finalError(errors, pair) {
       var i;
       for (i = 0; i < errors.length; i++) {
-        if (errors[i] && errors[i].code === 'needs-gesture') return errors[i];
+        // The gesture already happened and create() refused: "open ⚙" would send the user round in circles.
+        if (errors[i] && errors[i].code === 'needs-gesture') return refused[pair] || errors[i];
       }
       var allUnavailable = true;
       for (i = 0; i < errors.length; i++) {
@@ -1184,7 +1347,10 @@
     return {
       state: state,
       onChange: function (fn) { listeners.push(fn); },
+      // The download came back to life or finished after the refusal: the refusal on screen is no longer true.
+      onLate: function (fn) { lateListeners.push(fn); },
       normLang: normLang,
+      sourceTag: sourceTag,
 
       // Smoke test from the original spec + an initial check of the language pair.
       probe: function () {
@@ -1197,14 +1363,27 @@
       warmUp: function (srcLang, tgtLang) {
         var src = normLang(srcLang) || CONFIG.fallbackSourceLanguage;
         var tgt = targetLang(tgtLang);
-        if (src === tgt) return Promise.resolve(null);
+        if (sameLang(srcLang || src, tgt)) { state.error = null; return Promise.resolve(null); }
         cooldown = {};   // an explicit user gesture - give it one more try
-        var order = engineOrder(src + '|' + tgt);
+        var pair = src + '|' + tgt;
+        delete refused[pair];
+        var order = engineOrder(pair);
         function warm(i) {
-          if (i >= order.length) return Promise.resolve(null);
+          if (i >= order.length) {
+            // The first path refused, the second one lacked a gesture - the reason is in the first.
+            if (refused[pair]) state.error = describeError(refused[pair]);
+            return Promise.resolve(null);
+          }
           return getInstance(order[i], src, tgt, true, !!tgtLang).then(null, function () { return warm(i + 1); });
         }
         return warm(0);
+      },
+
+      // Since when the translator has been silent (create() or a phrase in the worker); 0 - waiting for nothing.
+      waitingSince: function () {
+        var since = 0;
+        for (var k in waits) if (Object.prototype.hasOwnProperty.call(waits, k) && (!since || waits[k] < since)) since = waits[k];
+        return since;
       },
 
       // A broken or expired DeepL key used to fail silently: Chrome quietly
@@ -1221,7 +1400,7 @@
         var tgt = targetLang(tgtLang);
         var clean = String(text || '').trim();
         if (!clean) return Promise.resolve('');
-        if (src === tgt) return Promise.reject(makeError('same-language', T('errSame') + ' (' + tgt + ')' + T('errSameFix')));
+        if (sameLang(srcLang || src, tgt)) return Promise.reject(makeError('same-language', T('errSame') + ' (' + tgt + ')' + T('errSameFix')));
         if (clean.length > CONFIG.maxTranslateChars) clean = clean.slice(0, CONFIG.maxTranslateChars);
 
         var key = 'ph|' + src + '|' + tgt + '|' + clean;
@@ -1232,13 +1411,17 @@
         if (!deep && cache.has(key)) return Promise.resolve(cache.get(key));
 
         var self = this;
+        var wait = 'ph|' + src + '|' + tgt;
+        if (!waits[wait]) waits[wait] = Date.now();
         return sendBg({ kind: 'sub-phrase', text: clean, src: src, tgt: tgt, deep: !!deep }).then(function (out) {
+          delete waits[wait];
           pairOk[src + '|' + tgt] = true;
           remember(key, out);
           persistPhrase(key, out);
           if (deep) { remember(deepKey, out); persistPhrase(deepKey, out); }
           return out;
         }, function (err) {
+          delete waits[wait];
           notifyDeeplOnce(err);
           return self.translate(clean, srcLang, false, tgtLang).then(function (out) {
             remember(key, out);
@@ -1251,7 +1434,15 @@
       // rewatching a series takes lines from chrome.storage, not from the quota.
       loadPhraseCache: function () {
         var saved = store.get('phraseCache', null);
-        if (!saved) return;
+        // Empty - the popup accepted a new DeepL key: forget the old translations here too, and
+        // cancel the delayed write, or it would bring them back in a second and a half.
+        if (!saved || !Object.keys(saved).length) {
+          if (phraseStoreTimer) clearTimeout(phraseStoreTimer);
+          phraseStoreTimer = null;
+          phraseStore = {};
+          Array.from(cache.keys()).forEach(function (k) { if (/^p[hd]\|/.test(k)) cache.delete(k); });
+          return;
+        }
         phraseStore = saved;
         for (var k in saved) {
           if (!Object.prototype.hasOwnProperty.call(saved, k)) continue;
@@ -1281,7 +1472,7 @@
         var tgt = targetLang(tgtLang);
         var clean = String(text || '').trim();
         if (!clean) return Promise.resolve('');
-        if (src === tgt) return Promise.reject(makeError('same-language', T('errSame') + ' (' + tgt + ')' + T('errSameFix')));
+        if (sameLang(srcLang || src, tgt)) return Promise.reject(makeError('same-language', T('errSame') + ' (' + tgt + ')' + T('errSameFix')));
         // A subtitle line is one or two lines of text. Anything longer did not come from subtitles:
         // do not drag kilometres of text into the model and do not burn someone's quota.
         if (clean.length > CONFIG.maxTranslateChars) clean = clean.slice(0, CONFIG.maxTranslateChars);
@@ -1319,6 +1510,8 @@
         reset: function () {
           instances = {};
           cooldown = {};
+          refused = {};
+          waits = {};
           cache.clear();
           var k;
           for (k in pairOk) if (Object.prototype.hasOwnProperty.call(pairOk, k)) delete pairOk[k];
@@ -1791,7 +1984,9 @@
 
   function scriptFamily(lang) {
     if (CYRILLIC_LANGS.indexOf(lang) !== -1) return 'cyrl';
-    if (lang === 'ja' || lang === 'zh') return 'cjk';   // Japanese without kana cannot be told from Chinese
+    if (lang === 'ja' || lang === 'zh' || lang === 'zh-Hant') return 'cjk';   // Japanese without kana cannot be told from Chinese
+    if (lang === 'fa' || lang === 'ur') return 'ar';
+    if (lang === 'mr' || lang === 'ne') return 'hi';
     if (/^(el|he|ar|hi|th|ko)$/.test(lang)) return lang;
     return 'latn';
   }
@@ -1946,17 +2141,38 @@
     return null;
   }
 
+  // Errors with a code carry our text. Without a code they are Chrome's words: they tell the user
+  // nothing and are always in English, so they are not shown, only logged to the console.
   function describeError(err) {
     var code = err && err.code;
     if (code === 'unsupported') return T('errUnsupported');
     if (code === 'timeout') return T('errTimeout');
     if (code === 'unavailable') return T('errUnavailable');
     if (code === 'needs-gesture') return T('errGesture');
-    if (code === 'bg-error') return err.message;
-    if (code === 'same-language') return err.message;
-    if (code === 'lang-unknown') return err.message;
-    if (code === 'failed') return err.message;
-    return T('errFailed') + ': ' + ((err && err.message) || err);
+    if (typeof code === 'string') return err.message;
+    console.warn(LOG, (err && err.message) || err);
+    return T('errFailed');
+  }
+
+  // Still no translation: after WAIT_NOTE_MS say what we are waiting for and what to do - an endless
+  // "…" looks like a failure. The wait counts from the question to the translator, not from the hover: the second
+  // cue in a row does not get another six seconds of silence.
+  var WAIT_NOTE_MS = 6000;
+  var DOWNLOAD_QUIET_MS = 45000;
+
+  function waitText() {
+    var pct = translator.state.downloadPercent;
+    // 100 % is not ready yet: the pack is being unpacked, and "restart the browser" would be too early.
+    var moving = pct < 100 || Date.now() - translator.state.progressAt < DOWNLOAD_QUIET_MS;
+    return pct > 0 && moving ? T('webDownloading').replace('{n}', pct) : T('errWait');
+  }
+
+  function waitNote(alive, show) {
+    var from = Date.now();
+    var timer = setInterval(function () {
+      if (!alive()) { clearInterval(timer); return; }
+      if (Date.now() - Math.min(from, translator.waitingSince() || from) >= WAIT_NOTE_MS) show(waitText());
+    }, 500);
   }
 
   /* ======================= 2. cue-extractor ======================= */
@@ -2001,6 +2217,20 @@
       if (t) parts.push(t);
     }
     return parts.join('\n');
+  }
+
+  // For comparing cues: the track and the page disagree on where a line break is and where a space is.
+  function squash(text) { return String(text || '').replace(/\s+/g, ''); }
+
+  // Is there such a cue in the track - not only right now: the page node could be a little behind.
+  function hasCueText(track, text) {
+    var want = squash(text);
+    if (!want) return false;
+    if (want === squash(activeCueText(track))) return true;
+    for (var i = 0; track.cues && i < track.cues.length; i++) {
+      if (squash(cleanCueText(track.cues[i].text)) === want) return true;
+    }
+    return false;
   }
 
   // The text goes to the translator as one line - line breaks inside a cue only get in its way.
@@ -2071,6 +2301,16 @@
     '.jw-captions',                    // JW Player
     '.plyr__captions',                 // Plyr
     '.shaka-text-container',           // Shaka Player
+    // Prime Video: the cue layer stays in place, while the player creates the span with the text anew for
+    // every cue. So the layer goes before the text (see stableCaptionNode).
+    '.atvwebplayersdk-captions-overlay',
+    '.atvwebplayersdk-captions-text',
+    '.able-captions',                  // Able Player - the line can also sit below the frame (see nearVideo)
+    // not seen live: Udemy and Disney+ come from public sources (December 2026), not checked on
+    // the sites themselves.
+    '[data-purpose="captions-cue-text"]',                                       // Udemy
+    '[class^="well-module--text--"]', '[class*=" well-module--text--"]',         // Udemy, the line below the frame
+    '.hive-subtitle-renderer-wrapper', '.TimedTextOverlay',                     // Disney+
     // Playerjs names the cue node 'pjs_' + player id + '_subtitle'. The old
     // [id*="subtitle"] also caught the background of the subtitle button in the control bar -
     // pjsdiv#player_control_pl-subtitle_bg: the bar lies over the frame and comes
@@ -2088,13 +2328,68 @@
   var PLAYER_UI_SELECTOR = 'button, a[href], input, select, textarea, [role="button"],' +
     ' [role="slider"], [role="menu"], [role="menuitem"], [role="tablist"], [role="dialog"]';
 
+  // The whole player can live in a popup window (Netflix trailers), and then role="dialog"
+  // sits above the subtitles themselves. That does not disqualify a node from an exact selector.
+  var OUTER_UI_SELECTOR = PLAYER_UI_SELECTOR.replace(', [role="dialog"]', '');
+
   // The subtitle node contains no controls and does not lie inside them.
-  function looksInteractive(el) {
+  // exact - the node was found by an exact selector.
+  function looksInteractive(el, exact) {
     try {
       if (el.matches && el.matches(PLAYER_UI_SELECTOR)) return true;
       if (el.querySelector && el.querySelector(PLAYER_UI_SELECTOR)) return true;
-      if (el.closest && el.closest(PLAYER_UI_SELECTOR)) return true;
+      if (el.closest && el.closest(exact ? OUTER_UI_SELECTOR : PLAYER_UI_SELECTOR)) return true;
     } catch (e) { return true; }   // selector not supported - better leave the element alone
+    return false;
+  }
+
+  // A node found by the heuristic is someone else's markup, where a button can be a plain div. For
+  // it the check is wider: names of panel parts and empty clickable nodes inside.
+  var PLAYER_PARTS_SELECTOR = 'video, [tabindex]:not([tabindex="-1"]), [role="progressbar"],' +
+    ' [class*="control" i], [class*="button" i], [class*="btn" i], [class*="progress" i],' +
+    ' [class*="slider" i], [class*="seek" i], [class*="spinner" i]';
+
+  function holdsPlayerParts(el) {
+    try {
+      // A line that can be focused from the keyboard (or has "control" in its name) is given away by its text: it holds the whole cue.
+      var parts = el.querySelectorAll(PLAYER_PARTS_SELECTOR);
+      var whole = (el.textContent || '').trim();
+      for (var p = 0; p < parts.length; p++) {
+        if (parts[p].tagName === 'VIDEO' || !whole || (parts[p].textContent || '').trim() !== whole) return true;
+      }
+      var all = el.querySelectorAll('*');
+      if (getComputedStyle(el).cursor === 'pointer') return false;   // the whole line is clickable
+      for (var i = 0; i < all.length; i++) {
+        if (!(all[i].textContent || '').trim() && getComputedStyle(all[i]).cursor === 'pointer') return true;
+      }
+    } catch (e) { return true; }
+    return false;
+  }
+
+  // Picture subtitles (img, svg, canvas) cannot be read, and hiding them would
+  // leave the viewer without subtitles. An icon next to the cue does not count as a picture,
+  // nor does a plate under the text: it is hidden together with the line, otherwise there are two lines on screen.
+  function holdsPicture(el) {
+    var pics;
+    try { pics = el.querySelectorAll('img, svg, canvas, picture, object'); } catch (e) { return false; }
+    for (var i = 0; i < pics.length; i++) {
+      var b = pics[i].getBoundingClientRect();
+      if (Math.max(b.width, b.height) >= 60 && !underText(el, b)) return true;
+    }
+    return false;
+  }
+
+  function underText(el, pic) {
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var range = document.createRange();
+    while (walk.nextNode()) {
+      if (!walk.currentNode.nodeValue.trim()) continue;
+      range.selectNodeContents(walk.currentNode);
+      var t = range.getBoundingClientRect();
+      var x = t.left + t.width / 2;
+      var y = t.top + t.height / 2;
+      if (t.width && x > pic.left && x < pic.right && y > pic.top && y < pic.bottom) return true;
+    }
     return false;
   }
 
@@ -2145,13 +2440,15 @@
 
   // textContent joins lines without a separator: some players separate lines with <br>,
   // YouTube with nested block spans. Both cases are handled.
-  function elementText(el) {
+  function elementText(el, deep) {
     if (!el) return '';
     var parts = [];
     // imsc.js (iPlayer) puts the cue text deeper than six levels: root div >
     // region > body > div > p > span > span. Six is enough for normal players, and for
     // them the limit stays; a node from a shadow tree gets sixteen.
-    var maxDepth = shadowHostOf(el) ? 16 : 6;
+    // deep - the node already is the subtitle source or is about to become it: read to the bottom,
+    // so that text we have not seen ourselves is never hidden (Prime Video: 14 levels).
+    var maxDepth = deep ? 64 : (shadowHostOf(el) ? 16 : 6);
     (function walk(node, depth) {
       for (var i = 0; i < node.childNodes.length; i++) {
         var n = node.childNodes[i];
@@ -2205,12 +2502,12 @@
 
   // YouTube's container may hold several subtitle windows at once - take the last one,
   // otherwise the line doubles and drags garbage into the translation.
-  function readSubtitleElement(el) {
+  function readSubtitleElement(el, deep) {
     if (!el) return '';
     var windows = null;
     try { windows = el.querySelectorAll('.caption-window'); } catch (e) { windows = null; }
     var source = (windows && windows.length) ? windows[windows.length - 1] : el;
-    return dedupeBlocks(cleanCueText(elementText(source)));
+    return dedupeBlocks(cleanCueText(elementText(source, deep)));
   }
 
   // For known selectors it is enough that the center falls inside the frame: YouTube's subtitle
@@ -2223,6 +2520,35 @@
     var cx = b.left + b.width / 2;
     var cy = b.top + b.height / 2;
     return cx >= vb.left - 4 && cx <= vb.right + 4 && cy >= vb.top - 4 && cy <= vb.bottom + 4;
+  }
+
+  // Able Player and Udemy keep the line below the frame, right next to it. All others must be inside the frame.
+  var BELOW_SELECTOR = '.able-captions, [class^="well-module--text--"], [class*=" well-module--text--"]';
+
+  function nearVideo(el, video) {
+    if (centeredInVideo(el, video)) return true;
+    try { if (!el.matches(BELOW_SELECTOR)) return false; } catch (e) { return false; }
+    var vb = video.getBoundingClientRect();
+    var b = el.getBoundingClientRect();
+    var cx = b.left + b.width / 2;
+    return b.width > 0 && cx >= vb.left && cx <= vb.right && b.top >= vb.top && b.top <= vb.bottom + 80;
+  }
+
+  // The caption button of a known player says "off". When a video has no subtitles,
+  // JW and Plyr hide the button, and YouTube makes the icon half transparent. No judgement during ads.
+  var CAPTIONS_OFF_SELECTOR = '.ytp-subtitles-button[aria-pressed="false"], .jw-icon-cc.jw-off,' +
+    ' [data-plyr="captions"][aria-pressed="false"]';
+
+  function captionsButtonOff(video) {
+    var list;
+    try {
+      if (video.closest('.ad-showing')) return false;
+      list = playerScope(video).querySelectorAll(CAPTIONS_OFF_SELECTOR);
+    } catch (e) { return false; }
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].getClientRects().length && !list[i].querySelector('[fill-opacity="0.3"]')) return true;
+    }
+    return false;
   }
 
   // For the heuristic the check is strict - otherwise it is easy to catch someone else's element.
@@ -2248,6 +2574,19 @@
   }
 
   var DOM_SUBTITLE_QUERY = DOM_SUBTITLE_SELECTORS.join(',');
+  // The last three selectors match a part of a name: they also hit unrelated nodes.
+  var DOM_EXACT_QUERY = DOM_SUBTITLE_SELECTORS.slice(0, -3).join(',');
+
+  // The node (or its only content, see stableCaptionNode) comes from the list of exact
+  // selectors or from the BBC player. A wrapper that holds other text besides the cue does not count.
+  function isExactCaptionNode(el) {
+    try {
+      if (el.matches(DOM_EXACT_QUERY)) return true;
+      var inner = el.querySelector(DOM_EXACT_QUERY);
+      if (inner && readSubtitleElement(inner, true) === readSubtitleElement(el, true)) return true;
+    } catch (e) { return false; }
+    return isSmpElement(shadowHostOf(el));
+  }
 
   // A part of the player bar is recognized by its own name: for Playerjs it is
   // player_control_pl-subtitle_bg, for other builds *-btn, *-icon, *_menu.
@@ -2425,15 +2764,47 @@
     return null;
   }
 
+  // Prime Video recreates the cue node every time. Attach to the parent: it stays in
+  // place, and the layer with the buttons does not vanish between cues. The parent fits only if
+  // it holds nothing but this cue.
+  var PER_LINE_SELECTOR = '.atvwebplayersdk-captions-text, [data-purpose="captions-cue-text"],' +
+    ' [class^="well-module--text--"], [class*=" well-module--text--"]';
+
+  function stableCaptionNode(el, video) {
+    var p = el.parentElement;
+    try { if (!p || !el.matches(PER_LINE_SELECTOR)) return el; } catch (e) { return el; }
+    if (p.contains(video) || looksInteractive(p, true) || holdsPlayerParts(p) || holdsPicture(p)) return el;
+    return readSubtitleElement(p, true) === readSubtitleElement(el, true) ? p : el;
+  }
+
+  function isPerLineNode(el) {
+    try { return el.matches(PER_LINE_SELECTOR) || !!el.querySelector(PER_LINE_SELECTOR); } catch (e) { return false; }
+  }
+
+  // These nodes do not lie next to the video (not seen live): on Udemy the line is below the player, on Disney+
+  // the video is in the shadow of disney-web-player and the line is in the same shadow or outside.
+  var FAR_SELECTOR = '[data-purpose="captions-cue-text"], [class^="well-module--text--"],' +
+    ' [class*=" well-module--text--"], .hive-subtitle-renderer-wrapper, .TimedTextOverlay';
+
+  function captionNodes(video) {
+    var out = [].slice.call(playerScope(video).querySelectorAll(DOM_SUBTITLE_QUERY));
+    var root = video.getRootNode ? video.getRootNode() : null;
+    for (var depth = 0; root && root.querySelectorAll && depth < 8; depth++) {
+      var far = root.querySelectorAll(FAR_SELECTOR);
+      for (var i = 0; i < far.length; i++) if (out.indexOf(far[i]) === -1) out.push(far[i]);
+      root = root.host ? root.host.getRootNode() : null;
+    }
+    return out;
+  }
+
   function findDomSubtitleElement(video) {
     // A node from the BBC shadow tree is an exact hit, like the first selector of the list.
     var shadowEl = findShadowSubtitleElement(video);
-    if (shadowEl && centeredInVideo(shadowEl, video) && !looksInteractive(shadowEl) &&
+    if (shadowEl && centeredInVideo(shadowEl, video) && !looksInteractive(shadowEl, true) &&
         !looksLikePlayerControl(shadowEl)) return shadowEl;
 
-    var scope = playerScope(video);
     var found;
-    try { found = scope.querySelectorAll(DOM_SUBTITLE_QUERY); } catch (e) { return null; }
+    try { found = captionNodes(video); } catch (e) { return null; }
 
     var best = null;
     var bestRank = DOM_SUBTITLE_SELECTORS.length;
@@ -2442,7 +2813,8 @@
       var el = found[j];
       // Selectors like [class*="subtitle"] occasionally hit the
       // "Subtitles" button in the player bar too - it must not be hidden.
-      if (!centeredInVideo(el, video) || looksInteractive(el) || looksLikePlayerControl(el)) continue;
+      if (!nearVideo(el, video) || looksInteractive(el, el.matches(DOM_EXACT_QUERY)) ||
+          looksLikePlayerControl(el)) continue;
       var rank = -1;
       for (var i = 0; i < DOM_SUBTITLE_SELECTORS.length; i++) {
         try {
@@ -2453,6 +2825,8 @@
       // Rank decides first. With equal rank a node with a cue wins over an empty one:
       // it used to be simply the first in the markup.
       var hasText = !!(el.textContent || '').trim();
+      // There is text inside, but we cannot read it - leave what is not ours alone.
+      if (hasText && !readSubtitleElement(el, true)) continue;
       if (rank < bestRank || (rank === bestRank && hasText && !bestHasText)) {
         best = el;
         bestRank = rank;
@@ -2460,17 +2834,90 @@
       }
       if (bestRank === 0) break;   // nothing more exact than the first in the list will come
     }
-    return best;
+    return best && stableCaptionNode(best, video);
+  }
+
+  // The exact node that holds a cue right now.
+  function spokenExact(video) {
+    var el = findDomSubtitleElement(video);
+    return el && isExactCaptionNode(el) && readSubtitleElement(el, true) ? el : null;
+  }
+
+  // The closest wrapper of the node that has a video is the wrapper of this video, not of a neighbour.
+  function nearestVideoIs(el, video) {
+    for (var box = el.parentElement; box; box = box.parentElement) {
+      if (box.querySelector('video')) return composedContains(box, video);
+    }
+    return true;
+  }
+
+  function sameTexts(outer, inner) {
+    for (var text in outer) {
+      if (text !== 'count' && text !== 'corner' && !inner[text]) return false;
+    }
+    return true;
+  }
+
+  // Next to el (or to its wrapper inside outer) there is one more text node, maybe still
+  // empty: the second line of the cue will go there, so outer is the one to take.
+  function hasTextSibling(outer, el) {
+    for (; el && el !== outer; el = el.parentElement) {
+      var kids = el.parentElement.children;
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i] !== el && /^(DIV|SPAN|P|PJSDIV)$/.test(kids[i].tagName)) return true;
+      }
+    }
+    return false;
+  }
+
+  // Where in the frame the text of the node stands. One wrapper can hold a player notice ("18+" in a corner) and the cue
+  // at the bottom. 'apart' - text at different heights of the frame, 'corner' - all of it at the top and aside, '' - looks
+  // like a cue. Lines of one cue stand close together, even as separate nodes. A horizontal gap does not
+  // count: that is how cues of two speakers stand. A copy for a screen reader (outside the frame or in
+  // a 1x1 box) is not visible and is skipped.
+  function strayText(el, video) {
+    var vb = video.getBoundingClientRect();
+    if (!vb.width || !vb.height) return '';
+    var boxes = [];
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var range = document.createRange();
+    while (walk.nextNode()) {
+      if (!walk.currentNode.nodeValue.trim()) continue;
+      range.selectNodeContents(walk.currentNode);
+      var b = range.getBoundingClientRect();
+      if (b.right <= vb.left || b.left >= vb.right || b.bottom <= vb.top || b.top >= vb.bottom) continue;
+      var box = walk.currentNode.parentElement.getBoundingClientRect();
+      if (box.width <= 1 && box.height <= 1) continue;
+      if (b.width && b.height) boxes.push({ left: b.left, right: b.right, top: b.top, bottom: b.bottom });
+    }
+    if (!boxes.length) return '';
+    var all = boxes.shift();
+    var gapY = vb.height * 0.2;
+    for (var i = 0; i < boxes.length; i++) {
+      var t = boxes[i];
+      if (t.top - all.bottom > gapY || all.top - t.bottom > gapY) continue;
+      all = { left: Math.min(all.left, t.left), right: Math.max(all.right, t.right), top: Math.min(all.top, t.top), bottom: Math.max(all.bottom, t.bottom) };
+      boxes.splice(i, 1);
+      i = -1;   // the group grew - the others may have become closer
+    }
+    if (boxes.length) return 'apart';
+    var off = Math.abs((all.left + all.right) / 2 - (vb.left + vb.width / 2)) / vb.width;
+    return off > 0.1 && all.bottom < vb.top + vb.height / 2 ? 'corner' : '';
   }
 
   // Fallback for players not on the list: an element inside the frame whose text changes
   // over time is the subtitles. Timestamps and containers are filtered out.
-  function detectDomSubtitleElement(video, onFound) {
+  // When a track is already shown, look for its own text in the page markup (cueText - a cue of the track,
+  // null - no track): unrelated text never replaces a working track. A transcript line can match
+  // once too, so two cues are required.
+  function detectDomSubtitleElement(video, onFound, cueText) {
     var samples = new Map();
     var ticks = 0;
     var timer = setInterval(function () {
       ticks++;
       if (ticks > 60) { clearInterval(timer); return; }
+      var want = cueText ? cueText() : null;
+      if (want === '') return;
 
       var scope = playerScope(video);
       var candidates;
@@ -2479,11 +2926,13 @@
       // Cap per pass: Twitch has thousands of nodes inside the player, and iterating all of them
       // every half second noticeably slowed the page by itself.
       var limit = Math.min(candidates.length, CONFIG.domProbeCap);
+      var hit = null;
       for (var i = 0; i < limit; i++) {
         var el = candidates[i];
         if (el.children.length > 2) continue;
         var text = (el.textContent || '').trim();
         if (!text || text.length > 300) continue;
+        if (want !== null && squash(text) !== want) continue;
         if (/^\d{1,2}:\d{2}/.test(text)) continue;
         if (!looksLikeSubtitleText(text)) continue;
         if (looksInteractive(el)) continue;
@@ -2492,9 +2941,23 @@
 
         var seen = samples.get(el);
         if (!seen) { seen = {}; seen.count = 0; samples.set(el, seen); }
+        // A notice and a cue at once - this text does not count. The node is not rejected: a single cue
+        // with the second speaker at the top of the frame looks the same.
+        var stray = strayText(el, video);
+        if (stray === 'apart') continue;
+        // The top corner holds both notices (Prime shows three in a row) and cues pushed to the edge:
+        // wait for more different texts.
+        if (stray === 'corner') seen.corner = true;
         if (!seen[text]) { seen[text] = 1; seen.count++; }
-        if (seen.count >= 3) { clearInterval(timer); onFound(el); return; }
+        if (seen.count < (want !== null ? 2 : seen.corner ? 5 : 3)) continue;
+        // A wrapper comes before the subtitles themselves in the markup and collects the same texts. Take
+        // the innermost node with the same cues: the smaller it is, the less unrelated content
+        // is hidden with it. Nodes with parts of the player inside are not taken at all.
+        if (hit && !(hit.contains(el) && sameTexts(samples.get(hit), seen) && !hasTextSibling(hit, el))) continue;
+        if (holdsPlayerParts(el) || !readSubtitleElement(el, true)) continue;
+        hit = el;
       }
+      if (hit) { clearInterval(timer); onFound(hit); return; }
       // Half a second is not about saving work but about the sampling rate: less often
       // risks resonance with the cue change period and seeing
       // one and the same text every other time instead of three different ones.
@@ -2830,6 +3293,13 @@
     '  padding: 2px 9px; border-radius: 7px; color: inherit;',
     '  background: light-dark(rgba(0,0,0,0.05), rgba(255,255,255,0.1));',
     '  border: 1px solid light-dark(rgba(0,0,0,0.16), rgba(255,255,255,0.2)); }',
+    '.tip-wait { font-weight: 500; font-size: 0.92em; }',
+    // The language list in a tooltip that will get no translation: it catches the cursor like the "by meaning" button.
+    '.tip:not([data-show="1"]) .tip-lang { pointer-events: none; visibility: hidden; }',
+    '.tip-lang { pointer-events: auto; display: flex; align-items: center; gap: 8px; margin-top: 7px; font-size: 0.82em; }',
+    '.tip-lang select { font: inherit; max-width: 100%; min-width: 0; padding: 3px 6px; border-radius: 7px; cursor: pointer;',
+    '  color: light-dark(#16171a, #f6f6f7); background: light-dark(#fff, #2c2c31);',
+    '  border: 1px solid light-dark(rgba(0,0,0,0.25), rgba(255,255,255,0.3)); }',
     '.tip-err { color: light-dark(#b3341f, #ffb4a2); font-weight: 500; font-size: 0.92em; }',
     // The key legend is a service line, not content. In yellow it out-shouted
     // the word's own translation, and in grey it was on par with .tip-src: the same #adb2b9
@@ -3430,12 +3900,21 @@
     pushSettings(defer);
   }
 
-  function resetSettings() {
+  function resetSettings(done) {
+    freshTargetLanguage(function (target) {
+      resetTo(target);
+      if (done) done();
+    });
+  }
+
+  function resetTo(target) {
+    var was = settings.targetLanguage;
     for (var key in SETTINGS_DEFAULTS) {
       if (Object.prototype.hasOwnProperty.call(SETTINGS_DEFAULTS, key)) {
         settings[key] = SETTINGS_DEFAULTS[key];
       }
     }
+    settings.targetLanguage = target;
     // A reset is a reset: what was remembered per site goes too, otherwise the button lies.
     store.set('siteSettings', {});
     siteBase = {};
@@ -3443,8 +3922,19 @@
       siteBase[SITE_ONLY_KEYS[only]] = SETTINGS_DEFAULTS[SITE_ONLY_KEYS[only]];
     }
     pushSettings();
-    for (var c = 0; c < controllers.length; c++) controllers[c].syncPanel();
+    for (var c = 0; c < controllers.length; c++) {
+      // Our own write comes back with the new language already set, and onExternal would see no difference.
+      if (target !== was) controllers[c].retarget();
+      controllers[c].syncPanel();
+    }
   }
+
+  // key - they can also be turned on from our side, with the mode key.
+  function offHint(key) {
+    return key && TK('subsOffKey', 'mode') || T('subsOff');
+  }
+
+  function noSubsText() { return T('noSubs'); }
 
   function setMode(next) {
     if (MODES.indexOf(next) === -1) return;
@@ -3454,12 +3944,37 @@
   }
 
   function cycleMode() {
-    setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
+    var host = activeController();
+    // Subtitles are off in the player: the first press turns them on, the mode stays the same.
+    var asked = !!host && host.askTrack();
+    if (!asked || mode === 'off') setMode(MODES[(MODES.indexOf(mode) + 1) % MODES.length]);
     // Click/hotkey = a user gesture: only now does Chrome allow downloading the
     // model. Warm up one overlay, not all: the page sets the track language, and with
     // a dozen videos that meant a dozen language pack downloads.
-    var host = activeController();
-    if (host) host.warmUp();
+    if (!host) return;
+    host.warmUp();
+    if (mode !== 'off') host.toastMessage(host.offText() || (host.bare ? noSubsText() : ''));
+  }
+
+  // Videos without a layer yet: video -> a function that creates the layer and returns it.
+  var waiting = new Map();
+  var seekers = new Map();     // video -> "an exact caption node has appeared", see meetCaptions
+
+  // Alt+S, and the page has no layer. If there is something to watch, answer right on the frame.
+  function answerNoLayer() {
+    var pick = null;
+    waiting.forEach(function (make, video) {
+      if (!video.isConnected || isBackdrop(video)) return;
+      var r = video.getBoundingClientRect();
+      if (r.width < CONFIG.minVideoWidth || r.height < CONFIG.minVideoHeight) return;
+      if (!pick || (pick.paused && !video.paused)) pick = video;
+    });
+    if (!pick) return false;
+    var overlay = waiting.get(pick)();
+    noSubsAnnounced = true;
+    if (mode === 'off') cycleMode();
+    else overlay.toastMessage(overlay.offText() || noSubsText());
+    return true;
   }
 
   /* --- Overlay: one instance per <video> --- */
@@ -3470,12 +3985,30 @@
     this.video = video;
     this.track = null;
     this.originalTrackMode = null;
-    this.userDisabled = false;
+    this.userDisabled = false;         // the track was turned off in the player: do not take it on our own
+    this.offTracks = [];               // which tracks were off at that moment
+    this.given = null;                 // the mode we gave the track while the line is not ours
+    this.homeAt = null;                // where the layer is attached now, see fullscreenHost
+    this.homeSince = 0;                // when it was last attached
+    this.evicted = 0;                  // how many times in a row the page threw the layer out
+    this.pageWon = false;              // subtitles drawn by the page were taken instead of the track
+    this.pageCues = null;              // the cues of that track
+    this.quietFrom = 0;                // since which second of the video the page node has been silent, see pageQuiet
+    this.staleText = '';               // what the page node held when the video changed
+    this.trackOff = false;             // there are tracks, but none is taken
 
     this.domEl = null;                 // subtitle source for players without <track>
+    this.domSeen = false;              // a cue has been read from the player node at least once
     this.domObserver = null;
-    this.domOriginalVisibility = null;
-    this.domOriginalOpacity = null;
+    this.domStyleObserver = null;
+    this.domOriginal = {};             // what the node's style held before us
+    this.domHidden = false;            // the native node is hidden by us right now
+    this.domWrites = 0;                // how many times it was hidden again since the last relayoutAll
+    this.domCapped = 0;                // how many relayoutAll in a row hit the limit
+    this.domText = '';                 // the cue this was counted on
+    this.domExact = false;             // the node was found by an exact selector, not by the heuristic
+    this.domPerLine = false;           // the player creates such a node anew for every cue
+    this.domGone = false;              // and it is absent now: a pause between cues
     this.domInShadow = false;
     this.inForeignShadow = false;      // the overlay host lies in someone else's shadow tree (iPlayer full screen)
 
@@ -3572,7 +4105,7 @@
     this.tipTimer = null;
     this.toastTimer = null;
     this.toastAnim = null;
-    this.promotingFullscreen = false;
+    this.nativeBack = null;         // the player shows the line itself now (null - not decided yet)
     this.layoutApplied = false;     // host geometry has not been set yet
     this.layoutTooSmall = null;
     this.layoutControls = null;
@@ -3887,8 +4420,7 @@
 
     var hint = document.createElement('div');
     hint.className = 'hint';
-    var legend = hotkeyLegend();
-    hint.textContent = T('panelHint') + (legend ? ' ' + legend + '.' : '');
+    this.panelHint = hint;   // syncPanel sets the text: in Edge the answer about the AI comes after the panel
     this.panel.appendChild(hint);
 
     var reset = document.createElement('button');
@@ -3917,8 +4449,9 @@
         return;
       }
       disarmReset();
-      resetSettings();
-      self_.toastMessage(T('resetDone'));
+      resetSettings(function () {
+        self_.toastMessage(T('resetDone'));
+      });
     });
     this.panel.appendChild(reset);
   };
@@ -3962,6 +4495,8 @@
 
     if (this.panelWordsLabel) {
       var phrases = vocabulary.countPhrases();
+      var legend = hotkeyLegend();
+      this.panelHint.textContent = T('panelHint') + (legend ? ' ' + legend + '.' : '');
       this.panelWordsLabel.textContent = T('inList') + ': ' + vocabulary.count();
       this.panelWordsLabel.title = T('cntWords') + ': ' + (vocabulary.count() - phrases) +
         ', ' + T('cntPhrases') + ': ' + phrases;
@@ -3978,6 +4513,15 @@
     this.refreshWordMarks();
     this.syncPanel();
     this.syncLayout();
+  };
+
+  // The target language was changed outside this panel (welcome page, another tab): ask again for the DUAL line and
+  // the notes on rare words, otherwise on a pause they would stay in the old language.
+  Overlay.prototype.retarget = function () {
+    this.hideTip();      // the open tooltip holds a translation into the old language
+    this.glossFailed = {};
+    this.currentText = null;
+    this.render();
   };
 
   // Keys or the UI language changed on the fly: the panel was built with old
@@ -4082,8 +4626,26 @@
     return el;
   }
 
+  // A modal <dialog> or an open popover around the video. The browser keeps them above the whole
+  // page, and our line in body would end up under them. The one closest to the video can
+  // also be a fullscreen element: :modal matches it too.
+  function topLayerBox(video) {
+    var kinds = [':modal', ':popover-open'];
+    for (var n = video.assignedSlot || video.parentNode; n; n = n.assignedSlot || n.parentNode || n.host) {
+      for (var i = 0; n.matches && i < kinds.length; i++) {
+        try { if (n.matches(kinds[i])) return n; } catch (e) { /* an old browser does not know the selector */ }
+      }
+    }
+    return null;
+  }
+
   Overlay.prototype.fullscreenHost = function () {
     var fsEl = document.fullscreenElement || document.webkitFullscreenElement || null;
+    var box = topLayerBox(this.video);
+    // Fullscreen is closer to the video than the window - the fullscreen rule below applies.
+    if (box && box !== fsEl && box !== deepFullscreenElement()) {
+      return box.shadowRoot && !box.contains(this.video) ? box.shadowRoot : box;
+    }
     if (fsEl && fsEl !== this.video && fsEl.contains && fsEl.contains(this.video)) return fsEl;
     // iPlayer opens fullscreen on smp-toucan-player, while the video lies in its shadow
     // tree: contains() does not see across the boundary, and the overlay stayed in body - behind
@@ -4104,7 +4666,8 @@
   };
 
   Overlay.prototype.attachToDom = function () {
-    var target = this.fullscreenHost();
+    var target = this.homeAt = this.fullscreenHost();
+    this.homeSince = Date.now();
     if (!target || this.host.parentNode === target) return;
     target.appendChild(this.host);
     var foreign = shadowHostOf(this.host) !== null;
@@ -4119,26 +4682,12 @@
     this.syncLayout();
   };
 
-  // If the player opens fullscreen on the <video> itself, no children can be attached there -
-  // there would be no overlay in full screen at all. Raise fullscreen to the parent
-  // while the user gesture still counts as active.
-  Overlay.prototype.maybePromoteFullscreen = function () {
-    var fsEl = document.fullscreenElement || document.webkitFullscreenElement || null;
-    if (fsEl !== this.video || this.promotingFullscreen || mode === 'off') return false;
-    var parent = this.video.parentElement;
-    if (!parent || !parent.requestFullscreen || !document.exitFullscreen) return false;
-
-    this.promotingFullscreen = true;
-    var self_ = this;
-    Promise.resolve(document.exitFullscreen()).then(function () {
-      return parent.requestFullscreen();
-    }).catch(function (e) {
-      console.warn(LOG, 'не удалось перевесить fullscreen на контейнер плеера:', (e && e.message) || e);
-      self_.toastMessage(T('fsToast'));
-    }).then(function () {
-      setTimeout(function () { self_.promotingFullscreen = false; }, 1000);
-    });
-    return true;
+  // The player opened fullscreen on the <video> itself: children cannot be attached there, so our layer
+  // is not in it. The fullscreen is not ours - do not leave it and do not re-request it on the
+  // parent (Chrome wants a new gesture and threw the viewer back into the window). Meanwhile
+  // the player shows the line itself, see canDraw and syncNative.
+  Overlay.prototype.bareFullscreen = function () {
+    return deepFullscreenElement() === this.video;
   };
 
   Overlay.prototype.subtitleTracks = function () {
@@ -4151,10 +4700,15 @@
   Overlay.prototype.refreshTrack = function () {
     if (this.destroyed) return;
     var list = this.subtitleTracks();
+    this.trackOff = false;
     if (!list.length) { this.detachTrack(); this.syncLayout(); return; }
 
     var showing = null;
-    for (var i = 0; i < list.length; i++) if (list[i].mode === 'showing') { showing = list[i]; break; }
+    var hidden = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].mode === 'showing') { showing = list[i]; break; }
+      if (list[i].mode === 'hidden' && !hidden) hidden = list[i];
+    }
 
     if (showing && showing !== this.track) {
       this.userDisabled = false;
@@ -4163,48 +4717,160 @@
     }
 
     if (this.track && list.indexOf(this.track) !== -1) {
-      if (this.track.mode === 'disabled' && !showing) {
+      // In OFF mode we could have returned 'disabled' to the track ourselves - that was not the user.
+      if (this.track.mode === 'disabled' && !showing && this.given !== 'disabled') {
         // The user turned subtitles off in the player - do not force ourselves on them.
         this.userDisabled = true;
-        this.pendingText = null;
-        this.hideTip();
-        this.paint('');
+        this.offTracks = list.filter(function (t) { return t.mode === 'disabled'; });
+        this.detachTrack();
       } else {
-        // The same track was turned back on: attachTrack does not get here, so remove the block ourselves.
-        if (showing === this.track && this.userDisabled) {
-          this.userDisabled = false;
-          this.currentText = null;   // after paint('') the line has to be drawn again
-        }
-        if (mode !== 'off' && !this.userDisabled && this.track.mode !== 'hidden') {
-          this.track.mode = 'hidden';
-        }
-        if (!this.userDisabled) this.render();
+        // The page itself turned this track on: it will be given back turned on.
+        if (showing === this.track && this.given !== 'showing') this.originalTrackMode = 'showing';
+        this.syncNative();
+        this.render();
+        this.syncLayout();
+        return;
       }
-      this.syncLayout();
-      return;
     }
 
-    this.attachTrack(list[0]);
+    // A disabled track became 'hidden': the player drives it again, subtitles were turned back on.
+    for (var k = 0; this.userDisabled && k < list.length; k++) {
+      if (list[k].mode !== 'hidden' || this.offTracks.indexOf(list[k]) === -1) continue;
+      this.userDisabled = false;
+      hidden = list[k];
+    }
+
+    // 'hidden' - the player itself drives the track. One that nobody turned on is drawn too: many sites have
+    // no other subtitles. If the page turns out to have its own subtitles, switch to them, see pageWins.
+    var next = null;
+    if (!this.userDisabled && !this.pageWon) {
+      next = hidden || (this.domEl && this.domExact && this.domSeen ? null : list[0]);
+    }
+    if (next) { this.attachTrack(next); return; }
+    this.detachTrack();
+    if (this.domEl) this.render();   // the page node is hidden by us - its cue on screen is ours
+    this.trackOff = true;
+    this.syncLayout();
+  };
+
+  // The mode key or button while subtitles are off. true - turned on.
+  Overlay.prototype.askTrack = function () {
+    if (this.pageQuiet()) this.pageWon = this.domSeen = false;
+    else if (!this.trackOff || this.domSeen) return false;
+    this.userDisabled = false;
+    this.refreshTrack();
+    return !!this.track;
+  };
+
+  // The page's subtitles were taken, but its node went silent: a track cue has run without it for more than a second.
+  Overlay.prototype.pageQuiet = function () {
+    if (!this.pageWon || this.sourceText()) return false;
+    var cues = this.pageCues;
+    for (var i = 0; cues && i < cues.length; i++) {
+      if (cues[i].endTime > this.quietFrom + 1 && cues[i].startTime <= this.video.currentTime) return true;
+    }
+    return !cues || !cues.length;   // no cues known - trust the node
+  };
+
+  // Is the node visible apart from what we have hidden. Our own node is asked through an empty copy
+  // next to it: the copy has no style of ours, and there are no writes to the node and no flash of the native line.
+  Overlay.prototype.pageShows = function (el) {
+    if (!el.getClientRects().length) return false;
+    var look = el;
+    if (el === this.domEl && (this.pageWon || this.domHidden)) {
+      // A copy of a custom element would run its code; for the limit see hideProp.
+      if (el.tagName.indexOf('-') !== -1 || this.domWrites >= CONFIG.domWritesCap) return true;
+      this.domWrites++;
+      look = el.cloneNode(false);
+      look.textContent = '-';   // otherwise the :empty rule would apply
+      if (this.ownProp('visibility', 'hidden')) look.style.setProperty('visibility', this.domOriginal.visibility || '');
+      if (this.ownProp('opacity', '0')) look.style.setProperty('opacity', this.domOriginal.opacity || '');
+      look.style.setProperty('animation', 'none', 'important');
+      look.style.setProperty('transition', 'none', 'important');
+      el.parentNode.insertBefore(look, el);
+    }
+    var css = getComputedStyle(look);
+    var visible = css.visibility === 'visible';
+    var clear = css.opacity === '0';
+    if (look !== el) look.remove();
+    for (var up = el; !clear && (up = up.parentElement || shadowHostOf(up));) clear = getComputedStyle(up).opacity === '0';
+    if (clear || visible) return !clear;
+    // visible on a descendant beats hidden on an ancestor.
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      if (walk.currentNode.nodeValue.trim() && getComputedStyle(walk.currentNode.parentElement || el).visibility === 'visible') return true;
+    }
+    return false;
+  };
+
+  // The track was taken on our own, it was not on in the player: keep looking for the page's subtitles.
+  Overlay.prototype.trackGuessed = function () {
+    return !!this.track && this.originalTrackMode !== 'showing';
+  };
+
+  // Does the page draw its own subtitles in el - then the track is not needed. A node from an exact
+  // selector is taken with any text, the others only with the text of the track itself. A 'hidden'
+  // track is driven by the player, and unrelated text next to it means nothing.
+  Overlay.prototype.pageWins = function (el) {
+    if (this.frozen || this.bareFullscreen()) return false;
+    var text = this.pageShows(el) ? readSubtitleElement(el, true) : '';
+    if (!text || text === this.staleText) return false;
+    if (this.originalTrackMode === 'disabled' && isExactCaptionNode(el)) return true;
+    return squash(text) === squash(activeCueText(this.track));
+  };
+
+  // The source is a page node. The track, if there was one, gets its mode back. But if
+  // the page draws the cues of that same track (Plyr does, on cuechange), leave it 'hidden': with 'disabled'
+  // there are no events, and the line on screen would freeze.
+  Overlay.prototype.takePage = function (el) {
+    if (this.track) {
+      if (hasCueText(this.track, readSubtitleElement(el, true))) this.originalTrackMode = 'hidden';
+      this.pageCues = this.track.cues;   // the list is live, and a 'disabled' track can no longer be asked for it
+      this.detachTrack();
+      this.pageWon = true;
+      this.domSeen = true;
+    }
+    if (this.domEl === el) this.render();
+    else this.attachDom(el);
+  };
+
+  // The hint "there are subtitles, but they are off". An empty line is not that case.
+  Overlay.prototype.offText = function () {
+    if (this.track) return '';
+    if (this.trackOff && !this.domSeen) return offHint(true);
+    return captionsButtonOff(this.video) ? offHint(false) : '';
   };
 
   Overlay.prototype.attachTrack = function (track) {
     if (this.destroyed) return;
     if (this.track === track) return;
-    this.detachTrack();
+    this.detachTrack(track.mode === 'showing');
     this.track = track;
+    this.domSeen = false;      // the player node could have been showing this same track
+    this.pageWon = false;
     this.trackGen++;
     this.originalTrackMode = track.mode;
     track.addEventListener('cuechange', this.onCueChange);
     // Mute the native rendering: cuechange and activeCues stay alive with 'hidden'.
-    if (mode !== 'off') track.mode = 'hidden';
+    this.nativeBack = null;
+    this.given = null;
+    this.syncNative();
     this.render();
     this.syncLayout();
   };
 
-  Overlay.prototype.detachTrack = function () {
+  Overlay.prototype.detachTrack = function (switched) {
     if (!this.track) return;
     try { this.track.removeEventListener('cuechange', this.onCueChange); } catch (e) { /* noop */ }
-    try { if (this.originalTrackMode) this.track.mode = this.originalTrackMode; } catch (e) { /* noop */ }
+    // Return only what we changed ourselves: a track that the user has turned off or
+    // replaced with another one meanwhile must not be turned back on.
+    try {
+      if (this.originalTrackMode && this.track.mode === 'hidden') {
+        // Another track was picked in the player: giving 'showing' back to the old one means two lines at once,
+        // and the tracks would replace each other forever.
+        this.track.mode = switched && this.originalTrackMode === 'showing' ? 'disabled' : this.originalTrackMode;
+      }
+    } catch (e) { /* noop */ }
     this.track = null;
     this.originalTrackMode = null;
     this.pendingText = null;   // otherwise unfreezing would resurrect a line of a dead track
@@ -4218,18 +4884,18 @@
     this.detachDom();
     var self_ = this;
     this.domEl = el;
-    this.domOriginalVisibility = el.style.getPropertyValue('visibility');
-    this.domOriginalOpacity = el.style.getPropertyValue('opacity');
-    // The player re-cuts its container in the shadow tree (iPlayer) itself - styles
-    // top/left/width/height on every fit to the frame. Hide it again on every
-    // cue render so that the native line does not show over ours.
     this.domInShadow = !!shadowHostOf(el);
-    this.domObserver = new MutationObserver(function () {
-      if (self_.domInShadow) self_.applyDomHiding();
-      self_.render();
-    });
+    this.domExact = isExactCaptionNode(el);
+    this.domPerLine = isPerLineNode(el);
+    this.domGone = false;
+    // The observer fires before the frame is painted: render() has time both to hide the node and to
+    // bring it back before the viewer sees it.
+    this.domObserver = new MutationObserver(function () { self_.render(); });
     this.domObserver.observe(el, { childList: true, characterData: true, subtree: true });
-    this.applyDomHiding();
+    // Netflix rewrites the node's style on every cue and wipes our invisibility.
+    // Our own write comes here too, but for it hideProp has nothing left to write.
+    this.domStyleObserver = new MutationObserver(function () { self_.applyDomHiding(); });
+    this.domStyleObserver.observe(el, { attributes: true, attributeFilter: ['style', 'class'] });
     this.render();
     this.syncLayout();
   };
@@ -4237,50 +4903,151 @@
   Overlay.prototype.detachDom = function () {
     if (!this.domEl) return;
     if (this.domObserver) { this.domObserver.disconnect(); this.domObserver = null; }
+    if (this.domStyleObserver) { this.domStyleObserver.disconnect(); this.domStyleObserver = null; }
     this.restoreDomVisibility();
     this.domEl = null;
-    this.domOriginalVisibility = null;
-    this.domOriginalOpacity = null;
     this.domInShadow = false;
+    this.domExact = false;
+    this.domPerLine = this.domGone = false;
+  };
+
+  // Can we show the line ourselves right now: the mode is on and our layer is visible. In a frame
+  // smaller than minVideoWidth x minVideoHeight syncLayout hides it, and in fullscreen on the <video>
+  // itself it has no place to be.
+  // The page keeps throwing the layer out - no place either.
+  // collapsed - what to answer for a collapsed frame (0x0): neither our line nor the native one is
+  // visible there, and there is no reason to touch the track mode for it.
+  Overlay.prototype.canDraw = function (collapsed) {
+    if (mode === 'off' || this.evicted > 3 || this.bareFullscreen()) return false;
+    var r = this.video.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return !!collapsed;
+    return r.width >= CONFIG.minVideoWidth && r.height >= CONFIG.minVideoHeight;
+  };
+
+  // Only one side shows the line: either we do - the track is 'hidden' and the player node is hidden, or we do not -
+  // the track has the mode the page gave it and the node is visible. The track is touched
+  // only when the owner changes: while the line is native, its mode belongs to the page and
+  // the user.
+  Overlay.prototype.syncNative = function () {
+    var back = !this.canDraw(true);
+    var changed = back !== this.nativeBack;
+    this.nativeBack = back;
+    if (this.track) {
+      try {
+        if (back) {
+          // A track that was not on is shown only in the page's own fullscreen: before that the line was ours.
+          var own = this.originalTrackMode || 'showing';
+          if (own === 'disabled' && mode !== 'off' && this.bareFullscreen()) own = 'showing';
+          if (own !== this.given) { this.given = own; this.track.mode = own; }
+        } else {
+          // While the line was not ours, the page could have changed the mode: give back the new one.
+          if (this.given && this.track.mode === 'hidden') this.originalTrackMode = 'hidden';
+          this.given = null;
+          if (this.track.mode === 'showing' || (changed && this.track.mode !== 'hidden')) this.track.mode = 'hidden';
+        }
+      } catch (e) { /* noop */ }
+    }
+    this.applyDomHiding();
+    if (changed && !back) { this.currentText = null; this.render(); }
+  };
+
+  // The text we are showing right now (or will show once the freeze is lifted).
+  Overlay.prototype.sourceText = function () {
+    if (this.track) return activeCueText(this.track);
+    if (this.domGone) return '';
+    // A wrapper found by the heuristic: something besides the cue appeared in it - give the screen back to the player.
+    if (this.domEl && !this.domExact && strayText(this.domEl, this.video) === 'apart') return '';
+    // With subtitles off Plyr hides the whole node, and the last cue stays in it.
+    if (this.pageWon && this.domEl && !this.pageShows(this.domEl)) return '';
+    return readSubtitleElement(this.domEl, true);
   };
 
   // The player's native subtitles are hidden, not removed: their text keeps updating,
   // and in OFF mode everything comes back with one line.
-  Overlay.prototype.applyDomHiding = function () {
-    if (!this.domEl) return;
-    if (mode === 'off') { this.restoreDomVisibility(); return; }
-    // The player may have drawn buttons into the same node after we
-    // attached to it. It cannot be hidden now - the menu would disappear together with the subtitles.
-    if (looksInteractive(this.domEl)) { this.restoreDomVisibility(); return; }
-    this.domEl.style.setProperty('visibility', 'hidden', 'important');
+  // They are hidden only while we show this text ourselves. Read as empty, or a picture or player
+  // buttons inside (they could have been drawn later) - the node stays visible.
+  Overlay.prototype.applyDomHiding = function (text) {
+    var el = this.domEl;
+    if (!el) return;
+    if (text === undefined) text = this.sourceText();
+    if (text !== this.domText) { this.domText = text; this.domWrites = this.domCapped = 0; }
+    if (!text || !this.isActive() || !this.canDraw() || holdsPicture(el) || looksInteractive(el, this.domExact) ||
+        (!this.domExact && holdsPlayerParts(el))) {
+      this.restoreDomVisibility();
+      return;
+    }
+    this.domHidden = true;
+    this.hideProp('visibility', 'hidden');
     // imsc.js (iPlayer) writes an inline visibility: visible on region, body, div, p and span:
     // the initial tts:visibility value is set on the region and inherited downward. visible
     // on a descendant overrides hidden on an ancestor, and the BBC lines stayed under ours.
     // A descendant cannot cancel opacity. Only for a node from a shadow - other players as before.
-    if (this.domInShadow) this.domEl.style.setProperty('opacity', '0', 'important');
+    if (this.domInShadow) this.hideProp('opacity', '0');
+  };
+
+  // Is the value there now ours: the site could have rewritten the style after us.
+  Overlay.prototype.ownProp = function (name, value) {
+    var s = this.domEl.style;
+    return s.getPropertyValue(name) === value && s.getPropertyPriority(name) === 'important';
+  };
+
+  // Write only if our value is not there: otherwise our own write would wake the observer
+  // forever. The limit is for a page that puts its own value back just as stubbornly; after hitting it
+  // twice in a row, give way to the page until the next cue.
+  Overlay.prototype.hideProp = function (name, value) {
+    if (this.ownProp(name, value) || this.domWrites >= CONFIG.domWritesCap) return;
+    this.domWrites++;
+    this.domOriginal[name] = this.domEl.style.getPropertyValue(name);
+    this.domEl.style.setProperty(name, value, 'important');
+  };
+
+  Overlay.prototype.restoreProp = function (name, value) {
+    var was = this.domOriginal[name];
+    delete this.domOriginal[name];
+    if (was === undefined || !this.ownProp(name, value)) return;
+    if (was) this.domEl.style.setProperty(name, was);
+    else this.domEl.style.removeProperty(name);
   };
 
   Overlay.prototype.restoreDomVisibility = function () {
-    if (!this.domEl) return;
-    if (this.domOriginalVisibility) this.domEl.style.setProperty('visibility', this.domOriginalVisibility);
-    else this.domEl.style.removeProperty('visibility');
-    if (!this.domInShadow) return;
-    if (this.domOriginalOpacity) this.domEl.style.setProperty('opacity', this.domOriginalOpacity);
-    else this.domEl.style.removeProperty('opacity');
+    if (!this.domEl || !this.domHidden) return;
+    this.domHidden = false;
+    this.restoreProp('visibility', 'hidden');
+    this.restoreProp('opacity', '0');
   };
 
   // Players re-create their subtitle node (for example on seeking) - re-attach.
   Overlay.prototype.healDom = function () {
     if (this.destroyed) return;
-    if (!this.domEl || this.domEl.isConnected) return;
+    if (!this.domEl) return;
+    if (this.domEl.isConnected) {
+      if (this.domGone) { this.domGone = false; this.render(); }   // the same node was put back
+      return;
+    }
     var el = findDomSubtitleElement(this.video);
     if (el) { this.attachDom(el); return; }   // attachDom detaches the vanished node itself
+    // Prime Video: between cues there is no node at all. Wait for the next one, the buttons stay in place.
+    if (this.domPerLine && this.domExact && !this.pageWon) {
+      if (!this.domGone) { this.domGone = true; this.render(); }
+      return;
+    }
 
-    // There is no node now. Detach and search again, otherwise the overlay would stay
-    // on a detached node forever.
+    this.searchAgain();
+  };
+
+  // There is no node now. Detach and search again, otherwise the overlay would stay
+  // on a detached node forever.
+  Overlay.prototype.searchAgain = function () {
     var self_ = this;
     this.detachDom();
     this.paint('');
+    // The player may create the node anew after every pause: by the time the next one is found, cues are
+    // missed. Go back to the track, unless the player's button says "off".
+    if (this.pageWon && !captionsButtonOff(this.video)) {
+      this.pageWon = this.domSeen = false;
+      this.refreshTrack();
+      if (this.track) return;
+    }
     if (this.stopHeal) { this.stopHeal(); this.stopHeal = null; }
 
     // Playerjs removes the cue node when subtitles are turned off and creates a new one
@@ -4290,7 +5057,7 @@
     var stopHeuristic = detectDomSubtitleElement(this.video, function (found) {
       stop();
       if (self_.destroyed || self_.track || self_.domEl) return;
-      self_.attachDom(found);
+      self_.attachDom(spokenExact(self_.video) || found);
     });
     var watch = setInterval(function () {
       if (self_.destroyed || self_.track || self_.domEl) { stop(); return; }
@@ -4304,6 +5071,18 @@
       if (self_.stopHeal === stop) self_.stopHeal = null;
     }
     this.stopHeal = stop;
+  };
+
+  // An exact node appeared on the page: take it in the same frame if we have none now or if ours
+  // was found by the heuristic.
+  Overlay.prototype.meetExact = function () {
+    if (this.destroyed || this.track) return;
+    if (this.domEl && !this.domEl.isConnected || this.domGone) { this.healDom(); return; }
+    if (this.domEl ? this.domExact : !this.stopHeal) return;
+    var el = spokenExact(this.video);
+    if (!el || !this.pageShows(el)) return;
+    if (this.domEl && !nearestVideoIs(el, this.video)) return;   // subtitles of a preview inside our frame
+    if (el === this.domEl) this.domExact = true; else this.attachDom(el);
   };
 
   /* --- subtitle language: manual choice, track, site, script, detector --- */
@@ -4321,7 +5100,7 @@
       var el = this.video.querySelector ? this.video.querySelector('track[srclang]') : null;
       label = el && el.getAttribute('srclang');
     }
-    var norm = translator.normLang(label);
+    var norm = translator.sourceTag(label);
     if (norm) return { lang: norm, sure: true, pending: false, by: 'track' };
 
     var meta = this.metaLanguage;
@@ -4347,8 +5126,11 @@
     };
   };
 
+  // For the voice, the word splitter and the word counters. The "Traditional" mark of the track is needed only
+  // for translation (sameLang): here Chinese stays one language, as before.
   Overlay.prototype.sourceLanguage = function () {
-    return this.sourceInfo().lang;
+    var info = this.sourceInfo();
+    return info.by === 'user' ? info.lang : translator.normLang(info.lang);
   };
 
   // Language known - that one; not yet - null: a translation cache from the fallback language does not fit.
@@ -4392,7 +5174,7 @@
     var guessed = guessScriptLanguage(text);
     if (guessed) this.scriptLanguage = guessed;
     this.metaLanguage = this.domEl
-      ? translator.normLang(domSubtitleLanguage(this.domEl) || youtubeCaptions.language())
+      ? translator.sourceTag(domSubtitleLanguage(this.domEl) || youtubeCaptions.language())
       : null;
     // The language was found by something other than the detector (choice in ⚙, script, track, site): the detector
     // will not be asked again, settle/giveUp will not happen - release what was deferred for the word list
@@ -4574,21 +5356,14 @@
   };
 
   Overlay.prototype.isActive = function () {
-    return mode !== 'off' && (!!this.track || !!this.domEl) && !this.userDisabled;
+    return mode !== 'off' && (!!this.track || !!this.domEl);
   };
 
   Overlay.prototype.applyMode = function () {
     this.toggle.textContent = MODE_LABEL[mode];
     this.toggle.title = T('mode_' + mode) + (hk('mode') ? ' (' + hk('mode') + ')' : '');
 
-    if (this.track) {
-      try {
-        if (mode === 'off') this.track.mode = this.originalTrackMode || 'showing';
-        else if (!this.userDisabled) this.track.mode = 'hidden';
-      } catch (e) { /* noop */ }
-    }
-
-    this.applyDomHiding();
+    this.syncNative();
 
     this.currentText = null;
     this.hideTip();
@@ -4603,9 +5378,16 @@
     // The same gesture also starts the detector model download if it was waiting for one.
     this.retryDetection();
     // The translator pack is downloaded for the language that will be detected, not for the fallback.
+    var waiting = true;
     this.readySource().then(function (info) {
+      // A badge with a percent shows the download progress; if Chrome is silent, say that once too.
+      waitNote(function () { return waiting && !self_.destroyed; }, function (text) {
+        waiting = false;
+        if (translator.state.downloadPercent === null) self_.toastMessage(text, 8000);
+      });
       return translator.warmUp(info.lang);
     }).then(function (instance) {
+      waiting = false;
       if (instance) {
         self_.glossFailed = {};      // the model is up - captions can be requested again
         self_.currentText = null;
@@ -5414,17 +6196,25 @@
 
     dstEl.textContent = '…';
     this.positionTip(el);
+    var waiting = true;
+    waitNote(function () { return waiting && seq === self_.tipSeq; }, function (text) {
+      if (dstEl.textContent === text) return;
+      dstEl.className = 'tip-dst tip-wait';
+      dstEl.textContent = text;
+      self_.positionTip(el);
+    });
     this.phraseTranslate(phrase).then(function (out) {
+      waiting = false;
       vocabulary.fill(phrase, 'phrase', { translation: out || '' });   // the entry is already in the list - add the translation
       if (seq !== self_.tipSeq) return;
       self_.tipTranslation = out || null;
+      dstEl.className = 'tip-dst';
       dstEl.textContent = out || '-';
       self_.positionTip(el);
     }, function (err) {
+      waiting = false;
       if (seq !== self_.tipSeq) return;
-      dstEl.className = 'tip-dst tip-err';
-      dstEl.textContent = describeError(err);
-      self_.positionTip(el);
+      self_.showTipError(el, dstEl, err, function () { self_.showPhraseTip(el, phrase); });
     });
   };
 
@@ -5552,7 +6342,10 @@
 
   Overlay.prototype.render = function () {
     if (this.destroyed) return;
-    var text = this.track ? activeCueText(this.track) : readSubtitleElement(this.domEl);
+    var text = this.sourceText();
+    if (text && !this.track && !this.domSeen) this.domSeen = text !== this.staleText && this.pageShows(this.domEl);
+    if (text || !(this.quietFrom <= this.video.currentTime)) this.quietFrom = this.video.currentTime;
+    this.applyDomHiding(text);
 
     // Cue history and start time are kept even in OFF: Alt+R depends on them,
     // and it must work regardless of the overlay mode.
@@ -5663,7 +6456,7 @@
     // While the Latin-script language is not known, do not count: otherwise French words
     // would settle in the English watched-words dictionary.
     var counted = this.sourceInfo();
-    if (settings.markRare && (counted.sure || counted.final)) seenWords.note(counted.lang, shown);
+    if (settings.markRare && (counted.sure || counted.final)) seenWords.note(srcLang, shown);
 
     if (settings.glossSaved) this.refreshWordMarks();   // and the rare-word captions too
     else this.syncRareGlosses();
@@ -5683,13 +6476,21 @@
     if (cached) { this.translation.textContent = cached; return; }
 
     this.translation.textContent = '…';
+    var waiting = true;
     this.withSource(function (lang) {
+      waitNote(function () { return waiting && seq === self_.translationSeq; }, function (text) {
+        if (self_.translation.textContent === text) return;
+        self_.translation.textContent = text;
+        self_.syncLayout();
+      });
       return translator.translatePhrase(flat, lang);
     }, true).then(function (out) {
+      waiting = false;
       if (seq !== self_.translationSeq) return;
       self_.translation.textContent = out || '';
       self_.syncLayout();
     }, function (err) {
+      waiting = false;
       if (seq !== self_.translationSeq) return;
       self_.translation.textContent = '';
       if (err && err.code === 'lang-wait') return;   // re-renders when the language is known
@@ -5790,7 +6591,7 @@
   function wordTarget() {
     var t = null;
     try { t = settings && settings.targetLanguage; } catch (e) { t = null; }
-    return translator.normLang(t || CONFIG.targetLanguage);
+    return t || CONFIG.targetLanguage;     // compared as a whole: zh-Hant without its tail is Simplified Chinese
   }
 
   // Comparison without case and edge punctuation: "Bank," and "bank" are one word.
@@ -5802,7 +6603,7 @@
   // needs no translation at all, let alone in context: "Mark" in "Mark left"
   // the translator happily turns into a "mark".
   function wordInLineAllowed(word, src, tgt) {
-    if (!src || !tgt || src === tgt || WORD_IN_LINE_OFF[src]) return false;
+    if (!src || !tgt || src === translator.normLang(tgt) || WORD_IN_LINE_OFF[src]) return false;
     if (!langScript(src)) return false;
     if (isProperNoun(word)) return false;
     return true;
@@ -6176,6 +6977,56 @@
     this.positionTip(el);
   };
 
+  // There will be no translation into this language: it can be changed right in the tooltip. The advice "change it in ⚙"
+  // sent a newcomer looking for a gear they had not seen yet.
+  var TIP_LANG_CODES = { 'same-language': 1, unavailable: 1, 'create-failed': 1, 'create-timeout': 1 };
+
+  Overlay.prototype.showTipError = function (el, dstEl, err, again) {
+    var self_ = this;
+    dstEl.className = 'tip-dst tip-err';
+    dstEl.textContent = describeError(err);
+    if (err && TIP_LANG_CODES[err.code]) {
+      dstEl.textContent = dstEl.textContent.replace(T('errSameFix'), '');
+      var row = document.createElement('label');
+      row.className = 'tip-lang';
+      row.appendChild(document.createTextNode(T('rowLang')));
+      var select = document.createElement('select');
+      for (var i = 0; i < TARGET_LANGUAGES.length; i++) {
+        var option = document.createElement('option');
+        option.value = TARGET_LANGUAGES[i].code;
+        option.textContent = TARGET_LANGUAGES[i].label;
+        select.appendChild(option);
+      }
+      select.value = settings.targetLanguage;
+      // The system draws the list menu: the cursor moves into it, and the tooltip would close.
+      // Pin it on the first press; Esc or another word releases it.
+      function hold() {
+        self_.cancelRelease();
+        if (self_.tipTimer) { clearTimeout(self_.tipTimer); self_.tipTimer = null; }
+      }
+      function pin() { hold(); self_.tipPinned = true; self_.setFrozen(true); }
+      row.addEventListener('mouseenter', hold);
+      row.addEventListener('mouseleave', function () { self_.scheduleRelease(); });
+      row.addEventListener('focusin', pin);
+      ['click', 'dblclick', 'pointerdown', 'pointerup', 'mousedown', 'mouseup', 'wheel', 'keydown', 'keyup', 'keypress'].forEach(function (type) {
+        row.addEventListener(type, function (e) { e.stopPropagation(); });
+      });
+      select.addEventListener('change', function () {
+        updateSetting('targetLanguage', select.value);
+        for (var c = 0; c < controllers.length; c++) controllers[c].syncPanel();
+        self_.glossFailed = {};
+        if (mode === 'dual') self_.renderTranslationLine();
+        self_.warmUp();
+        if (!el.isConnected) { self_.hideTip(); return; }
+        again();
+        pin();
+      });
+      row.appendChild(select);
+      this.tip.insertBefore(row, dstEl.nextSibling);
+    }
+    this.positionTip(el);
+  };
+
   Overlay.prototype.showTip = function (el, word, allowDownload) {
     if (this.tipTimer) { clearTimeout(this.tipTimer); this.tipTimer = null; }
     this.tipPinned = false;   // hovered another word - release the previous explanation
@@ -6210,7 +7061,7 @@
     var noteEl = document.createElement('div');
     noteEl.className = 'tip-note';
     noteEl.textContent = joinDot([vocabulary.has(word) ? T('tipSaved') : T('tipUnsaved'),
-      TK('tipExplains', 'explain'), TK('tipSpeaks', 'speak')]);
+      aiOffered() ? TK('tipExplains', 'explain') : '', TK('tipSpeaks', 'speak')]);
     this.tip.appendChild(noteEl);
     this.tip.setAttribute('data-show', '1');
     // Moving the mouse straight to the next word does not clear the previous highlight - clear it ourselves.
@@ -6223,6 +7074,14 @@
 
     this.tipPhraseEl = phraseEl;
     this.tipPhraseText = null;
+
+    var waiting = true;
+    waitNote(function () { return waiting && seq === self_.tipSeq; }, function (text) {
+      if (dstEl.textContent === text) return;
+      dstEl.className = 'tip-dst tip-wait';
+      dstEl.textContent = text;
+      self_.positionTip(el);
+    });
 
     var from = null;   // the language the tooltip translated from; null - a guess
     var final = this.withSource(function (lang, info) {
@@ -6239,7 +7098,9 @@
       // cue replaces it when it arrives. An answer for a previous word does not get
       // here: it has another seq.
       return self_.wordTranslation(el, word, lang, allowDownload, function (early) {
-        if (seq !== self_.tipSeq || dstEl.textContent !== '…') return;
+        if (seq !== self_.tipSeq || !waiting) return;
+        waiting = false;
+        dstEl.className = 'tip-dst';
         dstEl.textContent = early;
         self_.positionTip(el);
       });
@@ -6250,6 +7111,7 @@
     // the detector names later would no longer get in. null - the word list asks itself.
     this.tipFinal = final.then(function (out) { return from ? out : null; }, function () { return null; });
     final.then(function (out) {
+      waiting = false;
       if (seq !== self_.tipSeq) return;
       self_.tipTranslation = (from && out) || null;
       // Other translations and "by meaning" only from a known language: variants of a
@@ -6258,13 +7120,13 @@
       var text = out || '-';
       // The same text as already shown by the early translation - leave it: no blinking.
       if (dstEl.textContent === text && dstEl.className === 'tip-dst') return;
+      dstEl.className = 'tip-dst';
       dstEl.textContent = text;
       self_.positionTip(el);
     }, function (err) {
+      waiting = false;
       if (seq !== self_.tipSeq) return;
-      dstEl.className = 'tip-dst tip-err';
-      dstEl.textContent = describeError(err);
-      self_.positionTip(el);
+      self_.showTipError(el, dstEl, err, function () { self_.showTip(el, word, true); });
     });
 
     if (settings.phraseInTip && phrase && phrase !== word) {
@@ -6322,6 +7184,14 @@
     // 90ms after the user moved the mouse to read the answer.
     this.tipPinned = true;
     el.textContent = T('explaining');
+    // The first time Chrome downloads its AI - minutes, not seconds: say so at once.
+    var waiting = true;
+    sendBg({ kind: 'sub-status', target: settings.targetLanguage }).then(function (st) {
+      var model = st && st.model;
+      if (!waiting || seq !== self_.tipSeq || (model !== 'downloadable' && model !== 'downloading')) return;
+      el.textContent = T('aiLoading');
+      self_.positionTip(self_.original.querySelector('.word[data-active="1"]') || self_.box);
+    }, function () { /* not known - "Explaining…" stays */ });
 
     sendBg({
       kind: 'sub-explain',
@@ -6329,6 +7199,7 @@
       sentence: this.sentenceText(),
       target: settings.targetLanguage
     }).then(function (out) {
+      waiting = false;
       if (done) done();
       // The model may think longer than the tooltip lives (the first run takes minutes to
       // download). The answer is not thrown away: if the tooltip closed, it is shown as a toast.
@@ -6342,8 +7213,10 @@
         self_.toastMessage(word + ' - ' + out, 12000);
       }
     }, function (err) {
+      waiting = false;
       if (done) done();
-      var msg = T('explainFailed') + ': ' + ((err && err.message) || err);
+      if (!(err && err.code)) console.warn(LOG, 'explain:', (err && err.message) || err);
+      var msg = err && err.code ? err.message : T('errAi');
       if (seq === self_.tipSeq) el.textContent = msg;
       else self_.toastMessage(msg, 7000);
     });
@@ -6412,7 +7285,7 @@
   // the gap and the tooltip line; 90 ms is not enough for that. Moving to another word
   // cancels the close at once, so over cues the tooltip moves as before.
   Overlay.prototype.tipGraceMs = function () {
-    return this.tip.querySelector('.tip-sense') ? TIP_SENSE_GRACE_MS : CONFIG.tipHideDelayMs;
+    return this.tip.querySelector('.tip-sense, .tip-lang') ? TIP_SENSE_GRACE_MS : CONFIG.tipHideDelayMs;
   };
 
   Overlay.prototype.hideTip = function () {
@@ -6466,7 +7339,7 @@
       return;
     }
 
-    var controlsDisplay = (mode === 'off' || this.track || this.domEl || this.bare) ? '' : 'none';
+    var controlsDisplay = (mode === 'off' || this.track || this.trackOff || this.domEl || this.bare) ? '' : 'none';
     var fontBase = Math.max(14, Math.min(46, Math.round(rect.height * 0.05)));
     var fontSize = Math.round(fontBase * settings.fontScale) + 'px';
 
@@ -6501,6 +7374,7 @@
     s.setProperty('top', rect.top + 'px', 'important');
     s.setProperty('width', rect.width + 'px', 'important');
     s.setProperty('height', rect.height + 'px', 'important');
+    s.setProperty('max-width', 'none', 'important');   // rules such as dialog > * {max-width}
     s.setProperty('visibility', tooSmall ? 'hidden' : 'visible', 'important');
 
     // position:fixed breaks if an ancestor has transform/filter - it becomes the
@@ -6553,6 +7427,11 @@
 
   var seen = new WeakSet();
   var noSubsAnnounced = false;   // the "no subtitles" message - once per page
+  var offAnnounced = false;      // "subtitles are off" too, and no more than OFF_HINTS times in total
+  var OFF_HINTS = 3;
+
+  // A background video of the page: muted, looped, no controls. There is nothing to watch in it.
+  function isBackdrop(video) { return video.muted && video.loop && !video.controls; }
 
   function setupVideo(video) {
     if (!(video instanceof HTMLVideoElement)) return;
@@ -6567,7 +7446,9 @@
     function forget() {
       dead = true;
       overlay = null;
+      waiting.delete(video);
       if (stopHeuristic) { stopHeuristic(); stopHeuristic = null; }
+      seekers.delete(video);
       seen.delete(video);
     }
 
@@ -6576,39 +7457,96 @@
       var tracks = video.textTracks;
       var hasTrack = false;
       for (var i = 0; i < tracks.length; i++) {
-        if (isSubtitleTrack(tracks[i])) { hasTrack = true; break; }
+        if (!isSubtitleTrack(tracks[i])) continue;
+        // A disabled track of a background video is no reason to put buttons on it.
+        if (!overlay && tracks[i].mode === 'disabled' && isBackdrop(video)) continue;
+        hasTrack = true;
+        break;
       }
       if (!hasTrack) return;
       if (overlay) { overlay.refreshTrack(); return; }
+      makeOverlay();
+    }
+
+    function makeOverlay() {
       overlay = new Overlay(video);
       overlay.onDestroyed = forget;
       controllers.push(overlay);
+      waiting.delete(video);
     }
 
     // A player without <track> draws subtitles with its own DOM - attach to its element.
     function ensureDomOverlay(el) {
       if (dead) return;
-      if (!overlay) {
-        overlay = new Overlay(video);
-        overlay.onDestroyed = forget;
-        controllers.push(overlay);
-      }
-      overlay.attachDom(el);
+      if (!overlay) makeOverlay();
+      overlay.takePage(el);
     }
 
+    waiting.set(video, bareOverlay);
+    // No subtitles yet, and an exact node has just appeared: do not wait for the next poll.
+    seekers.set(video, function () {
+      if (dead || hasSubtitles()) return;
+      var el = spokenExact(video);
+      if (el) offerPage(el);
+    });
     ensureOverlay();
 
+    // The tracks changed: from now on the page may draw subtitles with its own node.
+    function onTracks() {
+      if (dead) return;
+      if (overlay) overlay.refreshTrack();
+      else ensureOverlay();
+      if (!polling && searching()) pollTick();
+    }
+
     try {
-      video.textTracks.addEventListener('addtrack', ensureOverlay);
-      video.textTracks.addEventListener('removetrack', ensureOverlay);
-      video.textTracks.addEventListener('change', function () {
-        if (dead) return;
-        if (overlay) overlay.refreshTrack();
-        else ensureOverlay();
-      });
+      video.textTracks.addEventListener('addtrack', onTracks);
+      video.textTracks.addEventListener('removetrack', onTracks);
+      video.textTracks.addEventListener('change', onTracks);
     } catch (e) { /* old engines without EventTarget on TextTrackList */ }
 
-    video.addEventListener('loadedmetadata', ensureOverlay);
+    video.addEventListener('loadedmetadata', onTracks);
+    // The next video in the same <video>: decide again where its subtitles come from.
+    video.addEventListener('emptied', function () {
+      if (!overlay) return;
+      overlay.pageWon = overlay.domSeen = false;
+      overlay.staleText = readSubtitleElement(overlay.domEl, true);   // the page may clear it later
+      if (overlay.domGone) overlay.searchAgain();   // the new video may draw with another node
+    });
+
+    function bareOverlay() {
+      if (!overlay) makeOverlay();
+      overlay.bare = !overlay.track && !overlay.domEl;
+      overlay.syncLayout();
+      return overlay;
+    }
+
+    // The video has subtitles, but they are off: say so at once, not in half a minute. Those who
+    // watch without them on purpose see this OFF_HINTS times, then it stays quiet.
+    function tellOff() {
+      offAnnounced = true;
+      var told = store.get('offHints', 0);
+      if (told >= OFF_HINTS) return;
+      store.set('offHints', told + 1);
+      bareOverlay().toastMessage(overlay.offText(), 8000);
+    }
+    function subsOff() { return overlay ? !!overlay.offText() : captionsButtonOff(video); }
+
+    var offTimer = null;
+    function watchOff() {
+      if (offTimer) clearInterval(offTimer);
+      var ticks = 0;
+      var hits = 0;
+      offTimer = setInterval(function () {
+        if (dead || offAnnounced || ++ticks > 15) { clearInterval(offTimer); offTimer = null; return; }
+        // Previews and background videos play muted - they do not need the hint.
+        var due = mode !== 'off' && !video.paused && !video.muted && video.currentTime > 3 && subsOff();
+        hits = due ? hits + 1 : 0;
+        if (hits === 2) tellOff();
+      }, 1000);
+    }
+    video.addEventListener('playing', watchOff);
+    if (!video.paused) watchOff();
 
     // Some players add a track bypassing addtrack, some do not use <track> at all.
     // For the first 30 seconds try often, then a rare background retry: subtitles may
@@ -6616,18 +7554,39 @@
     var tries = 0;
     var startedAt = Date.now();
     var stopHeuristic = null;
+    var polling = true;
     function hasSubtitles() { return !!(overlay && (overlay.track || overlay.domEl)); }
+    function searching() { return !hasSubtitles() || overlay.trackGuessed(); }
+    // Next to 'hidden' look only at nodes of known players, there is no need to walk the page.
+    function wantsHeuristic() {
+      return !hasSubtitles() || (overlay.trackGuessed() && overlay.originalTrackMode === 'disabled');
+    }
+    function offerPage(el) {
+      if (dead || !searching()) return;
+      if (hasSubtitles() && !overlay.pageWins(el)) return;
+      ensureDomOverlay(el);
+    }
+    // While the heuristic was counting cues, an exact node could have appeared: it matters more.
+    function offerGuess(el) {
+      var exact = spokenExact(video);
+      offerPage(exact && (!hasSubtitles() || overlay.pageWins(exact)) ? exact : el);
+    }
 
     function pollTick() {
+      if (dead) return;
+      polling = true;
       tries++;
       ensureOverlay();
-      if (!hasSubtitles()) {
-        var el = findDomSubtitleElement(video);
-        if (el) ensureDomOverlay(el);
+      if (searching()) {
+        var el = findDomSubtitleElement(video) || (overlay && overlay.domEl);
+        // One match hands a working track over only to an exact node. A heading or a transcript line can have a
+        // part of the name as well: those need two cues, and the heuristic waits for them.
+        if (el && (!overlay || !overlay.track || isExactCaptionNode(el))) offerPage(el);
       }
-      if (hasSubtitles()) {
-        overlay.bare = false;
-        if (stopHeuristic) stopHeuristic();
+      if (hasSubtitles()) overlay.bare = false;
+      if (stopHeuristic && !wantsHeuristic()) stopHeuristic();
+      if (!searching()) {
+        polling = false;
         return;
       }
       if (!video.isConnected && tries > 6) {
@@ -6645,16 +7604,12 @@
       // show the buttons right on the frame and explain that they need to be turned on in the player.
       // The search goes on meanwhile - subtitles may be turned on later.
       // Count time, not ticks: the polling rate below changes.
-      if (!noSubsAnnounced && Date.now() - startedAt >= 30000 && !video.paused && video.currentTime > 3) {
+      if (!hasSubtitles() && !noSubsAnnounced && Date.now() - startedAt >= 30000 && !video.paused &&
+          video.currentTime > 3 && !isBackdrop(video)) {
         noSubsAnnounced = true;
-        if (!overlay) {
-          overlay = new Overlay(video);
-          overlay.onDestroyed = forget;
-          controllers.push(overlay);
-        }
-        overlay.bare = true;
-        overlay.syncLayout();
-        overlay.toastMessage(T('noSubs'), 8000);
+        bareOverlay();
+        if (!subsOff()) overlay.toastMessage(noSubsText(), 8000);
+        else if (!offAnnounced) tellOff();
       }
       // The subtitle container of a known player appears together with the player itself.
       // Ask often only in the first seconds - in case the player is assembled
@@ -6672,12 +7627,12 @@
     // pollTick has already found the source - thirty seconds of heuristic are not needed.
     var heuristicAt = 0;
     function startHeuristic() {
-      if (dead || hasSubtitles()) return;
+      // Over a background video the text of the page itself changes, those are not subtitles.
+      if (dead || !wantsHeuristic() || isBackdrop(video)) return;
       if (stopHeuristic) stopHeuristic();
       heuristicAt = Date.now();
-      stopHeuristic = detectDomSubtitleElement(video, function (el) {
-        if (dead || hasSubtitles()) return;
-        ensureDomOverlay(el);
+      stopHeuristic = detectDomSubtitleElement(video, offerGuess, function () {
+        return overlay && overlay.track ? squash(activeCueText(overlay.track)) : null;
       });
     }
     startHeuristic();
@@ -6686,11 +7641,13 @@
     // subtitles are not turned on right away, that window was wasted. Restart it on
     // playback start - but no more than once a minute: walking the player nodes
     // every half second is noticeable on heavy pages.
-    video.addEventListener('playing', function () {
-      if (dead || hasSubtitles()) return;
+    function restartHeuristic() {
+      if (dead || !wantsHeuristic()) return;
       if (Date.now() - heuristicAt < 60000) return;
       startHeuristic();
-    });
+    }
+    video.addEventListener('playing', restartHeuristic);
+    video.addEventListener('volumechange', restartHeuristic);   // the video was switched to "muted, looped"
   }
 
   var shadowBudget = 0;
@@ -6722,8 +7679,8 @@
     shadowBudget = CONFIG.shadowWalkCap;
     // The exception is the BBC player: its <video> lives in the smp-* shadow tree, and outside
     // the page may hold another video (preview, promo). Then go into the shadow
-    // anyway. On other sites this is one querySelector.
-    collectVideos(document, plain === 0 || hasShadowPlayer());
+    // anyway. On other sites this is one querySelector. Disney+ is built the same way (not seen live).
+    collectVideos(document, plain === 0 || hasShadowPlayer() || !!document.querySelector('disney-web-player'));
   }
 
   // setTimeout, not requestAnimationFrame: in a background tab rAF is not called at all,
@@ -6738,13 +7695,31 @@
     }, 120);
   }
 
+  // Is there a layer with subtitles: an empty one lives only to answer Alt+S.
+  function hasLines() {
+    return controllers.some(function (c) { return !c.bare || c.track || c.domEl; });
+  }
+
   function relayoutAll() {
     for (var i = controllers.length - 1; i >= 0; i--) {
       var c = controllers[i];
       if (c.destroyed) { controllers.splice(i, 1); continue; }
       if (!c.video.isConnected) { c.destroy(); continue; }
       c.healDom();
+      // The window with the video was opened, closed or rebuilt, and the layer fell out. Put it back at most
+      // three times a second: scrolling leads here too, and the page may be throwing it out on purpose.
+      var lost = !c.host.isConnected;
+      if (!lost) c.evicted = 0;
+      if (lost ? Date.now() - c.homeSince > 300 : c.fullscreenHost() !== c.homeAt) {
+        if (lost) c.evicted++;
+        c.attachToDom();
+      }
+      // The page node is also hidden by a class on an ancestor, and unrelated content appears next to a node found by the heuristic.
+      if (c.pageWon || (c.domEl && !c.domExact)) c.render();
       c.syncLayout();
+      c.domCapped = c.domWrites < CONFIG.domWritesCap ? 0 : c.domCapped + 1;
+      if (c.domCapped < 2) c.domWrites = 0;
+      c.syncNative();   // the frame size, a picture or buttons inside the node could have changed without a new cue
     }
   }
 
@@ -6768,8 +7743,8 @@
     for (var i = 0; i < controllers.length; i++) {
       var c = controllers[i];
       if (c.destroyed) continue;
-      if (c.maybePromoteFullscreen()) continue;
       c.attachToDom();
+      c.syncNative();
     }
     setTimeout(relayoutAll, 60);
     setTimeout(relayoutAll, 300);
@@ -7101,7 +8076,7 @@
   // 1. an unambiguous script. Within a script the page lang refines what the
   //    letters cannot tell: Cyrillic without the Ukrainian-only letters on lang="uk" is Ukrainian
   //    if it has no Russian-only letters either (short shared words); ideographs only
-  //    on lang="ja" are Japanese, not Chinese ("銀行");
+  //    on lang="ja" are Japanese, not Chinese ("銀行"), on lang="zh-TW" - Traditional;
   // 2. special Latin letters (webLatinGuess) - stronger than the page lang: a mail
   //    UI in English does not make a Czech letter English;
   // 3. the page lang, if its script matches the text script;
@@ -7112,7 +8087,7 @@
   function webGuessLang(text, html, picked, fallback) {
     var byScript = guessScriptLanguage(text);
     if (byScript === 'ru' && html === 'uk' && !/[ыэъё]/i.test(String(text))) return 'uk';
-    if (byScript === 'zh' && html === 'ja') return 'ja';
+    if (byScript === 'zh' && (html === 'ja' || html === 'zh-Hant')) return html;
     if (byScript) return byScript;
     var byLetters = webLatinGuess(text);
     if (byLetters) return byLetters;
@@ -7292,6 +8267,7 @@
     var root = null;
     var bubble = null;
     var card = null;
+    var longEl = null;           // "too much selected" - shown instead of the card
     var srcEl = null;
     var dstEl = null;
     var noteEl = null;
@@ -7360,7 +8336,7 @@
       try { sel = document.getSelection(); } catch (e) { return null; }
       if (!sel || sel.isCollapsed || !sel.rangeCount) return null;
       var text = flattenText(String(sel.toString() || ''));
-      if (!text || text.length > CONFIG.webMaxChars || !HAS_LETTER_RE.test(text)) return null;
+      if (!text || !HAS_LETTER_RE.test(text)) return null;
       var range = sel.getRangeAt(0);
       var node = range.commonAncestorContainer;
       var el = node && (node.nodeType === 1 ? node : node.parentElement);
@@ -7368,9 +8344,11 @@
       var rects = range.getClientRects();
       var r = rects.length ? rects[rects.length - 1] : range.getBoundingClientRect();
       if (!r || (!r.width && !r.height)) return null;
+      var rect = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+      if (text.length > CONFIG.webMaxChars) return { rect: rect, tooLong: true };
       return {
         text: text,
-        rect: { left: r.left, top: r.top, right: r.right, bottom: r.bottom },
+        rect: rect,
         sentence: sentenceAround(el, text)
       };
     }
@@ -7382,7 +8360,7 @@
     // special letters (ř ů ě, ł ś, ß...) takes the language by its letters, not English.
     function pageLang(text) {
       var html = '';
-      try { html = translator.normLang(document.documentElement.getAttribute('lang')) || ''; } catch (e) { html = ''; }
+      try { html = translator.sourceTag(document.documentElement.getAttribute('lang')) || ''; } catch (e) { html = ''; }
       var picked = settings.sourceLanguage && settings.sourceLanguage !== 'auto' ? translator.normLang(settings.sourceLanguage) : '';
       return webGuessLang(text, html, picked, CONFIG.fallbackSourceLanguage);
     }
@@ -7675,8 +8653,13 @@
       card.appendChild(fixEl);
       card.appendChild(row);
       card.appendChild(liveEl);
+      longEl = document.createElement('div');
+      longEl.className = 'card';
+      longEl.setAttribute('role', 'status');
+      longEl.addEventListener('mousedown', function (e) { e.stopPropagation(); });
       root.appendChild(bubble);
       root.appendChild(card);
+      root.appendChild(longEl);
       root.appendChild(menu);
       shadow.appendChild(style);
       shadow.appendChild(root);
@@ -7749,6 +8732,9 @@
         if (pct === null || pct === undefined || pct === current.pctAtStart) return;
         dstEl.className = 'dst';
         dstEl.textContent = T('webDownloading').replace('{n}', pct);
+      });
+      translator.onLate(function () {
+        if (isOpen() && current && current.failed && /^create-/.test(current.failed.code)) translateNow(false);
       });
       (document.documentElement || document.body).appendChild(host);
     }
@@ -8057,11 +9043,12 @@
       closeMenu(false);
       hideBubble();
       if (card) card.removeAttribute('data-show');
+      if (longEl) longEl.removeAttribute('data-show');
       current = null;
       if (host) resetTools();
     }
 
-    function isOpen() { return !!card && card.getAttribute('data-show') === '1'; }
+    function isOpen() { return !!card && (card.getAttribute('data-show') === '1' || longEl.getAttribute('data-show') === '1'); }
 
     function savedAlready(text, isWord) {
       return isWord ? vocabulary.has(text) : vocabulary.hasPhrase(text);
@@ -8077,10 +9064,20 @@
       if (!already) noteEl.textContent = '';
     }
 
+    // The card does not translate anything longer than CONFIG.webMaxChars - one line instead of silence.
+    function openLong(sel) {
+      hide();
+      longEl.textContent = T('webTooLong');
+      longEl.setAttribute('data-show', '1');
+      place(longEl, sel.rect);
+    }
+
     function open(sel) {
       build();
       relabel();
       root.setAttribute('data-theme', activeTheme());
+      if (sel.tooLong) return openLong(sel);
+      longEl.removeAttribute('data-show');
       hideBubble();
       resetTools();
       closeMenu(false);
@@ -8210,6 +9207,7 @@
       var my = ++seq;
       mine.translation = '';
       mine.pending = true;
+      mine.failed = null;
       mine.pctAtStart = translator.state.downloadPercent;
       dstEl.className = 'dst';
       dstEl.textContent = '…';
@@ -8221,6 +9219,7 @@
       clearCopy();
       paintTools();
       placeCard(mine.rect);
+      waitCard(mine, my);
       if (gesture) translator.warmUp(mine.lang, mine.tgt);
       var job = mine.isWord
         ? translator.translate(mine.text, mine.lang, true, mine.tgt)
@@ -8236,7 +9235,17 @@
       }, function (err) {
         if (my !== seq) return;
         mine.pending = false;
+        mine.failed = err;
         showError(err);
+        placeCard(mine.rect);
+      });
+    }
+
+    // Chrome is silent and sends no download progress - the card says what it is waiting for.
+    function waitCard(mine, my) {
+      waitNote(function () { return my === seq && mine.pending; }, function (text) {
+        if (dstEl.textContent === text) return;
+        dstEl.textContent = text;
         placeCard(mine.rect);
       });
     }
@@ -8253,13 +9262,19 @@
         return;
       }
       var text = describeError(err);
-      // The model did not load within 5 minutes (a background answer without a code): the shared text
-      // advises "press ⚙ again", here the retry is the same "Download" button.
-      if (code === 'needs-gesture' || (err && err.message === T('errCreateTimeout'))) {
+      if (code === 'needs-gesture') {
         dstEl.textContent = T('webPackMissing');
         fixEl.setAttribute('data-show', '1');
         return;
       }
+      // The translation did not start: the reason, another language at hand and one more try from a gesture.
+      if (/^create-/.test(code)) {
+        dstEl.textContent = text;
+        dstBtn.setAttribute('data-attn', '1');
+        fixEl.setAttribute('data-show', '1');
+        return;
+      }
+      if (code === 'unavailable') dstBtn.setAttribute('data-attn', '1');
       // The engine texts are written for video ("Subtitles already...", "change it in ⚙ on
       // the video"). If one of them still reaches here by a new path - an honest "failed"
       // is better than advice about a gear that is not on the page.
@@ -8269,7 +9284,7 @@
     function webVideoWording(text) {
       var t = String(text || '');
       if (t.indexOf('⚙') !== -1) return true;
-      var keys = ['errSame', 'errSameFix', 'errGesture', 'errCreateTimeout', 'errLangUnknown', 'srcUnsure'];
+      var keys = ['errSame', 'errSameFix', 'errGesture', 'errLangUnknown', 'srcUnsure'];
       for (var i = 0; i < keys.length; i++) {
         var all = STRINGS[keys[i]];
         for (var l in all) {
@@ -8290,6 +9305,7 @@
       dstEl.className = 'dst';
       dstEl.textContent = T('webDownloadStart');
       placeCard(mine.rect);
+      waitCard(mine, my);
       translator.warmUp(mine.lang, mine.tgt).then(function () {
         if (my !== seq || mine !== current) return;
         translateNow(false);
@@ -8594,6 +9610,8 @@
         checkTimer = null;
         if (isOpen()) return;
         var sel = readSelection();
+        // The end of a long selection is outside the window ("select all") - no icon.
+        if (sel && sel.tooLong && (sel.rect.bottom < 0 || sel.rect.top > window.innerHeight)) sel = null;
         if (sel) showBubble(sel); else hideBubble();
       }, 10);
     }
@@ -8989,6 +10007,7 @@
     var pageSrc = null;          // page language from a sample (detector), if sure
     var tgt = null;
     var stopError = null;        // a translator refusal after which we do not go on
+    var packFailed = null;       // download by the button: not pressed, running or succeeded (false), refused (true)
     var noteHost = null;
     var noteText = null;
     var noteBtn = null;
@@ -9119,6 +10138,13 @@
 
     function guess(text) {
       return webGuessLang(text, htmlLang(), pageSrc, 'en');
+    }
+
+    // The block is already in the target language. For zh-Hant only a page that calls itself
+    // Simplified is translated; a bare zh does not tell the script - leave it alone, as before.
+    function already(src) {
+      if (src !== translator.normLang(tgt)) return false;
+      return !(isHant(tgt) && /^zh[-_](?:hans|cn|sg)(?:[-_]|$)/i.test(document.documentElement.getAttribute('lang') || ''));
     }
 
     function detectLang(text) {
@@ -9308,7 +10334,7 @@
       detectLang(text).then(function (src) {
         if (my !== gen) return null;
         src = translator.normLang(src) || 'en';
-        if (src === translator.normLang(tgt)) { skippedSame++; dropTwin(el, twin); return null; }
+        if (already(src)) { skippedSame++; dropTwin(el, twin); return null; }
         return translateText(text, src).then(function (out) {
           if (my !== gen || !on) return;
           fails = 0;
@@ -9331,12 +10357,8 @@
     // skip the block, the rest get translated.
     function failed(err, el) {
       var code = err && err.code;
-      // A create() refusal without a gesture in the worker arrives as Chrome's text, not as a code.
-      if (!code || code === 'failed') {
-        if (/gesture|activation/i.test(String((err && err.message) || ''))) code = 'needs-gesture';
-      }
       fails++;
-      if (code === 'unsupported' || code === 'needs-gesture' || code === 'unavailable' ||
+      if (code === 'unsupported' || code === 'needs-gesture' || code === 'unavailable' || /^create-/.test(code) ||
           (fails >= 3 && !translatedCount)) {
         // The block goes back to the queue - it gets translated if the pack is downloaded. So do those that
         // were in work together with the first refusal: otherwise they were lost.
@@ -9344,6 +10366,7 @@
         if (stopError) return;
         stopError = err;
         if (code === 'needs-gesture') notice(T('pageNeedPack'), T('webGet'), 0, download);
+        else if (/^create-/.test(code)) notice(describeError(err), T('webGet'), 0, download);
         else notice(describeError(err), null, 10000);
         return;
       }
@@ -9353,13 +10376,20 @@
     function download() {
       var err = stopError;
       if (!err) return;
+      if (packFailed === null) translator.onLate(function () { if (on && stopError && packFailed) download(); });
+      packFailed = false;
       notice(T('webDownloadStart'), null, 0);
       var sample = queue[0] ? blockText(queue[0]) : '';
+      var my = gen;
+      var waiting = true;
+      waitNote(function () { return waiting && on && my === gen; }, function (text) { notice(text, null, 0); });
       detectLang(sample).then(function (src) {
         return translator.warmUp(src, tgt);
       }).then(function (inst) {
-        if (!on) return;
-        if (!inst) { notice(T('pageNeedPack'), T('webGet'), 0, download); return; }
+        waiting = false;
+        if (!on || my !== gen) return;
+        // A retry may end the same way: show the reason next to the button, not "pack needed" again.
+        if (!inst) { packFailed = true; notice(translator.state.error || T('pageNeedPack'), T('webGet'), 0, download); return; }
         stopError = null;
         hideNotice();
         pump();
@@ -9535,6 +10565,7 @@
       stop: stop,
       toggle: function () { if (on) stop(); else start(); return on; },
       isOn: function () { return on; },
+      note: function (text, ms) { notice(text, null, ms); },
       onState: function (fn) { stateListeners.push(fn); },
       _state: function () {
         return { on: on, count: count, chars: chars, queue: queue.length, running: running, inserted: inserted.length,
@@ -9631,6 +10662,7 @@
     var sourceCount = 0;
     var stale = false;           // the source changed in the middle of an ad - wait until its elements go away
     var armedUntil = 0;          // a key under one player class: wait for ad elements
+    var skipped = {};            // which Skip button was pressed and when
 
     function enabled() {
       return !!settings.adSkip && !siteDisabled() && adYouTubeHost(location.hostname);
@@ -9706,9 +10738,12 @@
       return !!sources[src] && sources[src].clean >= AD_MAIN_AFTER;
     }
 
+    // The same button at most once in 2 s: the poll runs every 250 ms.
     function clickSkip(p) {
       var btn = skipButton(p);
-      if (btn) { try { btn.click(); } catch (e) { /* the button was removed */ } }
+      if (!btn || (btn === skipped.btn && Date.now() - skipped.at < 2000)) return;
+      skipped = { btn: btn, at: Date.now() };
+      try { btn.click(); } catch (e) { /* the button was removed */ }
     }
 
     /* ---- YouTube ads ---- */
@@ -10391,12 +11426,29 @@
       return;
     }
 
-    if (!controllers.length) return;   // on a page without video the keys are not ours
+    if (action !== 'mode' && !hasLines()) return;   // on a page without video and without subtitles the keys are not ours
     var t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
     if (typingNow()) return;
+    if (!controllers.length) {
+      if (answerNoLayer()) e.preventDefault();
+      else noVideoNote(e);
+      return;
+    }
     e.preventDefault();
     runHotkey(action);
+  }
+
+  // There is nothing to watch here: leave the key to the page and say once why it is quiet.
+  // If the page answered this key itself, stay silent.
+  var noVideoSaid = false;
+  function noVideoNote(e) {
+    if (noVideoSaid) return;
+    setTimeout(function () {
+      if (e.defaultPrevented || pageTranslate.isOn()) return;
+      noVideoSaid = true;
+      pageTranslate.note(TK('noVideo', 'mode'), 6000);
+    }, 0);
   }
 
   function runHotkey(action) {
@@ -10409,7 +11461,7 @@
         if (controllers[i].explainTip()) return;
       }
       var noTip = activeController();
-      if (noTip) noTip.toastMessage(TK('hintExplain', 'explain'));
+      if (noTip) noTip.toastMessage(aiOffered() === false ? T('errNoPromptEdge') : TK('hintExplain', 'explain'));
       return;
     }
 
@@ -10495,7 +11547,41 @@
     }
   }
 
+  // The observer fires before the frame is painted. The player removed the cue node - our line goes
+  // with it; it inserted a new one - hide it before it is seen. Records are read only if
+  // someone is waiting for a node: on all other pages this is a couple of comparisons.
+  function meetCaptions(records) {
+    var wanted = false;
+    for (var i = 0; i < controllers.length; i++) {
+      var c = controllers[i];
+      if (c.domEl && c.domPerLine && c.domExact && !c.pageWon && !c.domGone && !c.domEl.isConnected) c.healDom();
+      if (!c.track && (c.domEl ? !c.domExact || c.domGone || !c.domEl.isConnected : c.stopHeal)) wanted = true;
+    }
+    if (!wanted) seekers.forEach(function (fn, video) { if (!wanted) wanted = video.isConnected && !hasSource(video); });
+    if (!wanted || !bringsExact(records)) return;
+    controllers.slice().forEach(function (o) { o.meetExact(); });
+    seekers.forEach(function (fn) { fn(); });
+  }
+
+  function hasSource(video) {
+    return controllers.some(function (c) { return c.video === video && (c.track || c.domEl); });
+  }
+
+  function bringsExact(records) {
+    for (var i = 0; i < records.length; i++) {
+      var added = records[i].addedNodes;
+      if (!added.length) continue;
+      if (records[i].target.closest && records[i].target.closest(DOM_EXACT_QUERY)) return true;
+      for (var j = 0; j < added.length; j++) {
+        var n = added[j];
+        if (n.nodeType === 1 && (n.matches(DOM_EXACT_QUERY) || n.querySelector(DOM_EXACT_QUERY))) return true;
+      }
+    }
+    return false;
+  }
+
   var observer = new MutationObserver(function (records) {
+    meetCaptions(records);
     // A rescan is already scheduled - no need to go through the records. On pages
     // with a live feed (Twitch chat) that is thousands of wasted querySelector calls a minute.
     if (scanQueued) return;
@@ -10510,6 +11596,15 @@
           return;
         }
       }
+    }
+  });
+
+  // The download came back to life after a refusal - ask again for the notes and the translation line.
+  translator.onLate(function () {
+    for (var i = 0; i < controllers.length; i++) {
+      controllers[i].glossFailed = {};
+      controllers[i].currentText = null;
+      controllers[i].render();
     }
   });
 
@@ -10528,8 +11623,10 @@
       // sixty-second timer, and arriving anew on every step would mean
       // jerking a blurred surface over a live frame for the whole download.
       host.toastMessage(T('dlModel') + ' ' + Math.max(0, Math.min(100, pct)) + '%', 60000, true);
-    } else if (was !== null) {
+    } else if (was !== null && !st.error) {
       host.toastMessage(T('dlDone'), 2500);
+    } else if (was !== null && host.toast.textContent.indexOf(T('dlModel')) === 0) {
+      host.toast.removeAttribute('data-show');   // the download broke off - the percent is no longer true
     }
   });
 
@@ -10563,12 +11660,14 @@
       return;
     }
     if (key === 'settings' || key === 'siteSettings') {
+      var was = settings.targetLanguage;
       loadSettings();
       applySiteOverrides();
       var relang = setUiLanguage(settings.uiLanguage);
       for (i = 0; i < controllers.length; i++) {
         if (relang) controllers[i].relabel();
         controllers[i].applySettings();
+        if (settings.targetLanguage !== was) controllers[i].retarget();
       }
       if (!siteDisabled()) webPage.sync();
       adSkip.sync();
@@ -10683,6 +11782,34 @@
         catch (e) { /* the background restarted - the next tab change fixes the title */ }
       });
     } catch (e) { /* without the bridge - no menu item */ }
+  }
+
+  // A player in a closed shadow tree is invisible to the page, and it will get no layer - the popup
+  // says so. Only the frame that has such a player answers.
+  function closedPlayer() {
+    if (siteOff || controllers.length || !chrome.dom || !chrome.dom.openOrClosedShadowRoot) return false;
+    var budget = CONFIG.shadowWalkCap * 5;   // once per popup opening
+    var roots = [{ node: document, closed: false }];
+    for (var r = 0; r < roots.length; r++) {
+      if (roots[r].closed && roots[r].node.querySelector('video')) return true;
+      var all = roots[r].node.querySelectorAll('*');
+      for (var i = 0; i < all.length; i++) {
+        if (--budget < 0) return false;
+        var sr = null;
+        try { sr = chrome.dom.openOrClosedShadowRoot(all[i]); } catch (e) { sr = null; }   // svg and the like
+        if (sr) roots.push({ node: sr, closed: roots[r].closed || !all[i].shadowRoot });
+      }
+    }
+    return false;
+  }
+
+  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
+    try {
+      chrome.runtime.onMessage.addListener(function (msg, sender, reply) {
+        if (msg && msg.kind === 'closed-player' && closedPlayer()) reply({ closed: true });
+        return false;
+      });
+    } catch (e) { /* without the bridge the popup stays silent */ }
   }
 
   window.__subtitleTranslator = {

@@ -1,6 +1,6 @@
 # Privacy Policy - Subtitle Translator
 
-_Last updated: 2026-12-15 (version 1.21.0)_
+_Last updated: 2026-12-22 (version 1.21.1)_
 
 ## Summary
 
@@ -70,6 +70,11 @@ A new install of version 1.21.0 or later starts with typing translation (its key
 mode stays off), **“Translate on websites”** and **“Skip ads in videos”** already on.
 If you updated from an earlier version, these keep the settings you had. Each of them
 can be switched off in the popup.
+
+When the browser itself is in English, a new install and “Reset settings” look at the
+list of languages in your browser settings and take the first supported one that is not
+English as the language subtitles are translated into. Only that one choice is saved, on
+your device; the list is neither stored nor sent.
 
 ## How translation works
 
@@ -175,15 +180,15 @@ feedback form, only if you choose to send it; see "When you remove the extension
 
 ### “Share with a friend”
 
-The popup's **“Share with a friend”** button only copies a short message with the
-Chrome Web Store link to your clipboard when you click it. It sends nothing itself;
-you paste and send the message wherever you want.
+The popup's **“Share with a friend”** button only copies a short message with a
+link to the store you installed the extension from to your clipboard when you click
+it. It sends nothing itself; you paste and send the message wherever you want.
 
 ### Review request
 
-After a day of use, once your word list has 10 saved words, the popup may ask once
-(and, if you choose “Later”, once more at 30 words) for a rating in the Chrome Web
-Store. It uses only the local count of your word list and a local date of install or
+After a day of use, once your word list has 3 saved words, the popup may ask once
+(and, if you choose “Later”, once more at 30 words) for a rating in the store
+you installed it from. It uses only the local count of your word list and a local date of install or
 update; nothing is sent anywhere. “Rate” opens the store's review page.
 
 ### When you remove the extension
@@ -193,9 +198,12 @@ When the extension is removed, Chrome opens the developer's feedback page
 the link is the extension version (for example `?v=1.20.0`); the extension sends
 nothing else. The page is a website on the developer's site, separate from the
 extension, and its form is optional. If you send the form, the chosen reason, the
-optional comment (up to 600 characters), the extension version and the page language
-are stored by the site's host, Netlify; Netlify also records the sender's IP address,
-browser user agent and referring page with each answer. The answers are used only to
+site you say it did not work on (picked from a short list or typed in, up to 80
+characters; the extension does not fill it in), the optional comment (up to 600
+characters), the extension version and the language the feedback page was shown in (the
+page picks it from your browser languages) are stored by the site's host, Netlify;
+Netlify also records the sender's IP address, browser user agent and referring page
+with each answer. The answers are used only to
 improve the extension.
 
 ## Contact
@@ -227,6 +235,11 @@ Questions about this policy: see the developer contact on the Chrome Web Store l
 авторежим выключен), «Перевод на сайтах» и «Пропуск рекламы в роликах». У тех, кто
 обновился с прежней версии, эти настройки остаются как были. Каждую из них можно
 выключить в окошке расширения.
+
+Если сам браузер на английском, новая установка и «Сброс настроек» смотрят список
+языков в настройках браузера и берут первый поддерживаемый неанглийский как язык
+перевода субтитров. Сохраняется только этот выбор, на устройстве; сам список не
+хранится и никуда не отправляется.
 
 Настройки, список сохранённых слов и кэш переводов фраз хранятся локально
 (`chrome.storage.local`) и удаляются вместе с расширением. В записи о слове лежат
@@ -335,14 +348,14 @@ SHA-256 от id ролика - так сервер отдаёт отмеченн
 ## «Поделиться с другом»
 
 Кнопка «Поделиться с другом» в окошке расширения только копирует по клику короткое
-сообщение со ссылкой на Chrome Web Store в буфер обмена. Сама она ничего не
+сообщение со ссылкой на магазин, из которого оно установлено, в буфер обмена. Сама она ничего не
 отправляет - сообщение вставляете и отправляете вы.
 
 ## Просьба об отзыве
 
-Через сутки после установки или обновления, когда в копилке 10 слов, окошко
+Через сутки после установки или обновления, когда в копилке 3 слова, окошко
 расширения может один раз (а после «Позже» - ещё раз, на 30 словах) попросить
-оценку в Chrome Web Store. Для этого используется только локальное число слов в
+оценку в магазине, из которого оно установлено. Для этого используется только локальное число слов в
 копилке и локальная дата установки или обновления; никуда ничего не уходит.
 «Оценить» открывает страницу отзывов магазина.
 
@@ -352,8 +365,10 @@ SHA-256 от id ролика - так сервер отдаёт отмеченн
 (`https://yaroslavkostyk.space/subtitle-translator/uninstall/`). В ссылке только
 версия расширения (например, `?v=1.20.0`), больше расширение ничего не отправляет.
 Страница - сайт на сайте разработчика, отдельный от расширения, и форма на ней
-необязательна. Если вы её отправите, выбранная причина, необязательный комментарий
-(до 600 знаков), версия расширения и язык страницы сохраняются у хостинга сайта -
-Netlify; вместе с каждым ответом Netlify записывает IP-адрес отправителя, user agent
-браузера и страницу, с которой пришли. Ответы используются только для улучшения
+необязательна. Если вы её отправите, выбранная причина, сайт, на котором, по вашим
+словам, не работало (из короткого списка или вписанный вами, до 80 знаков; само
+расширение его не подставляет), необязательный комментарий (до 600 знаков), версия
+расширения и язык, на котором показана страница отзыва (она выбирает его по языкам
+браузера), сохраняются у хостинга сайта - Netlify; вместе с каждым ответом Netlify
+записывает IP-адрес отправителя, user agent браузера и страницу, с которой пришли. Ответы используются только для улучшения
 расширения.

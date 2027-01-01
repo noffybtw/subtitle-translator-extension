@@ -47,7 +47,11 @@
   var DEBOUNCE_MS = 350;        // Chrome on the device: typing pause
   var DEBOUNCE_DEEPL_MS = 700;  // DeepL: quota, less often
   var BUSY_SHOW_MS = 300;       // "Translating…" only if the translation takes longer
+  var KEY_BUSY_MS = 500;        // the same after the key
+  var SLOW_MS = 8000;           // this long without an answer or download progress - say what to do
   var PROGRESS_MS = 250;
+  var DOWNLOAD_QUIET_MS = 45000;  // progress was there and stopped: on a slow network that is not a failure yet
+  var DOWNLOAD_CAP_MS = 300000;   // this long without any progress - a refusal
   var BLUR_HIDE_MS = 150;
   var LANGS_MAX = 300;
   var RECENT_MAX = 3;
@@ -72,6 +76,10 @@
     offShort: { en: 'Off', uk: 'Вимк.', ru: 'Выкл', es: 'Desactivar', de: 'Aus', pt: 'Desligar', pl: 'Wyłącz', cs: 'Vypnout', fr: 'Désactiver', it: 'Disattiva', tr: 'Kapat', ja: 'オフ', ko: '끄기', id: 'Matikan', 'zh-CN': '关闭', 'zh-TW': '關閉' },
     back: { en: 'Back: ', uk: 'Назад: ', ru: 'Обратно: ', es: 'De vuelta: ', de: 'Zurück: ', pt: 'De volta: ', pl: 'Z powrotem: ', cs: 'Zpět: ', fr: 'Retour : ', it: 'Al contrario: ', tr: 'Geri: ', ja: '逆翻訳: ', ko: '역번역: ', id: 'Balik: ', 'zh-CN': '回译：', 'zh-TW': '回譯：' },
     busy: { en: 'Translating…', uk: 'Перекладає…', ru: 'Переводит…', es: 'Traduciendo…', de: 'Übersetzt…', pt: 'Traduzindo…', pl: 'Tłumaczy…', cs: 'Překládá…', fr: 'Traduction…', it: 'Traduzione…', tr: 'Çevriliyor…', ja: '翻訳中…', ko: '번역 중…', id: 'Menerjemahkan…', 'zh-CN': '正在翻译…', 'zh-TW': '正在翻譯…' },
+    slow: { en: 'Waiting for Chrome’s translator. If it takes long, restart the browser or pick another language', uk: 'Чекаю на перекладач Chrome. Якщо довго - перезапусти браузер або обери іншу мову', ru: 'Жду переводчик Chrome. Если долго - перезапусти браузер или выбери другой язык', es: 'Esperando al traductor de Chrome. Si tarda, reinicia el navegador o elige otro idioma', de: 'Warte auf den Übersetzer von Chrome. Dauert es lange, starte den Browser neu oder wähl eine andere Sprache', pt: 'Aguardando o tradutor do Chrome. Se demorar, reinicie o navegador ou escolha outro idioma', pl: 'Czekam na tłumacza Chrome. Jeśli to trwa długo, uruchom ponownie przeglądarkę lub wybierz inny język', cs: 'Čekám na překladač Chromu. Když to trvá dlouho, restartuj prohlížeč nebo vyber jiný jazyk', fr: 'En attente du traducteur de Chrome. Si c’est long, redémarrez le navigateur ou choisissez une autre langue', it: 'In attesa del traduttore di Chrome. Se ci vuole troppo, riavvia il browser o scegli un’altra lingua', tr: 'Chrome çevirmeni bekleniyor. Uzun sürerse tarayıcıyı yeniden başlatın veya başka bir dil seçin', ja: 'Chrome の翻訳を待っています。長くかかる場合は、ブラウザを再起動するか別の言語を選んでください', ko: 'Chrome 번역기를 기다리는 중입니다. 오래 걸리면 브라우저를 다시 시작하거나 다른 언어를 선택하세요', id: 'Menunggu penerjemah Chrome. Jika lama, mulai ulang browser atau pilih bahasa lain', 'zh-CN': '正在等待 Chrome 翻译器。如果等待太久,请重启浏览器或选择其他语言', 'zh-TW': '正在等待 Chrome 翻譯。如果等太久，請重新啟動瀏覽器或選擇其他語言' },
+    same: { en: 'Already in {l}', uk: 'Уже потрібною мовою: {l}', ru: 'Уже на нужном языке: {l}', es: 'Ya está en {l}', de: 'Schon auf {l}', pt: 'Já está em {l}', pl: 'Już w tym języku: {l}', cs: 'Už je v tomto jazyce: {l}', fr: 'Déjà en {l}', it: 'Già in {l}', tr: 'Zaten bu dilde: {l}', ja: 'すでに{l}です', ko: '이미 {l}입니다', id: 'Sudah dalam bahasa {l}', 'zh-CN': '已经是{l}', 'zh-TW': '已經是{l}' },
+    changeLang: { en: 'Change language', uk: 'Змінити мову', ru: 'Сменить язык', es: 'Cambiar idioma', de: 'Sprache ändern', pt: 'Mudar idioma', pl: 'Zmień język', cs: 'Změnit jazyk', fr: 'Changer de langue', it: 'Cambia lingua', tr: 'Dili değiştir', ja: '言語を変更', ko: '언어 변경', id: 'Ganti bahasa', 'zh-CN': '更改语言', 'zh-TW': '變更語言' },
+    createFailed: { en: 'Chrome could not start this translation - pick another language or restart the browser', uk: 'Chrome не зміг увімкнути цей переклад - обери іншу мову або перезапусти браузер', ru: 'Chrome не смог включить этот перевод - выбери другой язык или перезапусти браузер', es: 'Chrome no pudo iniciar esta traducción - elige otro idioma o reinicia el navegador', de: 'Chrome konnte diese Übersetzung nicht starten - wähl eine andere Sprache oder starte den Browser neu', pt: 'O Chrome não conseguiu iniciar esta tradução - escolha outro idioma ou reinicie o navegador', pl: 'Chrome nie uruchomił tego tłumaczenia - wybierz inny język lub uruchom ponownie przeglądarkę', cs: 'Chrome tento překlad nespustil - vyber jiný jazyk nebo restartuj prohlížeč', fr: 'Chrome n’a pas pu lancer cette traduction - choisissez une autre langue ou redémarrez le navigateur', it: 'Chrome non è riuscito ad avviare questa traduzione - scegli un’altra lingua o riavvia il browser', tr: 'Chrome bu çeviriyi başlatamadı - başka bir dil seçin veya tarayıcıyı yeniden başlatın', ja: 'Chrome はこの翻訳を開始できませんでした - 別の言語を選ぶかブラウザを再起動してください', ko: 'Chrome에서 이 번역을 시작하지 못했습니다 - 다른 언어를 선택하거나 브라우저를 다시 시작하세요', id: 'Chrome tidak bisa memulai terjemahan ini - pilih bahasa lain atau mulai ulang browser', 'zh-CN': 'Chrome 未能启动此翻译 - 请选择其他语言或重启浏览器', 'zh-TW': 'Chrome 無法啟動此翻譯 - 請選擇其他語言或重新啟動瀏覽器' },
     needPack: { en: 'Language pack {p} needed', uk: 'Потрібен мовний пакет {p}', ru: 'Нужен языковой пакет {p}', es: 'Falta el paquete de idioma {p}', de: 'Sprachpaket {p} nötig', pt: 'Precisa do pacote de idioma {p}', pl: 'Potrzebny pakiet językowy {p}', cs: 'Je potřeba jazykový balíček {p}', fr: 'Pack de langue {p} requis', it: 'Serve il pacchetto lingua {p}', tr: '{p} dil paketi gerekli', ja: '言語パック {p} が必要です', ko: '언어 팩 {p} 필요', id: 'Perlu paket bahasa {p}', 'zh-CN': '需要语言包 {p}', 'zh-TW': '需要語言套件 {p}' },
     download: { en: 'Download', uk: 'Завантажити', ru: 'Скачать', es: 'Descargar', de: 'Laden', pt: 'Baixar', pl: 'Pobierz', cs: 'Stáhnout', fr: 'Télécharger', it: 'Scarica', tr: 'İndir', ja: 'ダウンロード', ko: '다운로드', id: 'Unduh', 'zh-CN': '下载', 'zh-TW': '下載' },
     downloading: { en: 'Downloading {p}…', uk: 'Завантажую {p}…', ru: 'Скачиваю {p}…', es: 'Descargando {p}…', de: 'Lade {p}…', pt: 'Baixando {p}…', pl: 'Pobieram {p}…', cs: 'Stahuji {p}…', fr: 'Téléchargement {p}…', it: 'Scarico {p}…', tr: '{p} indiriliyor…', ja: '{p} をダウンロード中…', ko: '{p} 다운로드 중…', id: 'Mengunduh {p}…', 'zh-CN': '正在下载 {p}…', 'zh-TW': '正在下載 {p}…' },
@@ -100,7 +108,7 @@
   function browserUiLang() {
     try {
       var raw = String((chrome.i18n && chrome.i18n.getUILanguage && chrome.i18n.getUILanguage()) || navigator.language || 'en').toLowerCase();
-      if (/^zh(?:[-_]|$)/.test(raw)) return /[-_](hant|tw|hk|mo)(?:[-_]|$)/.test(raw) ? 'zh-TW' : 'zh-CN';
+      if (/^zh(?:[-_]|$)/.test(raw)) return !/[-_]hans(?:[-_]|$)/.test(raw) && /[-_](hant|tw|hk|mo)(?:[-_]|$)/.test(raw) ? 'zh-TW' : 'zh-CN';
       var m = /^(uk|ru|es|de|pt|pl|cs|fr|it|tr|ja|ko|id|in)(?:[-_]|$)/.exec(raw);
       if (!m) return 'en';
       return m[1] === 'in' ? 'id' : m[1];
@@ -110,6 +118,7 @@
   function T(key, vars) {
     var row = STRINGS[key] || {};
     var s = row[uiLang] || row.en || key;
+    if (typeof SubtitleKeymap !== 'undefined' && SubtitleKeymap.isEdge) s = SubtitleKeymap.edgeText(s, uiLang);
     if (vars) s = s.replace(/\{(\w)\}/g, function (all, k) { return vars[k] != null ? vars[k] : all; });
     return s;
   }
@@ -133,12 +142,14 @@
   var debounceTimer = 0;
   var busyTimer = 0;
   var blurTimer = 0;
+  var slowTimer = 0;
   var barField = null;          // the field that has the line
   var lastText = null;
   var escaped = false;          // Esc: the line is hidden until the next message
   var writing = 0;              // our own write into the field: its input events are not new edits
   var replaced = 0;             // how many times we wrote into the field (for tests)
   var hotkeys = 0;              // key press in progress
+  var keyRuns = new WeakMap();  // field -> last key press: the language was changed on the way, so the earlier one does not write into the field
   var busyFields = new WeakSet();
   var keptRow = {};             // host -> how many times in a row the site did not accept a synthetic Enter
   var observer = null;
@@ -220,6 +231,11 @@
     return code;
   }
 
+  // Language name in the UI language - in the line about the text; the language list keeps the native name.
+  function uiName(code) {
+    try { return new Intl.DisplayNames([uiLang], { type: 'language' }).of(code) || code; } catch (e) { return code; }
+  }
+
   function keyLabel(id) {
     var combo = keymap[id] || '';
     return KM && combo ? KM.label(combo) : (combo ? combo.replace(/Key([A-Z])/, '$1') : '');
@@ -227,13 +243,15 @@
 
   /* ------------------------------------------------------------ worker */
 
-  var TIMEOUTS = { 'sub-create': 310000, 'sub-detect': 130000 };
+  // sub-create - no limit here: startDownload keeps its own, counted from the last download progress.
+  var TIMEOUTS = { 'sub-create': 0, 'sub-detect': 130000 };
 
   function bg(msg) {
     return new Promise(function (resolve, reject) {
       if (!alive()) { orphan(); return reject(new Error('orphaned')); }
       var done = false;
-      var timer = setTimeout(function () { if (!done) { done = true; reject(new Error('timeout')); } }, TIMEOUTS[msg.kind] || 30000);
+      var cap = TIMEOUTS[msg.kind] === undefined ? 30000 : TIMEOUTS[msg.kind];
+      var timer = cap && setTimeout(function () { if (!done) { done = true; reject(new Error('timeout')); } }, cap);
       function finish(fn, arg) { if (done) return; done = true; clearTimeout(timer); fn(arg); }
       try {
         chrome.runtime.sendMessage(msg, function (res) {
@@ -411,22 +429,58 @@
   function startDownload(src, tgt) {
     var k = src + '|' + tgt;
     if (downloads[k]) return downloads[k].promise;
-    var d = downloads[k] = { pct: null, src: src, tgt: tgt };
+    var d = { pct: null, src: src, tgt: tgt, moved: Date.now() };
+    var at = null;               // raw progress: a fraction of a percent is progress too
+    var cap = 0, done, fail;
+    var show = function () {
+      if (downloads[k] === d && view.state === 'downloading') render(Object.assign({}, view, downloadView(d)));
+    };
+    function beat() {
+      d.moved = Date.now();
+      clearTimeout(cap);
+      cap = setTimeout(function () { stop(d.failed = err('create-failed')); }, DOWNLOAD_CAP_MS);
+    }
+    function open() {
+      downloads[k] = d;
+      d.failed = null;
+      d.promise = new Promise(function (ok, no) { done = ok; fail = no; });
+      d.promise.catch(function () { /* whoever waits shows the refusal */ });
+      beat();
+    }
+    function stop(e) {
+      clearTimeout(cap);
+      if (downloads[k] === d) delete downloads[k];
+      if (e) fail(e); else done();
+    }
+    // The time-out is on screen, but the download came back to life or finished: it is no longer true.
+    function late() {
+      var e = d.failed;
+      d.failed = null;
+      if (!job || job.error !== e) return;
+      job.error = null;
+      job.enter = false;           // Enter was pressed long ago: do not send on our own any more
+      if (autoOn()) runJob(job, true); else hide();
+    }
+    open();
     var poll = setInterval(function () {
+      if (Date.now() - d.moved > 2 * DOWNLOAD_CAP_MS) { clearInterval(poll); return; }
       bg({ kind: 'sub-progress', src: src, tgt: tgt }).then(function (p) {
-        if (downloads[k] !== d) return;
-        d.pct = typeof p === 'number' && isFinite(p) ? Math.max(0, Math.min(100, Math.round(p))) : d.pct;
-        if (view.state === 'downloading') render(Object.assign({}, view, downloadView(d)));
-      }, function () { /* progress is optional */ });
+        if (typeof p === 'number' && isFinite(p) && p !== at) {
+          at = p;
+          d.pct = Math.max(0, Math.min(100, Math.round(p)));
+          if (!d.failed) beat();
+          else if (!downloads[k]) { var was = d.failed; open(); d.failed = was; late(); }
+        }
+        show();
+      }, show);
     }, PROGRESS_MS);
-    d.promise = bg({ kind: 'sub-create', src: src, tgt: tgt }).then(function () {
+    bg({ kind: 'sub-create', src: src, tgt: tgt }).then(function () {
       clearInterval(poll);
-      delete downloads[k];
       avail[k] = 'available';
+      if (d.failed) late(); else stop();
     }, function (e) {
       clearInterval(poll);
-      delete downloads[k];
-      throw e;
+      if (!d.failed) stop(err(e.message === 'unsupported' ? 'no-engine' : 'create-failed'));   // Chrome's words do not go to the screen
     });
     return d.promise;
   }
@@ -434,7 +488,9 @@
   function downloadView(d) {
     var note = T('downloading', { p: pairLabel(d.src, d.tgt) });
     if (d.pct != null) note += ' ' + d.pct + ' %';
-    return { state: 'downloading', note: note, pct: d.pct, act: null };
+    // no progress for long (or none at all) - do not stay silent: the download may have stalled
+    var slow = d.moved && Date.now() - d.moved > (d.pct == null ? SLOW_MS : DOWNLOAD_QUIET_MS);
+    return { state: 'downloading', note: note, pct: d.pct, act: null, hint: slow ? T('slow') : '' };
   }
 
   /* ------------------------------------------------------------ auto mode */
@@ -458,6 +514,7 @@
     if (!fieldOk(f)) return;
     var text = W.read(f);
     if (!force && f === barField && text === lastText) return;
+    var untouched = text === lastText;
     lastText = text;
     var p = pairs.get(f);
     if (p && !writing && !core.sameText(text, p.translated)) pairs.delete(f);
@@ -471,7 +528,9 @@
     }
     if (writing) return;
     if (!autoOn()) {
-      // without auto the line lives only for key errors: a new edit removes it
+      // without auto the line lives only to answer the key: a new edit removes it, a settings
+      // write (same text and language) does not
+      if (untouched && view.lang && view.lang.tgt === chatTgt()) return;
       if (f === barField && view.visible && view.state !== 'downloading') hide();
       return;
     }
@@ -498,6 +557,8 @@
     job = null;
     clearTimeout(debounceTimer);
     clearTimeout(busyTimer);
+    clearTimeout(slowTimer);
+    slowTimer = 0;
   }
 
   function schedule(f, text, ml) {
@@ -573,9 +634,19 @@
     if (code === 'no-source') return { state: 'no-source', note: T('noSource'), act: 'source', hint: keyOnly ? '' : T('escHint'), out: '', back: '', lang: chip(j) };
     var hint = keyOnly ? (k ? T('retryHint', { k: k }) : '') : k ? T('failHint', { k: k }) : T('escHint');
     var text = keyOnly ? T('failedPlain') : T('failed');
-    if (code === 'no-engine') text = T('noEngine');
-    else if (code === 'unavailable') text = T('unavailable', { p: pairLabel(e.src, e.tgt) });
-    return { state: 'error', err: text, hint: hint, out: '', back: '', lang: chip(j) };
+    var act = 'target';
+    if (code === 'no-engine') { text = T('noEngine'); act = null; }
+    else if (code === 'unavailable') {
+      // no such pair - a retry will not bring it: another language or send as is
+      text = T('unavailable', { p: pairLabel(e.src, e.tgt) });
+      hint = keyOnly ? '' : T('escHint');
+    } else if (code === 'create-failed') text = T('createFailed');
+    return { state: 'error', err: text, hint: hint, act: act, out: '', back: '', lang: chip(j) };
+  }
+
+  // The key was pressed, but the text is already in the target language: say so and let the user change the language.
+  function sameView(j) {
+    return { state: 'same', hint: T('same', { l: uiName(chatTgt()) }), act: 'target', out: '', back: '', lang: chip(j) };
   }
 
   // Whether onEnter would intercept a real Enter in this field (not counting an open site list).
@@ -641,11 +712,24 @@
     if (busyFields.has(f)) return Promise.resolve();   // the previous press is still writing into this field
     busyFields.add(f);
     hotkeys++;
-    var done = function () { busyFields.delete(f); hotkeys--; };
-    return hotkeyNow(f, text).then(done, done);
+    var run = {};
+    keyRuns.set(f, run);
+    // No answer for half a second - say that we are translating (a download speaks for itself).
+    var busy = setTimeout(function () {
+      if (keyRuns.get(f) !== run || W.fieldOf(null) !== f || view.state === 'downloading') return;
+      if (!core.sameText(W.read(f), text)) return;
+      setBarField(f);
+      render({ state: 'busy', out: '', back: '', note: T('busy'), lang: chip(job) });
+    }, KEY_BUSY_MS);
+    var done = function () {
+      clearTimeout(busy);
+      hotkeys--;
+      if (keyRuns.get(f) === run) busyFields.delete(f);
+    };
+    return hotkeyNow(f, text, run).then(done, done);
   }
 
-  function hotkeyNow(f, text) {
+  function hotkeyNow(f, text, run) {
     var p = pairs.get(f);
     if (p && core.sameText(text, p.translated)) {
       return write(f, p.original).then(function (r) {
@@ -670,6 +754,7 @@
       clearTimeout(debounceTimer);
       escaped = false;
       got = translateField(text, tgt, true, function (src, t2) {
+        if (keyRuns.get(f) !== run) return;
         render(Object.assign({ out: '', back: '', lang: { src: src, tgt: t2 } }, downloadView(downloads[src + '|' + t2] || { src: src, tgt: t2, pct: null })));
       }, function (src) { if (job === j) j.src = src; }, j.pick).then(function (res) {
         if (job === j) { j.pending = false; j.result = res; j.need = null; j.error = null; j.src = res.src; }
@@ -677,16 +762,25 @@
       });
     }
     return got.then(function (res) {
-      if (res.same) { if (view.state === 'downloading') hide(); return; }
-      if (!core.sameText(W.read(f), text)) return;   // the user kept typing while we translated
+      if (keyRuns.get(f) !== run) return;            // another language was picked on the way
+      if (!core.sameText(W.read(f), text)) {         // the user kept typing while we translated
+        if (!autoOn() && (view.state === 'busy' || view.state === 'downloading')) hide();
+        return;
+      }
+      if (res.same) {
+        if (W.fieldOf(null) !== f) return hide();
+        setBarField(f);
+        return render(sameView(job));
+      }
       return write(f, res.text).then(function (r) {
-        if (r.changed) return;                  // someone else edited the field: no line, no pair
+        if (r.changed) { if (view.state === 'busy') hide(); return; }   // someone else edited the field: no line, no pair
         if (!r.ok) return showInsertFailed(f, res.text, r.reason);
         pairs.set(f, { original: text, translated: res.text });
         lastText = W.read(f);
         if (view.visible && view.state !== 'tall' && view.state !== 'ready') hide();
       });
     }, function (e) {
+      if (keyRuns.get(f) !== run) return;
       if (job && job.field === f) { job.pending = false; job.error = e; }
       setBarField(f);
       render(errorView(e, job));
@@ -991,7 +1085,7 @@
       // did not start: remove the early listener (none left on the page); if we start later - our own
       if (early) { early.release(); early = null; }
     }
-    if (!autoOn() && view.visible && ['downloading', 'error', 'no-source', 'insert-failed'].indexOf(view.state) === -1) hide();
+    if (!autoOn() && view.visible && ['busy', 'same', 'downloading', 'error', 'no-source', 'insert-failed'].indexOf(view.state) === -1) hide();
   }
 
   /* ------------------------------------------------------------ storage */
@@ -1028,6 +1122,15 @@
     if (!barField) return;
     cancelJob();
     lastText = null;
+    if (!autoOn() && view.visible) {
+      // the line came from the key: a new language means the same press once more, the earlier one is cancelled
+      var f = barField;
+      hide();
+      if (!writing) busyFields.delete(f);
+      lastText = W.read(f);      // the text was not edited: writing the language to storage does not clear the answer
+      if (core.normText(lastText)) hotkey(f, lastText);
+      return;
+    }
     // a choice is an explicit action: translate right away, without the typing pause; the chip changes right away
     if (view.visible) render(Object.assign({}, view, { state: 'busy', ghost: true, note: T('busy'), back: '', lang: { src: view.lang && view.lang.src, tgt: code } }));
     changed(barField, true);
@@ -1240,6 +1343,8 @@
       if (view.state !== 'downloading') downloadFor(job);
     } else if (view.act === 'source') {
       if (menuOpen()) closeMenu(); else openMenu('src');
+    } else if (view.act === 'target') {
+      if (menuOpen()) closeMenu(); else openMenu('tgt');
     } else if (view.act === 'copy' && view.copyText) {
       var text = view.copyText;
       var done = function () { render(Object.assign({}, view, { hint: T('copied') })); };
@@ -1317,13 +1422,18 @@
     var src = lang.src || (cfg.from !== 'auto' ? cfg.from : '');
     el.langText.textContent = (src ? langShort(src) : '…') + ' → ' + langShort(lang.tgt);
     var busy = view.state === 'busy';
+    if (!busy) { clearTimeout(slowTimer); slowTimer = 0; }
+    else if (!slowTimer && !view.hint) slowTimer = setTimeout(function () {
+      slowTimer = 0;
+      if (view.state === 'busy') render(Object.assign({}, view, { hint: T('slow') }));
+    }, SLOW_MS);
     el.state.hidden = !view.note;
     el.dots.hidden = !busy;
     el.stateText.textContent = view.note || '';
     el.bar.setAttribute('aria-busy', busy || view.state === 'downloading' ? 'true' : 'false');
     el.engine.hidden = view.engine !== 'deepl' || !view.out;
     el.act.hidden = !view.act;
-    el.act.textContent = view.act === 'download' ? T('download') : view.act === 'copy' ? T('copy') : view.act === 'source' ? T('pickSource') : '';
+    el.act.textContent = view.act === 'download' ? T('download') : view.act === 'copy' ? T('copy') : view.act === 'source' ? T('pickSource') : view.act === 'target' ? T('changeLang') : '';
     el.out.hidden = !view.out;
     el.out.textContent = view.out;
     el.out.classList.toggle('ghost', !!view.ghost);
@@ -1348,6 +1458,8 @@
 
   function hide() {
     closeMenu();
+    clearTimeout(slowTimer);
+    slowTimer = 0;
     if (!view.visible) return;
     view = { state: 'hidden', visible: false };
     if (!el.bar) return;

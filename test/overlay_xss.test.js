@@ -75,6 +75,7 @@ function overlay(opts) {
       translatePhrase: function () { opts.asked = true; return Promise.resolve(opts.translation); }
     },
     describeError: function (e) { return String(e); },
+    waitNote: function () {},   // shows only our own interface strings, never the cue or the translation
     CONFIG: { errorRepeatMs: 30000 }
   }, '{ Overlay: Overlay, cleanCueText: cleanCueText, tokenize: tokenize }');
   var o = new api.Overlay();

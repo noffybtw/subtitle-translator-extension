@@ -53,6 +53,16 @@ function asyncTest(name, fn) {
   u.pending.push(Promise.resolve().then(fn).then(null, function (e) { check(false, name + ': failed ' + (e && e.stack || e)); }));
 }
 
+// Language of the line under the field: the script in the tag beats the country (zh-Hans-HK is Simplified).
+u.suites.typing_ui_lang = function () {
+  var code = u.slice(u.read('typing.js'), '  function browserUiLang() {', '  function T(key, vars) {');
+  [['zh-Hans-HK', 'zh-CN'], ['zh-Hant-HK', 'zh-TW'], ['zh-HK', 'zh-TW'], ['zh', 'zh-CN'], ['in', 'id'], ['nb', 'en']].forEach(function (c) {
+    var ctx = { chrome: { i18n: { getUILanguage: function () { return c[0]; } } }, navigator: {} };
+    var got = u.run(code, ctx, 'browserUiLang()');
+    check(got === c[1], c[0] + ' -> ' + got);
+  });
+};
+
 u.suites.typing = function () {
   var core, nodeCore;
   try { core = loadVm(); nodeCore = loadNode(); } catch (e) { check(false, 'typing-core.js does not load: ' + e.message); return; }
@@ -532,4 +542,4 @@ function texts(core) {
   check(core.sameText('Hello', 'Hello!') === false, 'sameText: different text');
 }
 
-if (require.main === module) u.main(['typing']);
+if (require.main === module) u.main(['typing', 'typing_ui_lang']);

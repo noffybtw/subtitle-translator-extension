@@ -1664,6 +1664,7 @@ var S_ZH_TW = {
 
 var S_ALL = { en: S_EN, ru: S_RU, uk: S_UK, es: S_ES, de: S_DE, pt: S_PT, pl: S_PL, cs: S_CS, fr: S_FR, it: S_IT, tr: S_TR, ja: S_JA, ko: S_KO, id: S_ID, 'zh-CN': S_ZH_CN, 'zh-TW': S_ZH_TW };
 var S = S_ALL[LANG] || S_EN;
+if (SubtitleKeymap.isEdge) SubtitleKeymap.edgeDict(S, LANG);
 
 // Polish: 1 - one; 2-4 (except 12-14) - few; the rest, and 21, 22... by the last
 // digit, - many ("21 słów", not "słowo" as in Russian).

@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/noffybtw/subtitle-translator-extension/actions/workflows/ci.yml/badge.svg)](https://github.com/noffybtw/subtitle-translator-extension/actions/workflows/ci.yml)
 
-Source of the Chrome extension **Subtitle Translator**, version 1.21.0, as published in the
+Source of the Chrome extension **Subtitle Translator**, version 1.22.0, as published in the
 [Chrome Web Store](https://chromewebstore.google.com/detail/floomboamhlmkalghefpabefhciknllf):
 2,000+ installs, 4.8 rating (store figures, see the store page).
 
@@ -11,7 +11,8 @@ People who learn a language by watching videos meet words they do not know in th
 The extension draws the subtitles of an HTML5 video as its own overlay: hover a word to see its
 translation, switch on a second line with the translation of the whole cue, save words and phrases,
 then train them as cards in the extension's trainer page with stats and CSV/XLSX export.
-Translation runs on Chrome's built-in on-device translator; a DeepL key of your own is optional.
+Translation runs on Chrome's built-in on-device translator; a DeepL key of your own is optional. The same
+package runs in Microsoft Edge (version 148 or later), without the AI explanations.
 The UI is in 16 languages [R7]; the store listing has 17 Chrome locale folders [R6] (Portuguese has two, `pt_BR` and `pt_PT`).
 
 ## Architecture
@@ -53,11 +54,12 @@ No server of the developer is involved in translation. More in [docs/ARCHITECTUR
 ## Failure modes and limits
 - Nothing in CI runs a browser. The unit tests run code slices in `node:vm` with stubs: Chrome's Translator, Language Detector and Prompt APIs, DeepL, SponsorBlock and the player DOM are mocked, never called live. Behaviour on real sites was checked by hand during development and is not reproduced here.
 - Browser (Selenium) tests and local test pages are not in this repo. The pure functions of typing translation (`typing-core.js`) and the in-cue word translation are covered by `test/unit_typing.js` and `test/unit_words.js`; field writing, the controller and the early key hook (`typing-write.js`, `typing.js`, `typing-early.js`) need a browser and have no test here.
-- The public tree equals the store build 1.21.0 token for token; only comments were reworded into English. That comparison was made against the private build when this repo was created and is not reproducible from this repo alone.
+- The public tree equals the store build 1.22.0 token for token; only comments were reworded into English. That comparison is made against the uploaded store package at every release and is not reproducible from this repo alone.
 - Code strings are unchanged, so some developer console messages (debug report, a few warnings) are still in Russian, and `ru` / `uk` UI strings sit next to the other locales in the code.
 - The overlay XSS test proves the text path of `paint` and the DUAL line; the tooltip, the card on sites and page translation also use `textContent`, but they are not under the same test.
+- Udemy and Disney+ selectors come from public descriptions and were not checked on the sites; BBC iPlayer support is a beta. Players inside a closed shadow root cannot be read at all, the popup says so.
 - The CI image tag `node:22-bookworm` is not pinned by digest.
-- Pronunciation uses the browser's `speechSynthesis` with the default voice for the language. In desktop Chrome that can be a network voice (the "Google ..." voices), which sends the spoken word to Google. `extension/PRIVACY.md` does not mention this yet; a fix is planned for the next store release. This was not run in a browser here.
+- Pronunciation uses the browser's `speechSynthesis` with the default voice for the language. In desktop Chrome that can be a network voice (the "Google ..." voices), which sends the spoken word to Google. `extension/PRIVACY.md` does not mention this yet; that is still open in 1.22.0. This was not run in a browser here.
 - Store figures (installs, rating) come from the store, not from a command in this repo.
 
 ## Run it
@@ -75,7 +77,13 @@ YouTube video id go to SponsorBlock. On uninstall Chrome opens the developer's f
 extension version in the link and nothing else. No analytics, no tracking.
 Not in the policy yet: pronunciation uses the browser's `speechSynthesis` with the default voice
 for the language, and in desktop Chrome that can be a network ("Google ...") voice that sends the
-spoken word to Google; a fix is planned for the next store release.
+spoken word to Google; still open in 1.22.0.
+
+## Project
+- Maintainer: Yaroslav Kostyk, author of the extension and publisher of the store listing.
+- [CHANGELOG.md](CHANGELOG.md) - versions since 1.0.0. The source here is updated with each store release.
+- Bugs and ideas: [issues](https://github.com/noffybtw/subtitle-translator-extension/issues). A site where the overlay does not work is the most useful report.
+- [CONTRIBUTING.md](CONTRIBUTING.md) - how to run, test and change the code. [SECURITY.md](SECURITY.md) - how to report a vulnerability privately.
 
 ## Stack
 - Plain JavaScript (Manifest V3), no runtime dependencies; Chrome built-in Translator, Language Detector and Prompt APIs
@@ -86,4 +94,4 @@ spoken word to Google; a fix is planned for the next store release.
 Designed and reviewed by Yaroslav Kostyk; code written with Claude Code agents under review (see commit trailers).
 
 ## License
-MIT for the code. Bundled word lists keep their own licenses (CC BY-SA), see [extension/CREDITS.md](extension/CREDITS.md) and [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md).
+MIT for the code. Bundled word lists and a few ad-hiding CSS selectors keep their own licenses, see [extension/CREDITS.md](extension/CREDITS.md) and [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md).
