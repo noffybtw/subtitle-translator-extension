@@ -4,7 +4,7 @@
 
 Source of the Chrome extension **Subtitle Translator**, version 1.22.0, as published in the
 [Chrome Web Store](https://chromewebstore.google.com/detail/floomboamhlmkalghefpabefhciknllf):
-2,000+ installs, 4.8 rating (store figures, see the store page).
+195 users, 4.8 rating (store page, 2027-01-01).
 
 ## What it does
 People who learn a language by watching videos meet words they do not know in the subtitles.
