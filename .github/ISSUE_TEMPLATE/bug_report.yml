@@ -1,0 +1,57 @@
+name: Bug report
+description: The overlay does not appear, a translation is missing or wrong, something broke
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please do not paste your DeepL key or private text from a page.
+  - type: input
+    id: site
+    attributes:
+      label: Site or player
+      description: A link to the video helps if it is public.
+      placeholder: youtube.com/watch?v=...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you saw, what you expected. A screenshot is welcome.
+    validations:
+      required: true
+  - type: input
+    id: extension
+    attributes:
+      label: Extension version
+      description: See chrome://extensions
+      placeholder: 1.22.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and system
+      description: See chrome://version
+      placeholder: Chrome 143, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: languages
+    attributes:
+      label: Subtitle language and target language
+      placeholder: English to Ukrainian
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Translator
+      options:
+        - Chrome's built-in translator
+        - My own DeepL key
+        - I do not know
+  - type: textarea
+    id: console
+    attributes:
+      label: Console messages
+      description: Optional. Lines from the page console that mention the extension.
+      render: text
