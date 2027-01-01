@@ -13,7 +13,7 @@ translation, switch on a second line with the translation of the whole cue, save
 then train them as cards in the extension's trainer page with stats and CSV/XLSX export.
 Translation runs on Chrome's built-in on-device translator; a DeepL key of your own is optional. The same
 package runs in Microsoft Edge (version 148 or later), without the AI explanations.
-The UI is in 16 languages [R7]; the store listing has 17 Chrome locale folders [R6] (Portuguese has two, `pt_BR` and `pt_PT`).
+The UI is in 16 languages [R12]; the store listing has 17 Chrome locale folders [R11] (Portuguese has two, `pt_BR` and `pt_PT`).
 
 ## Architecture
 ```mermaid
@@ -44,7 +44,7 @@ No server of the developer is involved in translation. More in [docs/ARCHITECTUR
 | Closed shadow root for overlay, cards and menus | normal DOM nodes | pages cannot restyle or read the overlay (saved words, tooltip text) | tests need a debug hook to reach the root |
 
 ## How quality is checked
-- Tests: `npm test` (= `node --test`) runs the unit files and the new tests; 23 tests passed [R4]. The unit files run their own check harness: 1342 checks [R5] in `node test/unit.js` (every unit suite in one process).
+- Tests: `npm test` (= `node --test`) runs the unit files and the new tests; 25 tests passed [R9]. The unit files run their own check harness: 1562 checks [R10] in `node test/unit.js` (every unit suite in one process).
 - Bad sample: a cue whose text is an `<img src=x onerror=...>` tag must end up as text, never as HTML: [test/overlay_xss.test.js](test/overlay_xss.test.js) runs the real `Overlay.prototype.paint` and the DUAL translation line (fresh and cached translation) from `extension/content.js` on a fake DOM whose `innerHTML`, `outerHTML` and `insertAdjacentHTML` are traps; the escaped form (`&lt;img ...&gt;`) stays literal text, a raw tag is dropped by the cue cleaner. Each new test was shown red on a deliberately broken copy (`innerHTML` instead of `textContent`, cleaner keeping tags, manifest drift).
 - Store build pinned: [test/store_build.test.js](test/store_build.test.js) checks the manifest version, permissions, host permissions, referenced files and the locale folders, and that typed text to DeepL stays switched off in this build (`deepl-user-text` in `extension/features.js`).
 - Eval: no eval: the extension has no model output of its own to grade.

@@ -1,0 +1,4 @@
+$ grep -n "var LANGS" extension/ui-lang.js
+16:  var LANGS = ['en', 'uk', 'ru', 'es', 'de', 'pt', 'pl', 'cs', 'fr', 'it', 'tr', 'ja', 'ko', 'id', 'zh-CN', 'zh-TW'];
+$ node -e "const vm=require('vm'),c=vm.createContext({});vm.runInContext(require('fs').readFileSync('extension/ui-lang.js','utf8'),c);console.log(c.SubtitleUiLang.LANGS.length)"
+16
